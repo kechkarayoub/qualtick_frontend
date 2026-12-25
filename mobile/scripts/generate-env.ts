@@ -29,7 +29,13 @@ export function generateEnvFile(envFilePath: string = envPath, outputFilePath: s
   }
 
   const envRaw = fs.existsSync(envFilePath) ? fs.readFileSync(envFilePath, 'utf8') : '';
-  const env = parseEnv(envRaw);
+
+  const publicOverrides = Object.fromEntries(
+    Object.entries(process.env).filter(
+      (entry): entry is [string, string] => entry[0].startsWith('REACT_APP_') && typeof entry[1] === 'string'
+    )
+  );
+  const env = { ...parseEnv(envRaw), ...publicOverrides };
 
   const outputDir = path.dirname(outputFilePath);
   if (!fs.existsSync(outputDir)) fs.mkdirSync(outputDir, { recursive: true });

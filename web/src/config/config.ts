@@ -17,9 +17,17 @@ export interface Config {
   };
 }
 
+const backendEndpoint = process.env.REACT_APP_BACKEND_ENDPOINT || 'http://localhost:8080';
+const wsProtocol = backendEndpoint.startsWith('https://') ||
+  (typeof window !== 'undefined' && window.location.protocol === 'https:')
+  ? 'wss'
+  : 'ws';
+
 const config: Config = {
-  backendEndpoint: process.env.REACT_APP_BACKEND_ENDPOINT || 'http://localhost:8000',
-  wsEndpoint: process.env.REACT_APP_WS_BACKEND_HOST && process.env.REACT_APP_WS_BACKEND_PORT ? `ws://${process.env.REACT_APP_WS_BACKEND_HOST}:${process.env.REACT_APP_WS_BACKEND_PORT}` : 'ws://localhost:9000',
+  backendEndpoint,
+  wsEndpoint: process.env.REACT_APP_WS_BACKEND_HOST && process.env.REACT_APP_WS_BACKEND_PORT
+    ? `${wsProtocol}://${process.env.REACT_APP_WS_BACKEND_HOST}:${process.env.REACT_APP_WS_BACKEND_PORT}`
+    : `${wsProtocol}://localhost:9000`,
   firebase: {
     apiKey: process.env.REACT_APP_FIREBASE_WEB_API_KEY || '',
     authDomain: process.env.REACT_APP_FIREBASE_WEB_AUTH_DOMAIN || '',

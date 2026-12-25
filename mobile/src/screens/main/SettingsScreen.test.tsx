@@ -1,5 +1,6 @@
 import React from 'react';
 import ReactTestRenderer from 'react-test-renderer';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import SettingsScreen from './SettingsScreen';
 
@@ -89,6 +90,11 @@ jest.mock('../../components/LanguagePicker', () => ({
 	},
 }));
 
+jest.mock('@react-native-async-storage/async-storage', () => ({
+	getItem: jest.fn().mockResolvedValue(null),
+	setItem: jest.fn().mockResolvedValue(undefined),
+}));
+
 const findPressableAncestor = (node: ReactTestRenderer.ReactTestInstance | null | undefined) => {
 	let current = node;
 	while (current && typeof current.props?.onPress !== 'function') {
@@ -167,8 +173,6 @@ describe('SettingsScreen', () => {
 	});
 
 	it('triggers switches callbacks and handles logout success/error', async () => {
-		const logSpy = jest.spyOn(console, 'log').mockImplementation(() => undefined);
-		const errorSpy = jest.spyOn(console, 'error').mockImplementation(() => undefined);
 		const tree = renderWithAct();
 
 		const switches = tree.root.findAllByType(require('react-native').Switch);
@@ -178,7 +182,8 @@ describe('SettingsScreen', () => {
 			switches[0].props.onValueChange(false);
 			switches[1].props.onValueChange(true);
 		});
-		expect(logSpy).toHaveBeenCalled();
+		expect(AsyncStorage.setItem).toHaveBeenCalledWith('push_notifications_enabled', 'false');
+		expect(AsyncStorage.setItem).toHaveBeenCalledWith('email_notifications_enabled', 'true');
 
 		const signOut = tree.root.findByProps({ testID: 'btn:settings:actions.signOut' });
 		await ReactTestRenderer.act(async () => {
@@ -190,9 +195,5 @@ describe('SettingsScreen', () => {
 		await ReactTestRenderer.act(async () => {
 			await signOut.props.onPress();
 		});
-		expect(errorSpy).toHaveBeenCalled();
-
-		logSpy.mockRestore();
-		errorSpy.mockRestore();
 	});
 });

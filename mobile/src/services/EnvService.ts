@@ -52,6 +52,7 @@ interface EnvConfig {
   // Development/Testing
   REACT_APP_IS_TEST: string;
   REACT_APP_PIPLINE: string;
+  REACT_APP_IS_LOCAL_ENVIRONMENT: boolean;
   
   // Contact Information
   REACT_APP_SUPPORT_EMAIL: string;
@@ -155,6 +156,7 @@ class EnvService {
       defaultCountryCode: this.get('REACT_APP_DEFAULT_COUNTRY_CODE'),
       isTest: this.getBoolean('REACT_APP_IS_TEST'),
       pipeline: this.get('REACT_APP_PIPLINE'),
+      isLocalEnvironment: this.getBoolean('REACT_APP_IS_LOCAL_ENVIRONMENT'),
       disableLogMessage: this.getBoolean('REACT_APP_DISABLE_LOG_MESSAGE'),
     };
   }

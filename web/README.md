@@ -1,46 +1,83 @@
-# Getting Started with Create React App
+# Application web Qualitick
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Ce dossier contient l'application web React.js de Qualitick. Elle est exécutée dans le navigateur et communique avec les services backend et les services Firebase utilisés par la plateforme.
 
-## Available Scripts
+## Ce que fait l'application web
 
-In the project directory, you can run:
+L'application web React offre l'accès navigateur à Qualitick. Elle comprend les parcours d'inscription, de connexion, de récupération de mot de passe et de vérification d'e-mail, puis les pages protégées pour le tableau de bord, le profil, les paramètres et la gestion des permissions. Elle constitue l'interface web des processus de gestion de la qualité, avec un tableau de bord, une gestion des droits, une expérience multilingue et des notifications.
 
-### `yarn start`
+## Contenu du dossier
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
+- `public/` — fichiers statiques servis tels quels : HTML, manifest PWA, robots, icônes et traductions publiques.
+- `src/App.tsx` — composition principale de l'application.
+- `src/index.tsx` — point d'entrée React du navigateur.
+- `src/assets/` — images, logos et autres ressources locales.
+- `src/components/` — composants d'interface réutilisables.
+- `src/pages/` — écrans ou pages organisées par fonctionnalité.
+- `src/config/` — configuration de l'application et des services.
+- `src/contexts/` — contextes React pour l'état partagé.
+- `src/hooks/` — hooks personnalisés.
+- `src/i18n/` — traductions et configuration i18n.
+- `src/services/` — appels API, authentification et intégrations externes.
+- `src/types/` — modèles et types TypeScript.
+- `src/utils/` — fonctions utilitaires.
+- `src/tests/` — données ou utilitaires de test.
+- `src/__mocks__/` — mocks Jest.
+- `scripts/generate-sw.js` — génération du service worker pour la PWA.
+- `build/` — sortie générée par la compilation de production.
+- `craco.config.js` — configuration CRACO de Create React App.
+- `package.json` — dépendances et scripts de l'application.
 
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
+## Technologies principales
 
-### `yarn test`
+- React 19 et Create React App
+- TypeScript
+- React Router
+- TanStack Query
+- React Hook Form et Yup
+- Axios
+- Firebase
+- i18next
+- CRACO
+- Jest et Testing Library
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Installation
 
-### `yarn build`
+Prérequis : Node.js 18 ou supérieur et Yarn.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```powershell
+cd web
+yarn install
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Démarrage et compilation
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```powershell
+# Serveur de développement
+yarn start
 
-### `yarn eject`
+# Tests
+yarn test
 
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
+# Vérification du lint
+yarn lint
 
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+# Compilation de production
+yarn build
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
+Le serveur de développement ouvre généralement l'application sur `http://localhost:3000`. Les commandes `start` et `build` exécutent aussi la génération du service worker.
 
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
+## Configuration
 
-## Learn More
+Les paramètres de projet sont fournis par les variables d'environnement. `scripts/generate-sw.js` lit le `.env` et génère le service worker public depuis son modèle avant le démarrage ou la compilation; ne modifiez pas le fichier généré pour y stocker des secrets.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+Le chiffrement côté navigateur avec une clé embarquée dans le bundle ne protège pas les jetons contre du JavaScript malveillant ou une faille XSS. Pour une protection renforcée, privilégiez des cookies `HttpOnly`, `Secure` et `SameSite` gérés par le backend.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+Pour le lancement en local, consulter [run_web_on_local.txt](../set%20up/run_web_on_local.txt).
+
+## Documentation associée
+
+- [README principal](../README.md)
+- [Documentation de l'application mobile](../mobile/README.md)
+- [Instructions d'installation](../set%20up/README.md)

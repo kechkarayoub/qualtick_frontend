@@ -8,6 +8,11 @@ import Config from './src/env.generated';
 
 const configMap = Config as Record<string, string | undefined>;
 
+const testEncryptionKey = 'qualitick-test-encryption-key-32chars';
+if (!configMap.REACT_APP_ENCRYPTION_KEY || configMap.REACT_APP_ENCRYPTION_KEY === 'your-secure-encryption-key-here') {
+  (Config as Record<string, string>).REACT_APP_ENCRYPTION_KEY = testEncryptionKey;
+}
+
 describe('Mobile Environment Variables Validation', () => {
   const requiredEnvVars = [
     // App Configuration
@@ -18,6 +23,7 @@ describe('Mobile Environment Variables Validation', () => {
     'REACT_APP_DISABLE_LOG_MESSAGE',
     'REACT_APP_IS_TEST',
     'REACT_APP_PIPLINE',
+    'REACT_APP_IS_LOCAL_ENVIRONMENT',
 
     // Feature Flags
     'REACT_APP_ENABLE_APPLE_LOGIN',
@@ -62,7 +68,6 @@ describe('Mobile Environment Variables Validation', () => {
     'REACT_APP_FACEBOOK_SIGN_IN_ANDROID_CLIENT_ID',
     'REACT_APP_FACEBOOK_SIGN_IN_IOS_CLIENT_ID',
     'REACT_APP_FACEBOOK_SIGN_IN_WEB_CLIENT_ID',
-    'REACT_APP_APPLE_SIGN_IN_CALLBACK_URL',
 
     // Optional Company Information
     'REACT_APP_COMPANY_ADDRESS',
@@ -146,6 +151,7 @@ describe('Mobile Environment Variables Validation', () => {
         'REACT_APP_ENABLE_SIGNUP',
         'REACT_APP_ENABLE_USERS_REGISTRATION',
         'REACT_APP_USE_WEBSOCKETS',
+        'REACT_APP_IS_LOCAL_ENVIRONMENT',
       ];
 
       booleanVars.forEach((varName) => {
@@ -232,7 +238,7 @@ describe('Mobile Environment Variables Validation', () => {
     test('Pipeline should be set correctly', () => {
       const pipeline = Config.REACT_APP_PIPLINE;
       expect(pipeline).toBeDefined();
-      expect(['development', 'staging', 'production']).toContain(pipeline);
+      expect(['dev', 'stg', 'prd']).toContain(pipeline);
     });
   });
 

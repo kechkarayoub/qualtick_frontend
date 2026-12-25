@@ -12,13 +12,19 @@ const env = EnvService;
 // Backend configuration
 const BACKEND_URL = env.get('REACT_APP_BACKEND_ENDPOINT', isDevelopment 
   ? 'http://10.0.2.2:8080' // Android emulator localhost
-  : 'https://your-production-api.com');
+  : '');
+
+if (!BACKEND_URL) {
+  throw new Error('REACT_APP_BACKEND_ENDPOINT must be configured for production builds.');
+}
+
+const WS_PROTOCOL = BACKEND_URL.startsWith('https://') ? 'wss' : 'ws';
 
 const config = {
   // API Configuration
   backendEndpoint: BACKEND_URL,
   apiTimeout: 30000,
-  wsEndpoint: `ws://${env.get('REACT_APP_WS_BACKEND_HOST', '10.0.2.2')}:${env.get('REACT_APP_WS_BACKEND_PORT', '9000')}`,
+  wsEndpoint: `${WS_PROTOCOL}://${env.get('REACT_APP_WS_BACKEND_HOST', '10.0.2.2')}:${env.get('REACT_APP_WS_BACKEND_PORT', '9000')}`,
   
   // Storage keys
   storageKeys: {

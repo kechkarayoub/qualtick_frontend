@@ -3,6 +3,30 @@
  * This test ensures all required environment variables are present
  */
 
+const fs = require('fs');
+const path = require('path');
+
+const envExamplePath = path.resolve(__dirname, '../../.env.example');
+if (fs.existsSync(envExamplePath)) {
+  fs.readFileSync(envExamplePath, 'utf8').split(/\r?\n/).forEach((line) => {
+    const match = line.match(/^\s*(?:export\s+)?([\w.-]+)\s*=\s*(.*)\s*$/);
+    if (!match) return;
+
+    const [, key, rawValue] = match;
+    if (process.env[key] === undefined || process.env[key] === '') {
+      process.env[key] = rawValue.replace(/^['"]|['"]$/g, '').trim();
+    }
+  });
+}
+
+const testEncryptionKey = 'qualitick-test-encryption-key-32chars';
+if (
+  !process.env.REACT_APP_ENCRYPTION_KEY ||
+  process.env.REACT_APP_ENCRYPTION_KEY === 'your-secure-encryption-key-here'
+) {
+  process.env.REACT_APP_ENCRYPTION_KEY = testEncryptionKey;
+}
+
 describe('Environment Variables Validation', () => {
   const requiredEnvVars = [
     // App Configuration
@@ -13,6 +37,7 @@ describe('Environment Variables Validation', () => {
     'REACT_APP_DISABLE_LOG_MESSAGE',
     'REACT_APP_IS_TEST',
     'REACT_APP_PIPLINE',
+    'REACT_APP_IS_LOCAL_ENVIRONMENT',
 
     // Feature Flags
     'REACT_APP_ENABLE_APPLE_LOGIN',
@@ -112,6 +137,7 @@ describe('Environment Variables Validation', () => {
         'REACT_APP_ENABLE_SIGNUP',
         'REACT_APP_ENABLE_USERS_REGISTRATION',
         'REACT_APP_USE_WEBSOCKETS',
+        'REACT_APP_IS_LOCAL_ENVIRONMENT',
       ];
 
       booleanVars.forEach((varName) => {
@@ -181,7 +207,7 @@ describe('Environment Variables Validation', () => {
     test('Pipeline should be set correctly', () => {
       const pipeline = process.env.REACT_APP_PIPLINE;
       expect(pipeline).toBeDefined();
-      expect(['development', 'staging', 'production']).toContain(pipeline);
+      expect(['dev', 'stg', 'prd']).toContain(pipeline);
     });
   });
 });

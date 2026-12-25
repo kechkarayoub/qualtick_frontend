@@ -1,43 +1,96 @@
-Prerequisites
+# Lancer Qualitick Mobile sur iOS (macOS uniquement)
 
-- macOS with Xcode installed
-- Node.js (16+), Yarn
-- CocoaPods (`sudo gem install cocoapods`)
+Cette procédure concerne la compilation iOS de l'application React Native. Xcode et macOS sont indispensables ; il n'est pas possible de compiler ou lancer le simulateur iOS depuis Windows. Le backend Qualitick doit être lancé séparément.
 
-1) Open a terminal and go to the mobile app folder
+## Prérequis
+
+- Un Mac avec Xcode installé et lancé au moins une fois (licence acceptée et outils en ligne de commande installés).
+- Node.js 18+, Yarn, Ruby et Bundler.
+- CocoaPods, installé selon les versions compatibles définies par `mobile/Gemfile`.
+- Le dépôt Qualitick frontend.
+
+Depuis Terminal, vérifiez `node --version`, `yarn --version`, `xcodebuild -version` et `ruby --version`.
+
+## 1. Ouvrir le dossier mobile et préparer l'environnement
+
+Depuis la racine du dépôt :
 
 ```bash
-cd "qualitick_frontend/mobile"
+cd mobile
 ```
 
-2) Install JS dependencies
+Créez `.env` uniquement s'il n'existe pas déjà :
+
+```bash
+if [ ! -f .env ]; then cp .env.example .env; fi
+```
+
+Configurez `REACT_APP_BACKEND_ENDPOINT` et `REACT_APP_WS_BACKEND_HOST` dans `mobile/.env` selon l'adresse du backend. Avec un simulateur iOS, `localhost` pointe vers le Mac hôte ; avec un téléphone physique, utilisez l'IP LAN du Mac et assurez-vous que les serveurs acceptent la connexion réseau.
+
+Utilisez les valeurs Firebase/OAuth de développement fournies par l'équipe. Ne mettez pas de secret serveur dans les variables `REACT_APP_*` et ne remplacez pas de configuration de production sans validation.
+
+## 2. Installer les dépendances JavaScript et iOS
 
 ```bash
 yarn install
 ```
 
-3) Install iOS pods
+Pour installer la version de CocoaPods compatible avec le dépôt :
 
 ```bash
+bundle install
 cd ios
-pod install
+bundle exec pod install
 cd ..
 ```
 
-4) Start Metro bundler
+Après une mise à jour des dépendances natives ou du Podfile, relancez `bundle exec pod install` dans `ios`.
+
+## 3. Démarrer le backend et Metro
+
+Démarrez séparément le backend ainsi que le serveur WebSocket, s'ils sont utilisés. Vérifiez leurs URL/ports dans `mobile/.env`.
+
+Dans le premier terminal, depuis `mobile` :
 
 ```bash
 yarn start
 ```
 
-5) In a new terminal, run the app on simulator
+Laissez Metro ouvert.
+
+## 4. Lancer l'application sur le simulateur
+
+Dans un deuxième terminal, depuis `mobile` :
 
 ```bash
 yarn ios
-# Or open ios/YourApp.xcworkspace in Xcode and run from there
 ```
 
-6) Troubleshooting
+Pour choisir un simulateur précis, listez d'abord les appareils avec `xcrun simctl list devices available`, puis utilisez par exemple :
 
-- If you see provisioning/profile errors, run via Xcode and set a valid signing team.
-- Clean build: `cd ios && xcodebuild clean` or use Xcode Clean.
+```bash
+yarn ios --simulator "iPhone 16"
+```
+
+Adaptez le nom à un appareil disponible dans votre version de Xcode. On peut aussi ouvrir `ios/QualitickMobile.xcworkspace` dans Xcode, sélectionner un simulateur et appuyer sur Run. Utilisez bien le workspace `.xcworkspace`, créé par CocoaPods, et non le `.xcodeproj`.
+
+## 5. Dépannage
+
+- **Pods ou workspace manquants** : depuis `mobile`, lancez `bundle install`, puis `cd ios && bundle exec pod install`.
+- **Signature ou provisioning** : pour le simulateur, vérifiez la configuration Signing & Capabilities dans Xcode. Pour un iPhone réel, sélectionnez une équipe Apple valide et un profil de signature.
+- **Backend inaccessible** : contrôlez les URL dans `.env`. Le simulateur peut généralement joindre le Mac via `localhost`; un appareil réel doit utiliser l'adresse IP LAN du Mac.
+- **Variables `.env` non prises en compte** : arrêtez l'app et Metro, puis relancez `yarn env`, `yarn start` et `yarn ios`.
+- **Metro** : arrêtez avec `Ctrl+C`, puis relancez `yarn start --reset-cache`.
+- **Build Xcode bloquée** : essayez Product > Clean Build Folder dans Xcode, puis relancez `yarn ios`.
+
+## Contrôles facultatifs
+
+Depuis `mobile` :
+
+```bash
+yarn test --runInBand
+yarn lint
+npx tsc --noEmit
+```
+
+Pour Android sous Windows, voir [run_android_on_local.txt](run_android_on_local.txt). Pour démarrer d'abord le frontend web, voir [run_web_on_local.txt](run_web_on_local.txt).

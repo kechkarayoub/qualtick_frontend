@@ -4,7 +4,7 @@
  * App settings and preferences screen with theme and language selection
  */
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   View,
   Text,
@@ -13,6 +13,7 @@ import {
   TouchableOpacity,
   Switch,
 } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useTranslation } from 'react-i18next';
 import { useNavigation } from '@react-navigation/native';
 import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
@@ -32,6 +33,40 @@ const SettingsScreen: React.FC = () => {
   const { logout } = useAuth();
   const navigation = useNavigation<BottomTabNavigationProp<MainTabParamList>>();
   const [showLanguagePicker, setShowLanguagePicker] = useState(false);
+  const [pushNotificationsEnabled, setPushNotificationsEnabled] = useState(true);
+  const [emailNotificationsEnabled, setEmailNotificationsEnabled] = useState(false);
+
+  useEffect(() => {
+    Promise.all([
+      AsyncStorage.getItem('push_notifications_enabled'),
+      AsyncStorage.getItem('email_notifications_enabled'),
+    ]).then(([pushValue, emailValue]) => {
+      if (pushValue !== null) setPushNotificationsEnabled(pushValue === 'true');
+      if (emailValue !== null) setEmailNotificationsEnabled(emailValue === 'true');
+    }).catch(error => console.error('Failed to load notification preferences:', error));
+  }, []);
+
+  const updatePushNotifications = async (value: boolean) => {
+    const previousValue = pushNotificationsEnabled;
+    setPushNotificationsEnabled(value);
+    try {
+      await AsyncStorage.setItem('push_notifications_enabled', String(value));
+    } catch (error) {
+      setPushNotificationsEnabled(previousValue);
+      console.error('Failed to save push notification preference:', error);
+    }
+  };
+
+  const updateEmailNotifications = async (value: boolean) => {
+    const previousValue = emailNotificationsEnabled;
+    setEmailNotificationsEnabled(value);
+    try {
+      await AsyncStorage.setItem('email_notifications_enabled', String(value));
+    } catch (error) {
+      setEmailNotificationsEnabled(previousValue);
+      console.error('Failed to save email notification preference:', error);
+    }
+  };
 
   const handleLogout = async () => {
     try {
@@ -104,8 +139,8 @@ const SettingsScreen: React.FC = () => {
               {t('settings:notifications.pushNotifications')}
             </Text>
             <Switch
-              value={true}
-              onValueChange={(value) => console.log('Push notifications:', value)}
+              value={pushNotificationsEnabled}
+              onValueChange={updatePushNotifications}
               trackColor={{ false: colors.border, true: colors.primary }}
               thumbColor={'#FFFFFF'}
             />
@@ -116,8 +151,8 @@ const SettingsScreen: React.FC = () => {
               {t('settings:notifications.emailNotifications')}
             </Text>
             <Switch
-              value={false}
-              onValueChange={(value) => console.log('Email notifications:', value)}
+              value={emailNotificationsEnabled}
+              onValueChange={updateEmailNotifications}
               trackColor={{ false: colors.border, true: colors.primary }}
               thumbColor={'#FFFFFF'}
             />

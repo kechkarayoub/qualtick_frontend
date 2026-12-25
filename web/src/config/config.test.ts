@@ -170,7 +170,7 @@ describe('Config', () => {
       jest.resetModules();
       const { default: newConfig } = require('./config');
       
-      expect(newConfig.backendEndpoint).toBe('http://localhost:8000');
+      expect(newConfig.backendEndpoint).toBe('http://localhost:8080');
       expect(newConfig.firebase.apiKey).toBe('');
     });
 
@@ -181,7 +181,7 @@ describe('Config', () => {
       jest.resetModules();
       const { default: newConfig } = require('./config');
       
-      expect(newConfig.backendEndpoint).toBe('http://localhost:8000');
+      expect(newConfig.backendEndpoint).toBe('http://localhost:8080');
       expect(newConfig.firebase.apiKey).toBe('');
     });
   });
@@ -198,7 +198,7 @@ describe('Config', () => {
       const { default: newConfig } = require('./config');
       
       expect(newConfig.backendEndpoint).toBe('https://api.qualitick.com');
-      expect(newConfig.wsEndpoint).toBe('ws://ws.qualitick.com:443');
+      expect(newConfig.wsEndpoint).toBe('wss://ws.qualitick.com:443');
       expect(newConfig.app.name).toBe('Qualitick Production');
       expect(newConfig.app.version).toBe('1.2.3');
     });

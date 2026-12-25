@@ -1,21 +1,106 @@
-Prerequisites
-- Node.js (16+), Yarn
-1) Open a terminal and go to the web app folder
+# Lancer Qualitick Web en local (Windows / PowerShell)
+
+Cette procédure concerne uniquement le frontend web. Le backend Qualitick n'est pas dans ce dépôt : il doit être démarré séparément pour que la connexion et les données fonctionnent.
+
+## Prérequis
+
+- Windows 10/11 et PowerShell.
+- Git, Node.js 18 ou supérieur et Yarn (Classic ou compatible avec le dépôt).
+- Le dépôt `qualitick_frontend` ouvert dans VS Code.
+- Le backend disponible à l'adresse configurée, par défaut `http://localhost:8080`. Les WebSockets utilisent par défaut `localhost:9000`.
+
+Vérifier que Node et Yarn sont disponibles :
+
 ```powershell
-cd "qualitick_frontend\web"
+node --version
+yarn --version
 ```
-2) Install dependencies
+
+## 1. Ouvrir le dossier web
+
+Dans un terminal VS Code ouvert à la racine `qualitick_frontend` :
+
+```powershell
+Set-Location .\web
+```
+
+Si le terminal se trouve ailleurs, utilisez le chemin complet du dépôt avant `\web`.
+
+## 2. Installer les dépendances
+
+À faire au premier lancement ou après un changement de dépendances :
+
 ```powershell
 yarn install
 ```
-3) Start development server
+
+## 3. Préparer l'environnement local
+
+Le projet utilise des variables d'environnement depuis `web/.env`. Créez ce fichier depuis l'exemple uniquement s'il n'existe pas déjà, afin de ne pas écraser votre configuration :
+
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+Ouvrez `web/.env` et vérifiez au minimum :
+
+- `REACT_APP_BACKEND_ENDPOINT=http://localhost:8080` si le backend tourne sur ce même ordinateur ;
+- `REACT_APP_WS_BACKEND_HOST=localhost` et `REACT_APP_WS_BACKEND_PORT=9000` si le service WebSocket tourne localement ;
+- les variables Firebase Web si vous testez les notifications push ; le script de démarrage génère `public/firebase-messaging-sw.js` depuis ces valeurs.
+
+Les valeurs fictives de `.env.example` sont des exemples et ne configurent pas les fournisseurs externes. Demandez les valeurs de développement à l'équipe. Ne mettez jamais de mot de passe, clé privée ou secret serveur dans une variable `REACT_APP_*` : ces variables sont intégrées au code livré au navigateur. `REACT_APP_ENCRYPTION_KEY` côté client n'est pas un secret et ne fournit pas une protection réelle contre un utilisateur ou du code malveillant dans le navigateur.
+
+## 4. Démarrer le backend
+
+Démarrez séparément le backend et, s'il est requis, son serveur WebSocket. Vérifiez que leurs ports et leurs URL correspondent à `web/.env`. Sans backend, le site peut s'afficher mais les appels métier/authentification échoueront.
+
+## 5. Démarrer le site
+
+Dans le terminal situé dans `web` :
+
 ```powershell
 yarn start
 ```
-4) Build for production
+
+Le script génère d'abord le service worker puis lance le serveur de développement. Ouvrez [http://localhost:3000](http://localhost:3000). Gardez ce terminal ouvert ; les changements de code sont normalement rechargés automatiquement.
+
+Pour choisir un autre port en cas d'indisponibilité du port 3000 :
+
 ```powershell
-yarn build
+$env:PORT = '3001'
+yarn start
 ```
-5) Troubleshooting
--- If port is in use, specify `PORT=3000 yarn start` or change port in environment.
-- For TypeScript errors, ensure `tsconfig.json` is configured (I updated `target` to `es2017`).
+
+Puis ouvrez `http://localhost:3001`.
+
+## 6. Vérifier ou arrêter
+
+- Vérifiez la page d'accueil, puis un parcours nécessitant le backend si celui-ci est démarré.
+- Les erreurs de compilation et du serveur apparaissent dans le terminal ; les erreurs navigateur se voient dans les outils de développement du navigateur (F12).
+- Arrêtez le serveur avec `Ctrl+C` dans son terminal.
+
+## Dépannage
+
+- **`yarn` ou `node` introuvable** : installez Node.js 18+ et Yarn, puis redémarrez VS Code/PowerShell.
+- **Port 3000 déjà utilisé** : choisissez `PORT=3001` avec les commandes PowerShell ci-dessus.
+- **API inaccessible** : vérifiez que le backend tourne sur le port configuré et que `REACT_APP_BACKEND_ENDPOINT` est correct ; après un changement de `.env`, redémarrez `yarn start`.
+- **WebSocket inaccessible** : vérifiez que le service écoute sur le port configuré par `REACT_APP_WS_BACKEND_HOST` et `REACT_APP_WS_BACKEND_PORT`.
+- **Notifications Firebase** : vérifiez les variables Firebase Web dans `.env`, puis redémarrez. Une clé Firebase Web est une configuration cliente, pas une clé privée serveur.
+- **Dépendances incohérentes** : depuis `web`, exécutez `yarn install`, puis relancez `yarn start`.
+
+## Commandes facultatives
+
+Toujours depuis `web` :
+
+```powershell
+# Tests (sortie non interactive)
+yarn test --watchAll=false
+
+# Build de production
+yarn build
+
+# Vérification ESLint
+yarn lint
+```
+
+Pour les étapes mobile, revenez à la racine du dépôt puis consultez [run_android_on_local.txt](run_android_on_local.txt). Pour iOS, les étapes de développement nécessitent macOS et Xcode : voir [run_ios_on_local.txt](run_ios_on_local.txt).

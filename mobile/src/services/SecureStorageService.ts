@@ -27,8 +27,7 @@ class SecureStorageService {
       await Keychain.setInternetCredentials(key, key, value);
     } catch (error) {
       console.error('Error storing secure item:', error);
-      // Fallback to AsyncStorage (less secure but better than nothing)
-      await AsyncStorage.setItem(key, value);
+      throw new Error('Secure storage is unavailable; sensitive data was not stored.');
     }
   }
 
@@ -44,8 +43,7 @@ class SecureStorageService {
       return null;
     } catch (error) {
       console.error('Error retrieving secure item:', error);
-      // Fallback to AsyncStorage
-      return await AsyncStorage.getItem(key);
+      throw new Error('Secure storage is unavailable; sensitive data could not be retrieved.');
     }
   }
 
@@ -57,8 +55,7 @@ class SecureStorageService {
       await Keychain.resetInternetCredentials({ service: key });
     } catch (error) {
       console.error('Error removing secure item:', error);
-      // Fallback to AsyncStorage
-      await AsyncStorage.removeItem(key);
+      throw new Error('Secure storage is unavailable; sensitive data could not be removed.');
     }
   }
 
@@ -104,8 +101,14 @@ class SecureStorageService {
   public async clear(): Promise<void> {
     try {
       await AsyncStorage.clear();
-      // Note: Keychain items need to be cleared individually
-      // This is a simplified implementation
+      await Promise.all([
+        'access_token',
+        'refresh_token',
+        'user',
+      ].flatMap(key => [
+        this.removeSecureItem(key),
+        this.removeSecureItem(`session_${key}`),
+      ]));
     } catch (error) {
       console.error('Error clearing storage:', error);
       throw error;
@@ -129,26 +132,23 @@ class SecureStorageService {
    * Note: React Native doesn't have session storage concept
    */
   public async setSessionItem(key: string, value: string): Promise<void> {
-    return this.setItem(`session_${key}`, value);
+    return this.setSecureItem(`session_${key}`, value);
   }
 
   public async getSessionItem(key: string): Promise<string | null> {
-    return this.getItem(`session_${key}`);
+    return this.getSecureItem(`session_${key}`);
   }
 
   public async removeSessionItem(key: string): Promise<void> {
-    return this.removeItem(`session_${key}`);
+    return this.removeSecureItem(`session_${key}`);
   }
 
   public async clearSession(): Promise<void> {
-    try {
-      const allKeys = await this.getAllKeys();
-      const sessionKeys = allKeys.filter(key => key.startsWith('session_'));
-      await AsyncStorage.multiRemove(sessionKeys);
-    } catch (error) {
-      console.error('Error clearing session:', error);
-      throw error;
-    }
+    await Promise.all([
+      'access_token',
+      'refresh_token',
+      'user',
+    ].map(key => this.removeSecureItem(`session_${key}`)));
   }
 }
 

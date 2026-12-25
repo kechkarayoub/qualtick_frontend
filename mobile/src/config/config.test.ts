@@ -52,7 +52,7 @@ describe('config', () => {
 		const config = require('./config').default;
 
 		expect(config.backendEndpoint).toBe('https://api.example.com');
-		expect(config.wsEndpoint).toBe('ws://ws.example.com:9100');
+		expect(config.wsEndpoint).toBe('wss://ws.example.com:9100');
 		expect(config.apiTimeout).toBe(30000);
 		expect(config.app).toEqual({ name: 'Qualitick', version: '1.0.0' });
 		expect(config.social).toEqual({ google: { enabled: true } });

@@ -10,23 +10,42 @@
 const fs = require('fs');
 const path = require('path');
 
-const SW_TEMPLATE = path.join(__dirname, '..', 'public', 'firebase-messaging-sw.js');
+const ROOT = path.join(__dirname, '..');
+const ENV_FILE = path.join(ROOT, '.env');
+const TEMPLATE = path.join(__dirname, 'firebase-messaging-sw.template.js');
+const OUTPUT = path.join(ROOT, 'public', 'firebase-messaging-sw.js');
+
+function loadEnvFile(filePath) {
+  if (!fs.existsSync(filePath)) return {};
+  const values = {};
+  fs.readFileSync(filePath, 'utf8').split(/\r?\n/).forEach(line => {
+    const match = line.match(/^\s*(?:export\s+)?([\w.-]+)\s*=\s*(.*)\s*$/);
+    if (!match) return;
+    values[match[1]] = match[2].replace(/^['"]|['"]$/g, '').trim();
+  });
+  return values;
+}
+
+const env = { ...loadEnvFile(ENV_FILE), ...process.env };
 
 const firebaseConfig = {
-  apiKey: process.env.REACT_APP_FIREBASE_WEB_API_KEY || '',
-  authDomain: process.env.REACT_APP_FIREBASE_WEB_AUTH_DOMAIN || '',
-  projectId: process.env.REACT_APP_FIREBASE_WEB_PROJECT_ID || '',
-  storageBucket: process.env.REACT_APP_FIREBASE_WEB_STORAGE_BUCKET || '',
-  messagingSenderId: process.env.REACT_APP_FIREBASE_WEB_MESSAGING_SENDER_ID || '',
-  appId: process.env.REACT_APP_FIREBASE_WEB_APP_ID || '',
+  apiKey: env.REACT_APP_FIREBASE_WEB_API_KEY || '',
+  authDomain: env.REACT_APP_FIREBASE_WEB_AUTH_DOMAIN || '',
+  projectId: env.REACT_APP_FIREBASE_WEB_PROJECT_ID || '',
+  storageBucket: env.REACT_APP_FIREBASE_WEB_STORAGE_BUCKET || '',
+  messagingSenderId: env.REACT_APP_FIREBASE_WEB_MESSAGING_SENDER_ID || '',
+  appId: env.REACT_APP_FIREBASE_WEB_APP_ID || '',
 };
 
-let content = fs.readFileSync(SW_TEMPLATE, 'utf8');
-content = content.replace(
-  '__FIREBASE_CONFIG__',
-  JSON.stringify(firebaseConfig),
-);
+const requiredKeys = ['apiKey', 'authDomain', 'projectId', 'messagingSenderId', 'appId'];
+const missingKeys = requiredKeys.filter(key => !firebaseConfig[key]);
 
-fs.writeFileSync(SW_TEMPLATE, content, 'utf8');
+if (missingKeys.length > 0) {
+  console.warn(`[generate-sw] Missing Firebase service-worker configuration: ${missingKeys.join(', ')}`);
+}
 
-console.log('[generate-sw] firebase-messaging-sw.js updated with env vars.');
+let content = fs.readFileSync(TEMPLATE, 'utf8');
+content = content.replace('__FIREBASE_CONFIG__', JSON.stringify(firebaseConfig));
+fs.writeFileSync(OUTPUT, content, 'utf8');
+
+console.log('[generate-sw] firebase-messaging-sw.js generated from environment values.');

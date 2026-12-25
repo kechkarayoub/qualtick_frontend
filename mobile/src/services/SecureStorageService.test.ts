@@ -31,18 +31,18 @@ describe('SecureStorageService', () => {
 		expect(a).toBe(b);
 	});
 
-	it('stores secure item with keychain and falls back to AsyncStorage on error', async () => {
+	it('stores secure items in Keychain and rejects when Keychain fails', async () => {
 		const service = SecureStorageService.getInstance();
 
 		await service.setSecureItem('token', 'abc');
 		expect(keychainMock.setInternetCredentials).toHaveBeenCalledWith('token', 'token', 'abc');
 
 		keychainMock.setInternetCredentials.mockRejectedValueOnce(new Error('keychain fail'));
-		await service.setSecureItem('token', 'xyz');
-		expect(asyncStorageMock.setItem).toHaveBeenCalledWith('token', 'xyz');
+		await expect(service.setSecureItem('token', 'xyz')).rejects.toThrow('Secure storage is unavailable');
+		expect(asyncStorageMock.setItem).not.toHaveBeenCalled();
 	});
 
-	it('retrieves secure item from keychain and falls back to AsyncStorage on error', async () => {
+	it('retrieves secure items from Keychain and rejects when Keychain fails', async () => {
 		const service = SecureStorageService.getInstance();
 
 		keychainMock.getInternetCredentials.mockResolvedValueOnce({ password: 'from_keychain' } as any);
@@ -52,44 +52,38 @@ describe('SecureStorageService', () => {
 		await expect(service.getSecureItem('token')).resolves.toBeNull();
 
 		keychainMock.getInternetCredentials.mockRejectedValueOnce(new Error('keychain fail'));
-		asyncStorageMock.getItem.mockResolvedValueOnce('from_storage');
-		await expect(service.getSecureItem('token')).resolves.toBe('from_storage');
+		await expect(service.getSecureItem('token')).rejects.toThrow('Secure storage is unavailable');
+		expect(asyncStorageMock.getItem).not.toHaveBeenCalled();
 	});
 
-	it('removes secure item from keychain and falls back to AsyncStorage on error', async () => {
+	it('removes secure items from Keychain and rejects when Keychain fails', async () => {
 		const service = SecureStorageService.getInstance();
 
 		await service.removeSecureItem('token');
 		expect(keychainMock.resetInternetCredentials).toHaveBeenCalledWith({ service: 'token' });
 
 		keychainMock.resetInternetCredentials.mockRejectedValueOnce(new Error('keychain fail'));
-		await service.removeSecureItem('token');
-		expect(asyncStorageMock.removeItem).toHaveBeenCalledWith('token');
+		await expect(service.removeSecureItem('token')).rejects.toThrow('Secure storage is unavailable');
+		expect(asyncStorageMock.removeItem).not.toHaveBeenCalled();
 	});
 
-	it('prefixes session keys and clears only session entries', async () => {
+	it('prefixes session keys and clears known session entries from Keychain', async () => {
 		const service = SecureStorageService.getInstance();
 
 		await service.setSessionItem('access_token', 'a1');
-		expect(asyncStorageMock.setItem).toHaveBeenCalledWith('session_access_token', 'a1');
+		expect(keychainMock.setInternetCredentials).toHaveBeenCalledWith('session_access_token', 'session_access_token', 'a1');
 
-		asyncStorageMock.getItem.mockResolvedValueOnce('a1');
+		keychainMock.getInternetCredentials.mockResolvedValueOnce({ password: 'a1' } as any);
 		await expect(service.getSessionItem('access_token')).resolves.toBe('a1');
-		expect(asyncStorageMock.getItem).toHaveBeenCalledWith('session_access_token');
+		expect(keychainMock.getInternetCredentials).toHaveBeenCalledWith('session_access_token');
 
 		await service.removeSessionItem('access_token');
-		expect(asyncStorageMock.removeItem).toHaveBeenCalledWith('session_access_token');
+		expect(keychainMock.resetInternetCredentials).toHaveBeenCalledWith({ service: 'session_access_token' });
 
-		asyncStorageMock.getAllKeys.mockResolvedValueOnce([
-			'session_access_token',
-			'session_refresh_token',
-			'theme',
-		]);
 		await service.clearSession();
-		expect(asyncStorageMock.multiRemove).toHaveBeenCalledWith([
-			'session_access_token',
-			'session_refresh_token',
-		]);
+		expect(keychainMock.resetInternetCredentials).toHaveBeenCalledWith({ service: 'session_access_token' });
+		expect(keychainMock.resetInternetCredentials).toHaveBeenCalledWith({ service: 'session_refresh_token' });
+		expect(keychainMock.resetInternetCredentials).toHaveBeenCalledWith({ service: 'session_user' });
 	});
 });
 
