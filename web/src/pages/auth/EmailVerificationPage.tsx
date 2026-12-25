@@ -5,7 +5,7 @@
  */
 
 import React, { useState, useEffect, useCallback } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-toastify';
 
@@ -23,14 +23,15 @@ const apiService = AuthenticatedApiService.getInstance();
 
 const EmailVerificationPage: React.FC = () => {
   const { t, i18n } = useTranslation();
+  const routeParams = useParams<{ uid?: string; token?: string }>();
   const [searchParams] = useSearchParams();
   const [isLoading, setIsLoading] = useState(false);
   const [isResending, setIsResending] = useState(false);
   const [verificationResult, setVerificationResult] = useState<VerificationResult | null>(null);
 
   // Get uid and token from URL search params
-  const uid = searchParams.get('uid');
-  const token = searchParams.get('token');
+  const uid = routeParams.uid || searchParams.get('uid');
+  const token = routeParams.token || searchParams.get('token');
 
   const verifyEmailToken = useCallback(async () => {
     if (!uid || !token) return;
@@ -40,7 +41,10 @@ const EmailVerificationPage: React.FC = () => {
 
       const selected_language = i18n.language;
       
-      const response = await apiService.get(`/accounts/verify-email/?uid=${uid}&token=${token}&selected_language=${selected_language}`);
+      const verificationUrl = routeParams.uid && routeParams.token
+        ? `/accounts/verify-email/${encodeURIComponent(uid)}/${encodeURIComponent(token)}/?selected_language=${encodeURIComponent(selected_language)}`
+        : `/accounts/verify-email/?uid=${encodeURIComponent(uid)}&token=${encodeURIComponent(token)}&selected_language=${encodeURIComponent(selected_language)}`;
+      const response = await apiService.get(verificationUrl);
       
       if (response.status === 200) {
         const message = response.data.message;
@@ -87,15 +91,11 @@ const EmailVerificationPage: React.FC = () => {
         isResent: new_verification_email_sent,
       });
 
-      const title = new_verification_email_sent 
-        ? t('auth:emailVerification.resendTitle') 
-        : t('auth:emailVerification.errorTitle');
-
       toast.error(message);
     } finally {
       setIsLoading(false);
     }
-  }, [uid, token, t, i18n.language]);
+  }, [uid, token, routeParams.uid, routeParams.token, t, i18n.language]);
 
   useEffect(() => {
     // Verify email token on component mount
@@ -121,7 +121,10 @@ const EmailVerificationPage: React.FC = () => {
       
       const selected_language = i18n.language;
       // Use the same endpoint with resend_verification_email parameter
-      await apiService.get(`/accounts/verify-email/?uid=${uid}&token=${token}&resend_verification_email=true&selected_language=${selected_language}`);
+      const resendUrl = routeParams.uid && routeParams.token
+        ? `/accounts/verify-email/${encodeURIComponent(uid)}/${encodeURIComponent(token)}/?resend_verification_email=true&selected_language=${encodeURIComponent(selected_language)}`
+        : `/accounts/verify-email/?uid=${encodeURIComponent(uid)}&token=${encodeURIComponent(token)}&resend_verification_email=true&selected_language=${encodeURIComponent(selected_language)}`;
+      await apiService.get(resendUrl);
       
       toast.success(t('auth:emailVerification.resendSuccess'));
       

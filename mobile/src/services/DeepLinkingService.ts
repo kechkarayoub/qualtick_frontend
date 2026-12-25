@@ -73,6 +73,14 @@ class DeepLinkingService {
       if (uid && token) {
         return { uid, token };
       }
+
+      const pathMatch = urlObj.pathname.match(/\/verify-email\/([^/]+)\/([^/]+)\/?.*$/);
+      if (pathMatch) {
+        return {
+          uid: decodeURIComponent(pathMatch[1]),
+          token: decodeURIComponent(pathMatch[2]),
+        };
+      }
     } catch (error) {
       console.error('Failed to parse email verification URL:', error);
     }

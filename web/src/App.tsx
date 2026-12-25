@@ -110,6 +110,10 @@ const AppRoutes: React.FC = () => {
           </AuthLayout>
         }
       />
+      <Route
+        path="/accounts/verify-email/:uid/:token"
+        element={<AuthLayout><EmailVerificationPage /></AuthLayout>}
+      />
 
       {/* Protected routes */}
       <Route

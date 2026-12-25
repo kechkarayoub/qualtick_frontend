@@ -51,8 +51,10 @@ const PhoneNumberField: React.FC<PhoneNumberFieldProps> = ({
       setIsLoadingLocation(true);
       try {
         const response = await UnauthenticatedApiService.getInstance().getGeolocation();
-        if (response && response.data && response.data.country_code) {
-          setDefaultCountry(response.data.country_code.toLowerCase());
+        const countryCode = response?.country_code || response?.countryCode
+          || response?.data?.country_code || response?.data?.countryCode;
+        if (countryCode) {
+          setDefaultCountry(countryCode.toLowerCase());
         }
       } catch (error) {
         console.warn('Failed to fetch geolocation:', error);

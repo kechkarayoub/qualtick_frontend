@@ -94,9 +94,9 @@ const ProfileScreen: React.FC = () => {
             </Text>
             <Text style={[
               styles.value,
-              { color: user?.isEmailVerified ? colors.success : colors.warning }
+              { color: user?.is_user_email_validated ? colors.success : colors.warning }
             ]}>
-              {user?.isEmailVerified ? t('profile:accountStatus.verified') : t('profile:accountStatus.notVerified')}
+              {user?.is_user_email_validated ? t('profile:accountStatus.verified') : t('profile:accountStatus.notVerified')}
             </Text>
           </View>
 
@@ -105,7 +105,7 @@ const ProfileScreen: React.FC = () => {
               {t('profile:accountStatus.memberSince')}
             </Text>
             <Text style={[styles.value, { color: colors.text }]}>
-              {user?.createdAt ? new Date(user.createdAt).toLocaleDateString() : t('common:unknown')}
+              {user?.date_joined ? new Date(user.date_joined).toLocaleDateString() : t('common:unknown')}
             </Text>
           </View>
         </View>

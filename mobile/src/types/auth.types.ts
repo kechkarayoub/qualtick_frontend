@@ -28,6 +28,8 @@ export interface User {
   user_gender?: string;
   permissions?: string[];
   is_superuser?: boolean;
+  is_user_email_validated?: boolean;
+  date_joined?: string;
 }
 
 export interface UserProfileUpdate {

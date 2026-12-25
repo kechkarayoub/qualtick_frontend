@@ -43,48 +43,10 @@ yarn start
 
 Voir les README spécifiques pour les commandes détaillées, les variables d'environnement et le déploiement.
 
-## Prompt de contexte pour les autres agents IA
+## Contexte Copilot
 
-```text
-Tu travailles sur le frontend du projet Qualitick dans le dossier `c:\Users\PC\Desktop\Qualitick\qualitick_frontend`.
+Les consignes et le contexte de travail pour Copilot sont maintenant maintenus dans des fichiers dédiés :
 
-Mission générale : modifier, corriger, tester ou documenter uniquement ce qui est demandé, sans casser les applications web et mobile ni modifier leur comportement métier hors périmètre.
-
-Architecture :
-- `web/` est une application React 19 + Create React App + TypeScript destinée au navigateur. Elle utilise CRACO, React Router, TanStack Query, React Hook Form, Yup, Axios, Firebase, i18next et Jest/Testing Library.
-- `mobile/` est une application React Native 0.80.1 + React 19 + TypeScript pour Android et iOS. Elle utilise React Navigation, TanStack Query, React Hook Form, Yup, Keychain/EncryptedSharedPreferences, Firebase, i18next et Jest.
-- `set up/` contient les instructions locales pour démarrer Android, iOS et le web.
-
-Fonctionnalités principales :
-- inscription, connexion, déconnexion, vérification d'e-mail, mot de passe oublié/réinitialisation et connexion sociale ;
-- tableau de bord, accueil, profil, paramètres, thème clair/sombre, langue et préférences ;
-- permissions et écrans protégés ;
-- appels API authentifiés, rafraîchissement des jetons, WebSocket authentifié et notifications FCM ;
-- gestion des sessions et stockage de données sensibles ;
-- interfaces en français, anglais et arabe, avec prise en compte du RTL.
-
-Règles impératives :
-1. Avant toute modification, analyse les changements Git non validés et lis les fichiers concernés avec leurs tests.
-2. Préserve les API publiques, les noms de routes, les clés de stockage, les clés i18n et les contrats TypeScript existants.
-3. N'ajoute pas de secrets, clés privées, mots de passe ou identifiants de production au code source. Les variables `REACT_APP_*` sont visibles côté client et ne doivent pas contenir de secret privé.
-4. Pour les données sensibles mobiles, utilise le stockage sécurisé Keychain/EncryptedSharedPreferences via `react-native-keychain`; ne fais pas de fallback silencieux vers AsyncStorage.
-5. Pour la donnée sensible web, comprends que le chiffrement côté client n'est pas une sécurité absolue. Préfère les mécanismes serveur/HttpOnly en production et ne remplace pas les cookies de sécurité sans demande explicite.
-6. Les modifications Android/iOS doivent conserver les identifiants, permissions, Firebase et configurations de signature appropriées. Ne remplace pas les signatures de production par les clés de debug.
-7. N'utilise pas de configurations ou clés réelles issues des builds générés dans des fichiers sources nouveaux.
-8. Corrige les tests ou ajoute des tests pertinents lorsque ton changement affecte un comportement. Ne masque pas une régression en supprimant ou désactivant un test.
-9. Utilise les conventions existantes : TypeScript strict pour les nouvelles structures, composants fonctionnels React, hooks, services centralisés et traductions i18n.
-10. Chaque nouvelle fonctionnalité ou modification fonctionnelle doit être documentée dans le ou les fichiers `README.md` concernés (web, mobile ou racine, selon le périmètre) ; mets également à jour ce prompt de contexte si l'architecture, les fonctionnalités principales, les règles ou les commandes de travail évoluent.
-11. Après chaque modification, vérifie les erreurs VS Code, lance les tests ciblés puis les suites web/mobile disponibles, puis lance les builds utiles si l'environnement le permet.
-
-Commandes utiles depuis la racine :
-- web : `cd web && yarn install && yarn start`, `yarn test --watchAll=false --runInBand`, `yarn build`, `yarn lint`
-- mobile : `cd mobile && yarn install && yarn env && yarn start`, `yarn test --runInBand`, `yarn lint`, `npx tsc --noEmit`
-- Android : `cd mobile && yarn android`
-- iOS sur macOS : `cd mobile && yarn ios`
-
-Bonnes pratiques de livraison :
-- résume précisément les fichiers modifiés et pourquoi ;
-- indique les tests exécutés et les éventuelles limitations d'environnement ;
-- ne remplace pas une fonctionnalité existante par une implémentation simplifiée sans expliquer la conséquence ;
-- demande une clarification uniquement si une décision peut affecter fortement la sécurité, la navigation, l'API backend ou le comportement utilisateur.
-```
+- [Contexte global du frontend](copilot.md)
+- [Contexte de l'application web](web/copilot.md)
+- [Contexte de l'application mobile](mobile/copilot.md)

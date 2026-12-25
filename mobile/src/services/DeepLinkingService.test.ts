@@ -39,6 +39,10 @@ describe('DeepLinkingService', () => {
 			service.parseEmailVerificationUrl('https://example.com/verify-email?uid=u2&token=t2')
 		).toEqual({ uid: 'u2', token: 't2' });
 		expect(service.parseEmailVerificationUrl('https://example.com/verify-email?token=t2')).toBeNull();
+
+		expect(
+			service.parseEmailVerificationUrl('https://example.com/accounts/verify-email/u3/t3/')
+		).toEqual({ uid: 'u3', token: 't3' });
 	});
 
 	it('queues URL until navigation is ready and then processes it', async () => {
