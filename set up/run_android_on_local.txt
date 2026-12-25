@@ -1,0 +1,117 @@
+# Lancer Qualitick Mobile sur Android (Windows / PowerShell)
+
+Cette procédure lance l'application React Native sur un émulateur Android ou un appareil Android. Le backend Qualitick doit être démarré séparément pour les fonctions connectées.
+
+## Prérequis
+
+- Windows 10/11, Git, Node.js 18+ et Yarn.
+- Java/JDK 17+ ; configurez `JAVA_HOME` vers ce JDK.
+- Android Studio avec Android SDK, Android SDK Platform-Tools et au moins un émulateur configuré, ou un appareil Android avec le débogage USB autorisé.
+- Le dépôt `qualitick_frontend` ouvert dans VS Code.
+
+Vérifiez les outils dans PowerShell :
+
+```powershell
+node --version
+yarn --version
+java -version
+adb version
+```
+
+Dans Android Studio, installez les composants SDK nécessaires, créez/démarrez un émulateur (Device Manager) ou connectez le téléphone en USB et acceptez sa demande d'autorisation. Vérifiez que l'appareil est détecté :
+
+```powershell
+adb devices
+```
+
+Un appareil doit apparaître avec l'état `device`.
+
+## 1. Configurer l'environnement mobile
+
+Depuis la racine `qualitick_frontend`, entrez dans `mobile` :
+
+```powershell
+Set-Location .\mobile
+```
+
+Créez `.env` depuis le modèle seulement s'il n'existe pas déjà, pour préserver les paramètres locaux :
+
+```powershell
+if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```
+
+Ouvrez `mobile/.env` et configurez les adresses de développement :
+
+- Pour **l'émulateur Android** : `REACT_APP_BACKEND_ENDPOINT=http://10.0.2.2:8080` et `REACT_APP_WS_BACKEND_HOST=10.0.2.2`.
+- Pour un **téléphone physique** : remplacez `10.0.2.2` par l'adresse IP locale de l'ordinateur sur le même réseau Wi-Fi. Le backend et le serveur WebSocket doivent accepter les connexions depuis le réseau local.
+- Gardez `REACT_APP_WS_BACKEND_PORT` identique au port réel du service WebSocket (exemple du dépôt : `9000`).
+
+`localhost` depuis l'application mobile désigne le téléphone/l'émulateur, pas le serveur backend de l'ordinateur. `10.0.2.2` est l'adresse spéciale de l'émulateur Android pour accéder à l'hôte Windows.
+
+Renseignez aussi les configurations Firebase et OAuth de développement fournies par l'équipe si vous testez ces intégrations. Android utilise notamment `mobile/android/app/google-services.json`. N'ajoutez pas de secrets serveur à `.env` : les valeurs intégrées à une application cliente peuvent être extraites. Ne remplacez pas des fichiers Firebase partagés sans confirmer l'environnement voulu.
+
+## 2. Installer les dépendances et générer la configuration
+
+Toujours depuis `mobile` :
+
+```powershell
+yarn install
+yarn env
+```
+
+`yarn env` lit `mobile/.env` et génère `src/env.generated.ts`. Le script `yarn android` régénère également l'environnement avant de compiler/lancer l'application.
+
+## 3. Démarrer le backend
+
+Démarrez le backend et le serveur WebSocket dans leurs projets respectifs. Pour l'émulateur, ils doivent écouter sur les ports configurés et être joignables depuis l'hôte Windows. Pour un téléphone physique, utilisez l'IP locale de l'ordinateur dans `.env` et autorisez les connexions pare-feu nécessaires.
+
+## 4. Démarrer Metro
+
+Dans un premier terminal PowerShell, depuis `mobile` :
+
+```powershell
+yarn start
+```
+
+Laissez Metro ouvert. Au premier lancement, attendez que Metro soit prêt.
+
+## 5. Compiler et lancer Android
+
+Dans un **deuxième** terminal PowerShell :
+
+```powershell
+Set-Location "C:\Users\PC\Desktop\Qualitick\qualitick_frontend\mobile"
+yarn android
+```
+
+Si le terminal est déjà à la racine du dépôt, `Set-Location .\mobile` convient. La compilation Gradle peut prendre plusieurs minutes au premier lancement. L'application devrait s'installer puis s'ouvrir sur l'émulateur ou l'appareil connecté.
+
+## 6. Modifier, recharger ou arrêter
+
+- Gardez les terminaux Metro et Android ouverts pendant le développement.
+- Les changements JavaScript/TypeScript sont normalement rechargés par Metro ; le menu développeur Android permet aussi de recharger manuellement.
+- Après modification d'une dépendance native, de Gradle ou d'une configuration native, arrêtez l'app et relancez `yarn android` ; une reconstruction native est nécessaire.
+- Pour arrêter Metro, utilisez `Ctrl+C` dans son terminal. Pour voir les journaux Android : `adb logcat`.
+
+## Dépannage
+
+- **`adb` introuvable** : ajoutez le dossier `platform-tools` de l'Android SDK au `PATH`, puis redémarrez le terminal.
+- **Aucun appareil détecté** : démarrez l'émulateur ou activez le débogage USB, acceptez la demande RSA, puis revérifiez avec `adb devices`.
+- **API inaccessible depuis l'émulateur** : vérifiez `REACT_APP_BACKEND_ENDPOINT=http://10.0.2.2:8080`, le backend et le pare-feu Windows.
+- **API inaccessible depuis un téléphone** : utilisez l'IP LAN de l'ordinateur, connectez téléphone et ordinateur au même réseau et autorisez le port du backend au pare-feu.
+- **Erreur de build Gradle/JDK** : vérifiez `java -version`, `JAVA_HOME` (JDK 17+) et les SDK installés dans Android Studio. Ouvrez `mobile/android` dans Android Studio pour lire les erreurs de synchronisation.
+- **Changement de `.env` non pris en compte** : arrêtez l'exécution, relancez `yarn env`, puis relancez `yarn android`.
+- **Erreur Metro** : arrêtez Metro avec `Ctrl+C`, puis relancez `yarn start --reset-cache`.
+- **iOS** : iOS ne peut pas être compilé avec Xcode sous Windows. Utilisez un Mac et le guide [run_ios_on_local.txt](run_ios_on_local.txt).
+
+## Vérifications facultatives
+
+Depuis `mobile` :
+
+```powershell
+yarn test --runInBand
+yarn lint
+npx tsc --noEmit
+```
+
+Le lancement local utilise la variante de développement et n'a pas besoin de keystore de publication. La signature Play Store est une procédure séparée ; ne placez jamais un keystore ou ses mots de passe dans Git.
