@@ -173,6 +173,37 @@ describe('FCMService (web)', () => {
 		expect(listenSpy).toHaveBeenCalled();
 	});
 
+	it('initialize: coalesces concurrent initialization and registers only once', async () => {
+		const FCMService = loadServiceClass();
+		const service = FCMService.getInstance();
+		jest.spyOn(service as any, 'isSupported').mockReturnValue(true);
+		jest.spyOn(service as any, 'requestPermission').mockResolvedValue(true);
+		jest.spyOn(service as any, 'initializeFirebase').mockImplementation(() => {
+			(service as any).messaging = {};
+		});
+		const registerTokenSpy = jest.spyOn(service as any, 'registerToken');
+
+		await Promise.all([service.initialize(), service.initialize(), service.initialize()]);
+
+		expect(registerTokenSpy).toHaveBeenCalledTimes(1);
+		expect(mockApiService.post).toHaveBeenCalledTimes(1);
+	});
+
+	it('initialize: skips posting an already-registered token on later calls', async () => {
+		const FCMService = loadServiceClass();
+		const service = FCMService.getInstance();
+		jest.spyOn(service as any, 'isSupported').mockReturnValue(true);
+		jest.spyOn(service as any, 'requestPermission').mockResolvedValue(true);
+		jest.spyOn(service as any, 'initializeFirebase').mockImplementation(() => {
+			(service as any).messaging = {};
+		});
+
+		await service.initialize();
+		await service.initialize();
+
+		expect(mockApiService.post).toHaveBeenCalledTimes(1);
+	});
+
 	it('initialize: reuses existing Firebase app', async () => {
 		mockGetApps.mockReturnValue([{ name: 'default' }] as any);
 		const FCMService = loadServiceClass();

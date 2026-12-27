@@ -165,6 +165,30 @@ describe('SocialLoginButton', () => {
       expect(mockOnSuccess).toHaveBeenCalledWith(mockResult);
     });
 
+    it('should only deliver Google sign-in events to the Google button', () => {
+      const googleSuccess = jest.fn();
+      const facebookSuccess = jest.fn();
+      const appleSuccess = jest.fn();
+
+      render(
+        <>
+          <SocialLoginButton provider="google" onSuccess={googleSuccess} />
+          <SocialLoginButton provider="facebook" onSuccess={facebookSuccess} />
+          <SocialLoginButton provider="apple" onSuccess={appleSuccess} />
+        </>,
+      );
+
+      const result = { provider: 'google' };
+      act(() => {
+        window.dispatchEvent(new CustomEvent('googleSignInSuccess', { detail: result }));
+      });
+
+      expect(googleSuccess).toHaveBeenCalledTimes(1);
+      expect(googleSuccess).toHaveBeenCalledWith(result);
+      expect(facebookSuccess).not.toHaveBeenCalled();
+      expect(appleSuccess).not.toHaveBeenCalled();
+    });
+
     it('should handle successful authentication without onSuccess callback', async () => {
       mockSignInWithGooglePopup.mockResolvedValueOnce({ user: 'test' });
       

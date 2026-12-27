@@ -47,6 +47,7 @@ class FCMService {
   private messageHandlers: MessageHandler[] = [];
   private unsubscribeForeground: (() => void) | null = null;
   private currentToken: string | null = null;
+  private initializationPromise: Promise<void> | null = null;
 
   private constructor() {
     this.apiService = AuthenticatedApiService.getInstance();
@@ -65,11 +66,22 @@ class FCMService {
    * Initializes Firebase, requests permission, registers the token with the backend
    * and wires up foreground message handling.
    */
-  public async initialize(): Promise<void> {
+  public initialize(): Promise<void> {
     if (!this.isSupported()) {
-      return;
+      return Promise.resolve();
     }
 
+    if (this.initializationPromise) {
+      return this.initializationPromise;
+    }
+
+    this.initializationPromise = this.initializeOnce().finally(() => {
+      this.initializationPromise = null;
+    });
+    return this.initializationPromise;
+  }
+
+  private async initializeOnce(): Promise<void> {
     this.initializeFirebase();
 
     const granted = await this.requestPermission();
@@ -150,16 +162,16 @@ class FCMService {
     try {
       const vapidKey = (config.firebase as any).vapidKey;
       const token = await getToken(this.messaging, { vapidKey });
-      if (!token) {
+      if (!token || token === this.currentToken) {
         return;
       }
-      this.currentToken = token;
       const deviceId = await this.deviceIdService.getDeviceId();
       await this.apiService.post('/accounts/fcm-token/', {
         token,
         platform: 'web',
         device_id: deviceId,
       });
+      this.currentToken = token;
     } catch {
       // Token registration failure is non-fatal
     }

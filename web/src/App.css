@@ -1879,7 +1879,7 @@ a:hover {
 
 [dir="rtl"] .auth-footer-bottom-content,
 .auth-footer-modern.rtl .auth-footer-bottom-content {
-  flex-direction: row-reverse;
+  /* flex-direction: row-reverse; */
   justify-content: space-between;
 }
 
@@ -1890,7 +1890,7 @@ a:hover {
 
 [dir="rtl"] .auth-footer-bottom-links,
 .auth-footer-modern.rtl .auth-footer-bottom-links {
-  flex-direction: row-reverse;
+  /* flex-direction: row-reverse; */
 }
 [dir="rtl"] .form-input-group .form-control {
   padding-left: 3rem;

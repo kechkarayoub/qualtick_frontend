@@ -28,6 +28,10 @@ const SocialLoginButton: React.FC<SocialLoginButtonProps> = ({
   const socialAuth = SocialAuthService.getInstance();
 
   useEffect(() => {
+    if (provider !== 'google') {
+      return;
+    }
+
     // Listen for Google Sign-In events
     const handleGoogleSuccess = (event: CustomEvent) => {
       setIsLoading(false);
@@ -52,7 +56,7 @@ const SocialLoginButton: React.FC<SocialLoginButtonProps> = ({
       window.removeEventListener('googleSignInError', handleGoogleError as EventListener);
       window.removeEventListener('googleSignInCancelled', handleGoogleCancelled);
     };
-  }, [onSuccess, onError]);
+  }, [provider, onSuccess, onError]);
 
   const handleClick = async () => {
     if (disabled || isLoading) return;
