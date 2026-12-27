@@ -60,8 +60,8 @@ describe('ProfileScreen', () => {
 				username: 'alice',
 				email: 'alice@example.com',
 				user_phone_number: '+123',
-				isEmailVerified: true,
-				createdAt: '2025-01-01T00:00:00.000Z',
+				is_user_email_validated: true,
+				date_joined: '2025-01-01T00:00:00.000Z',
 			},
 		});
 	});
@@ -81,7 +81,7 @@ describe('ProfileScreen', () => {
 	});
 
 	it('renders fallback values when user data is missing', () => {
-		mockUseAuth.mockReturnValueOnce({ user: { isEmailVerified: false } });
+		mockUseAuth.mockReturnValueOnce({ user: { is_user_email_validated: false } });
 		const tree = renderWithAct();
 
 		expect(tree.root.findAllByProps({ children: 'common:notProvided' }).length).toBeGreaterThan(0);

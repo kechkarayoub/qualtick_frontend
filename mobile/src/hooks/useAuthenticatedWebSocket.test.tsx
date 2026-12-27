@@ -15,7 +15,7 @@ jest.mock('./useAuth', () => ({
 
 jest.mock('./useWebSocket', () => ({
 	__esModule: true,
-	default: () => ({
+	useProfileWebSocket: () => ({
 		connect: (...args: any[]) => mockConnect(...args),
 		disconnect: (...args: any[]) => mockDisconnect(...args),
 		isConnected: true,

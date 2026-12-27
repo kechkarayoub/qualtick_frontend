@@ -14,6 +14,7 @@ import SecureStorageService from './SecureStorageService';
 
 export interface WebSocketMessage {
   type: string;
+  action?: string;
   data: any;
   deviceId?: string;
   timestamp?: string;
@@ -196,6 +197,12 @@ class WebSocketService {
         try {
           const message: WebSocketMessage = JSON.parse(event.data);
 
+          const messageDeviceId = (message as WebSocketMessage & { device_id?: string }).device_id || message.deviceId;
+          const currentDeviceId = await this.deviceIdService.getDeviceId();
+          if (messageDeviceId && messageDeviceId === currentDeviceId) {
+            return;
+          }
+
           if (message.type === 'auth_error') {
             if ((message.error === 'token_blacklisted' || message.error === 'invalid_token') && this.logoutHandler) {
               await this.logoutHandler();
@@ -206,7 +213,7 @@ class WebSocketService {
             return;
           }
 
-          this.emitMessage(message);
+          this.emitMessage({ ...message, deviceId: messageDeviceId });
         } catch {
           this.updateConnectionState({
             error: 'Invalid WebSocket payload received',

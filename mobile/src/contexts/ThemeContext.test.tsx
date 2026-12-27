@@ -7,6 +7,18 @@ import { ThemeProvider, useTheme } from './ThemeContext';
 
 const mockUseAuth = jest.fn();
 const mockUseColorScheme = jest.fn();
+const mockUpdateSettings = jest.fn();
+
+jest.mock('../hooks/useUpdateSettings', () => ({
+	__esModule: true,
+	default: () => mockUpdateSettings,
+}));
+
+jest.mock('react-i18next', () => ({
+	useTranslation: () => ({
+		i18n: { language: 'en', t: (key: string) => key },
+	}),
+}));
 
 jest.mock('../hooks/useAuth', () => ({
 	__esModule: true,
@@ -27,6 +39,7 @@ describe('ThemeContext', () => {
 	beforeEach(() => {
 		jest.clearAllMocks();
 		mockUseAuth.mockReturnValue({ user: null });
+		mockUpdateSettings.mockResolvedValue({});
 		mockUseColorScheme.mockReturnValue('light');
 		useColorSchemeSpy.mockImplementation(() => mockUseColorScheme());
 	});
@@ -77,7 +90,8 @@ describe('ThemeContext', () => {
 		expect(tree.root.findByProps({ children: 'dark:dark' })).toBeTruthy();
 	});
 
-	it('setTheme updates theme state', () => {
+	it('persists and updates theme state for an authenticated user', async () => {
+		mockUseAuth.mockReturnValue({ user: { id: 1, user_theme: 'default' } });
 		const Probe = () => {
 			const { theme, resolvedTheme, setTheme } = useTheme();
 			return (
@@ -94,10 +108,27 @@ describe('ThemeContext', () => {
 		);
 
 		const button = tree.root.findByType(TouchableOpacity);
-		ReactTestRenderer.act(() => {
-			button.props.onPress();
+		await ReactTestRenderer.act(async () => {
+			await button.props.onPress();
 		});
 
+		expect(mockUpdateSettings).toHaveBeenCalledWith({ user_theme: 'light' }, 'en');
 		expect(tree.root.findByProps({ children: 'light:light' })).toBeTruthy();
+	});
+
+	it('does not apply a theme change if persistence fails', async () => {
+		mockUseAuth.mockReturnValue({ user: { id: 1, user_theme: 'default' } });
+		mockUpdateSettings.mockRejectedValueOnce(new Error('request failed'));
+		const Probe = () => {
+			const { theme, setTheme } = useTheme();
+			return <TouchableOpacity onPress={() => setTheme('dark')}><Text>{theme}</Text></TouchableOpacity>;
+		};
+		const tree = renderWithAct(<ThemeProvider><Probe /></ThemeProvider>);
+
+		await ReactTestRenderer.act(async () => {
+			await tree.root.findByType(TouchableOpacity).props.onPress();
+		});
+
+		expect(tree.root.findByProps({ children: 'default' })).toBeTruthy();
 	});
 });

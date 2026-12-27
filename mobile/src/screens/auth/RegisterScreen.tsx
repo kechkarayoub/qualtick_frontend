@@ -33,8 +33,8 @@ import { useTheme } from '../../contexts/ThemeContext';
 import { ToastAndroid, Alert, Platform as RNPlatform } from 'react-native';
 import { useLanguage } from '../../contexts/LanguageContext';
 import useAuth from '../../hooks/useAuth';
-import { RegisterCredentials, SocialLoginCredentials } from '../../types/auth.types';
-import { SocialAuthResult } from '../../services/SocialAuthService';
+import { RegisterCredentials, SocialAuthResult, SocialRegisterCredentials } from '../../types/auth.types';
+import { CLIENT_SUPPORTED_SOCIAL_PROVIDERS } from '../../config/socialProviders';
 import config from '../../config/config';
 import { usePrivacyPolicyModal, useTermsOfServiceModal, useCookiesPolicyModal } from '../../components/modals/ModalManager';
 import ConsentManager, { ConsentData } from '../../utils/ConsentManager';
@@ -47,7 +47,7 @@ const RegisterScreen: React.FC = () => {
   const { colors } = useTheme();
   const { language } = useLanguage();
   const navigation = useNavigation<RegisterScreenNavigationProp>();
-  const { register, socialLogin, isRegistering } = useAuth();
+  const { register, socialRegister, isRegistering } = useAuth();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [showOAuthConsent, setShowOAuthConsent] = useState(false);
@@ -253,16 +253,28 @@ const RegisterScreen: React.FC = () => {
     if (!pendingSocialAuth) return;
 
     try {
-      const socialLoginData: SocialLoginCredentials = {
+      const commonCredentials = {
         email: pendingSocialAuth.result.user.email,
-        id_token: pendingSocialAuth.result.idToken,
-        type_third_party: pendingSocialAuth.result.provider,
         from_platform: Platform.OS as 'android' | 'ios',
         selected_language: language,
+        first_name: pendingSocialAuth.result.user.firstName,
+        last_name: pendingSocialAuth.result.user.lastName,
+        user_image_url: pendingSocialAuth.result.user.photo,
         consentData,
       };
+      const socialRegisterData: SocialRegisterCredentials = pendingSocialAuth.result.provider === 'facebook'
+        ? {
+          ...commonCredentials,
+          type_third_party: 'facebook',
+          access_token: pendingSocialAuth.result.accessToken,
+        }
+        : {
+          ...commonCredentials,
+          type_third_party: pendingSocialAuth.result.provider,
+          id_token: pendingSocialAuth.result.idToken,
+        };
       
-      await socialLogin(socialLoginData);
+      await socialRegister(socialRegisterData);
       
       // Record consent for audit purposes
       ConsentManager.recordConsent(consentData, pendingSocialAuth.result.user.email);
@@ -341,7 +353,7 @@ const RegisterScreen: React.FC = () => {
                   />
                 )}
                 
-                {config.features.enableFacebookLogin && (
+                {config.features.enableFacebookLogin && CLIENT_SUPPORTED_SOCIAL_PROVIDERS.facebook && (
                   <SocialLoginButton
                     provider="facebook"
                     onSuccess={handleSocialLoginSuccess}
@@ -349,7 +361,7 @@ const RegisterScreen: React.FC = () => {
                   />
                 )}
                 
-                {config.features.enableAppleLogin && (
+                {config.features.enableAppleLogin && CLIENT_SUPPORTED_SOCIAL_PROVIDERS.apple && (
                   <SocialLoginButton
                     provider="apple"
                     onSuccess={handleSocialLoginSuccess}

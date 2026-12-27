@@ -92,11 +92,12 @@ const useWebSocket = (): UseWebSocketReturn => {
 
 export const useProfileWebSocket = () => {
   const { t } = useTranslation();
+  const { logout } = useAuth();
   const { subscribe, ...rest } = useWebSocket();
 
   useEffect(() => {
     const unsubscribeProfileUpdate = subscribe('profile_update', (message) => {
-      if (message?.data?.action === 'profile_updated') {
+      if (message?.action === 'profile_updated') {
         Toast.show({
           type: 'success',
           text1: t('websockets:profile.updatedRemotely', { defaultValue: 'Profile updated from another device' }),
@@ -105,24 +106,26 @@ export const useProfileWebSocket = () => {
     });
 
     const unsubscribePasswordUpdate = subscribe('profile_password_update', (message) => {
-      if (message?.data?.action === 'password_changed') {
+      if (message?.action === 'password_changed') {
         Toast.show({
           type: 'info',
           text1: t('websockets:auth.passwordChangedElsewhere', {
             defaultValue: 'Password changed from another device. You will be logged out.',
           }),
         });
+        logout().catch((error) => console.error('Failed to end session after password change:', error));
       }
     });
 
     const unsubscribePasswordReset = subscribe('profile_password_reset', (message) => {
-      if (message?.data?.action === 'logout_required') {
+      if (message?.action === 'logout_required') {
         Toast.show({
           type: 'info',
           text1: t('websockets:auth.passwordReset', {
             defaultValue: 'Password was reset. You will be logged out.',
           }),
         });
+        logout().catch((error) => console.error('Failed to end session after password reset:', error));
       }
     });
 
@@ -131,7 +134,7 @@ export const useProfileWebSocket = () => {
       unsubscribePasswordUpdate();
       unsubscribePasswordReset();
     };
-  }, [subscribe, t]);
+  }, [logout, subscribe, t]);
 
   return rest;
 };

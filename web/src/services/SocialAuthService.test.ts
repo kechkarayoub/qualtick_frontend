@@ -6,12 +6,41 @@
 
 import SocialAuthService from './SocialAuthService';
 
+const mockSignInWithPopup = jest.fn();
+
+jest.mock('../config/config', () => ({
+  __esModule: true,
+  default: { firebase: { apiKey: 'api', authDomain: 'example.firebaseapp.com', projectId: 'project', appId: 'app' } },
+}));
+jest.mock('firebase/app', () => ({
+  getApps: () => [{ name: 'test-app' }],
+  initializeApp: jest.fn(() => ({ name: 'test-app' })),
+}));
+jest.mock('firebase/auth', () => {
+  class MockFacebookAuthProvider {
+    static credentialFromResult = jest.fn();
+    addScope = jest.fn();
+    setCustomParameters = jest.fn();
+  }
+  class MockOAuthProvider {
+    static credentialFromResult = jest.fn();
+    addScope = jest.fn();
+    setCustomParameters = jest.fn();
+  }
+  return {
+    FacebookAuthProvider: MockFacebookAuthProvider,
+    OAuthProvider: MockOAuthProvider,
+    getAuth: jest.fn(() => ({ name: 'auth' })),
+    signInWithPopup: (...args: any[]) => mockSignInWithPopup(...args),
+  };
+});
+
 // Mock environment variables
 const mockEnv = {
   REACT_APP_ENABLE_GOOGLE_LOGIN: 'true',
   REACT_APP_GOOGLE_SIGN_IN_WEB_CLIENT_ID: 'test-google-client-id',
   REACT_APP_ENABLE_FACEBOOK_LOGIN: 'false',
-  REACT_APP_FACEBOOK_SIGN_IN_WEB_CLIENT_ID: '',
+  REACT_APP_FACEBOOK_SIGN_IN_WEB_CLIENT_ID: 'facebook-app-id',
   REACT_APP_ENABLE_APPLE_LOGIN: 'false',
   REACT_APP_APPLE_SIGN_IN_WEB_CLIENT_ID: '',
 };
@@ -117,7 +146,7 @@ describe('SocialAuthService', () => {
         expect(service.isFacebookLoginEnabled()).toBe(false);
       });
 
-      it('should return true when Facebook login is enabled', () => {
+      it('should be available when enabled and configured', () => {
         process.env.REACT_APP_ENABLE_FACEBOOK_LOGIN = 'true';
         process.env.REACT_APP_FACEBOOK_SIGN_IN_WEB_CLIENT_ID = 'test-facebook-id';
         
@@ -134,7 +163,7 @@ describe('SocialAuthService', () => {
         expect(service.isAppleLoginEnabled()).toBe(false);
       });
 
-      it('should return true when Apple login is enabled', () => {
+      it('should be available when enabled and configured', () => {
         process.env.REACT_APP_ENABLE_APPLE_LOGIN = 'true';
         process.env.REACT_APP_APPLE_SIGN_IN_WEB_CLIENT_ID = 'test-apple-id';
         
@@ -154,7 +183,7 @@ describe('SocialAuthService', () => {
       expect(providers).toEqual(['google']);
     });
 
-    it('should return multiple providers when enabled', () => {
+    it('should advertise configured Facebook and Apple providers when enabled', () => {
       process.env.REACT_APP_ENABLE_FACEBOOK_LOGIN = 'true';
       process.env.REACT_APP_FACEBOOK_SIGN_IN_WEB_CLIENT_ID = 'test-facebook-id';
       process.env.REACT_APP_ENABLE_APPLE_LOGIN = 'true';
@@ -220,6 +249,44 @@ describe('SocialAuthService', () => {
       const newService = SocialAuthService.getInstance();
       
       await expect(newService.signInWithGooglePopup()).rejects.toThrow('Google login is not enabled');
+    });
+  });
+
+  describe('Facebook and Apple Sign-In', () => {
+    const firebaseAuth = require('firebase/auth');
+    const user = { uid: 'provider-user', email: 'user@example.com', displayName: 'Jane Doe', photoURL: 'https://img' };
+
+    it('returns the Facebook provider access token', async () => {
+      process.env.REACT_APP_ENABLE_FACEBOOK_LOGIN = 'true';
+      process.env.REACT_APP_FACEBOOK_SIGN_IN_WEB_CLIENT_ID = 'facebook-app-id';
+      firebaseAuth.FacebookAuthProvider.credentialFromResult.mockReturnValue({ accessToken: 'fb-access-token' });
+      mockSignInWithPopup.mockResolvedValue({ user });
+
+      const result = await service.signInWithFacebook();
+      expect(result).toEqual({ provider: 'facebook', accessToken: 'fb-access-token', user: {
+        id: 'provider-user', email: 'user@example.com', firstName: 'Jane', lastName: 'Doe', picture: 'https://img',
+      } });
+    });
+
+    it('returns the Apple provider ID token', async () => {
+      process.env.REACT_APP_ENABLE_APPLE_LOGIN = 'true';
+      process.env.REACT_APP_APPLE_SIGN_IN_WEB_CLIENT_ID = 'com.example.web';
+      firebaseAuth.OAuthProvider.credentialFromResult.mockReturnValue({ idToken: 'apple-id-token' });
+      mockSignInWithPopup.mockResolvedValue({ user });
+
+      const result = await service.signInWithApple();
+      expect(result).toEqual({ provider: 'apple', idToken: 'apple-id-token', user: {
+        id: 'provider-user', email: 'user@example.com', firstName: 'Jane', lastName: 'Doe', picture: 'https://img',
+      } });
+    });
+
+    it('rejects a provider result without its backend token', async () => {
+      process.env.REACT_APP_ENABLE_FACEBOOK_LOGIN = 'true';
+      process.env.REACT_APP_FACEBOOK_SIGN_IN_WEB_CLIENT_ID = 'facebook-app-id';
+      firebaseAuth.FacebookAuthProvider.credentialFromResult.mockReturnValue(null);
+      mockSignInWithPopup.mockResolvedValue({ user });
+
+      await expect(service.signInWithFacebook()).rejects.toThrow('Facebook did not return an access token');
     });
   });
 
@@ -297,7 +364,7 @@ describe('SocialAuthService', () => {
               lastName: 'Doe',
               picture: 'https://example.com/photo.jpg',
             }),
-            accessToken: mockToken,
+            idToken: mockToken,
           }),
         })
       );

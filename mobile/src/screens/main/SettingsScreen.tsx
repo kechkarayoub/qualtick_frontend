@@ -17,12 +17,15 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useTranslation } from 'react-i18next';
 import { useNavigation } from '@react-navigation/native';
 import { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
+import Toast from 'react-native-toast-message';
 import { useTheme } from '../../contexts/ThemeContext';
 import { useLanguage } from '../../contexts/LanguageContext';
 import useAuth from '../../hooks/useAuth';
+import useUpdateSettings from '../../hooks/useUpdateSettings';
 import CustomButton from '../../components/form/CustomButton';
 import ThemeSelector from '../../components/ThemeSelector';
 import LanguagePicker from '../../components/LanguagePicker';
+import TimezonePicker from '../../components/TimezonePicker';
 import AppHeader from '../../components/AppHeader';
 import { MainTabParamList } from '../../navigation/AppNavigation';
 
@@ -30,9 +33,11 @@ const SettingsScreen: React.FC = () => {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const { language } = useLanguage();
-  const { logout } = useAuth();
+  const { logout, user } = useAuth();
+  const updateSettings = useUpdateSettings();
   const navigation = useNavigation<BottomTabNavigationProp<MainTabParamList>>();
   const [showLanguagePicker, setShowLanguagePicker] = useState(false);
+  const [showTimezonePicker, setShowTimezonePicker] = useState(false);
   const [pushNotificationsEnabled, setPushNotificationsEnabled] = useState(true);
   const [emailNotificationsEnabled, setEmailNotificationsEnabled] = useState(false);
 
@@ -87,6 +92,19 @@ const SettingsScreen: React.FC = () => {
     }
   };
 
+  const handleTimezoneSelect = async (timezone: string) => {
+    try {
+      await updateSettings({ user_timezone: timezone }, language);
+    } catch (error: any) {
+      Toast.show({
+        type: 'error',
+        text1: t('errors:title', { defaultValue: 'Error' }),
+        text2: error?.response?.data?.message || t('settings:preferences.updateError', { defaultValue: 'Failed to update settings' }),
+      });
+      throw error;
+    }
+  };
+
   return (
     <>
       <AppHeader 
@@ -119,6 +137,21 @@ const SettingsScreen: React.FC = () => {
               <Text style={[styles.arrow, { color: colors.textSecondary }]}>
                 →
               </Text>
+            </View>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={styles.settingRow}
+            onPress={() => setShowTimezonePicker(true)}
+          >
+            <Text style={[styles.settingLabel, { color: colors.text }]}>
+              {t('settings:timezone')}
+            </Text>
+            <View style={styles.languageDisplay}>
+              <Text style={[styles.settingValue, { color: colors.textSecondary }]}>
+                {user?.user_timezone || 'UTC'}
+              </Text>
+              <Text style={[styles.arrow, { color: colors.textSecondary }]}>→</Text>
             </View>
           </TouchableOpacity>
         </View>
@@ -232,6 +265,12 @@ const SettingsScreen: React.FC = () => {
         <LanguagePicker
           visible={showLanguagePicker}
           onClose={() => setShowLanguagePicker(false)}
+        />
+        <TimezonePicker
+          visible={showTimezonePicker}
+          currentTimezone={user?.user_timezone || 'UTC'}
+          onClose={() => setShowTimezonePicker(false)}
+          onSelect={handleTimezoneSelect}
         />
       </ScrollView>
     </>

@@ -37,8 +37,8 @@ import AppHeader from '../../components/AppHeader';
 import { useTheme } from '../../contexts/ThemeContext';
 import { useLanguage } from '../../contexts/LanguageContext';
 import useAuth from '../../hooks/useAuth';
-import { LoginCredentials, ResendEmailVerificationCredentials, SocialLoginCredentials } from '../../types/auth.types';
-import { SocialAuthResult } from '../../services/SocialAuthService';
+import { LoginCredentials, ResendEmailVerificationCredentials, SocialAuthResult, SocialLoginCredentials } from '../../types/auth.types';
+import { CLIENT_SUPPORTED_SOCIAL_PROVIDERS } from '../../config/socialProviders';
 import Toast from 'react-native-toast-message';
 import config from '../../config/config';
 
@@ -136,13 +136,14 @@ const LoginScreen: React.FC = () => {
 
   const handleSocialLoginSuccess = async (result: SocialAuthResult) => {
     try {
-      const socialLoginData: SocialLoginCredentials = {
+      const commonCredentials = {
         email: result.user.email,
-        id_token: result.idToken,
-        type_third_party: result.provider,
         from_platform: Platform.OS as 'android' | 'ios',
         selected_language: language,
       };
+      const socialLoginData: SocialLoginCredentials = result.provider === 'facebook'
+        ? { ...commonCredentials, type_third_party: 'facebook', access_token: result.accessToken }
+        : { ...commonCredentials, type_third_party: result.provider, id_token: result.idToken };
       
       await socialLogin(socialLoginData);
     } catch (error) {
@@ -302,7 +303,7 @@ const LoginScreen: React.FC = () => {
                   />
                 )}
                 
-                {config.features.enableFacebookLogin && (
+                {config.features.enableFacebookLogin && CLIENT_SUPPORTED_SOCIAL_PROVIDERS.facebook && (
                   <SocialLoginButton
                     provider="facebook"
                     onSuccess={handleSocialLoginSuccess}
@@ -310,7 +311,7 @@ const LoginScreen: React.FC = () => {
                   />
                 )}
                 
-                {config.features.enableAppleLogin && (
+                {config.features.enableAppleLogin && CLIENT_SUPPORTED_SOCIAL_PROVIDERS.apple && (
                   <SocialLoginButton
                     provider="apple"
                     onSuccess={handleSocialLoginSuccess}

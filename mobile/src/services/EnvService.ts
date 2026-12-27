@@ -32,12 +32,15 @@ interface EnvConfig {
   REACT_APP_FACEBOOK_SIGN_IN_ANDROID_CLIENT_ID: string;
   REACT_APP_FACEBOOK_SIGN_IN_IOS_CLIENT_ID: string;
   REACT_APP_FACEBOOK_SIGN_IN_WEB_CLIENT_ID: string;
+  REACT_APP_FACEBOOK_APP_ID: string;
+  REACT_APP_FACEBOOK_CLIENT_TOKEN: string;
   REACT_APP_GOOGLE_SIGN_IN_ANDROID_CLIENT_ID: string;
   REACT_APP_GOOGLE_SIGN_IN_IOS_CLIENT_ID: string;
   REACT_APP_GOOGLE_SIGN_IN_WEB_CLIENT_ID: string;
   REACT_APP_APPLE_SIGN_IN_ANDROID_CLIENT_ID: string;
   REACT_APP_APPLE_SIGN_IN_IOS_CLIENT_ID: string;
   REACT_APP_APPLE_SIGN_IN_WEB_CLIENT_ID: string;
+  REACT_APP_APPLE_REDIRECT_URI: string;
   
   // Firebase Configuration
   REACT_APP_FIREBASE_VAPID_KEY: string;
@@ -129,7 +132,7 @@ class EnvService {
    * Get boolean environment variable
    */
   public getBoolean(key: keyof EnvConfig, defaultValue: boolean = false): boolean {
-    const value = this.get(key, String(defaultValue)).toLowerCase();
+    const value = String(this.get(key, String(defaultValue))).toLowerCase();
     if(key === 'REACT_APP_ENABLE_SIGNUP') {
       console.log(`Debug: REACT_APP_ENABLE_SIGNUP raw value = ${this.get(key)}`);
     }
@@ -202,6 +205,8 @@ class EnvService {
         enabled: this.getBoolean('REACT_APP_ENABLE_GOOGLE_LOGIN'),
       },
       facebook: {
+        appId: this.get('REACT_APP_FACEBOOK_APP_ID'),
+        clientToken: this.get('REACT_APP_FACEBOOK_CLIENT_TOKEN'),
         androidClientId: this.get('REACT_APP_FACEBOOK_SIGN_IN_ANDROID_CLIENT_ID'),
         iosClientId: this.get('REACT_APP_FACEBOOK_SIGN_IN_IOS_CLIENT_ID'),
         webClientId: this.get('REACT_APP_FACEBOOK_SIGN_IN_WEB_CLIENT_ID'),
@@ -211,6 +216,7 @@ class EnvService {
         androidClientId: this.get('REACT_APP_APPLE_SIGN_IN_ANDROID_CLIENT_ID'),
         iosClientId: this.get('REACT_APP_APPLE_SIGN_IN_IOS_CLIENT_ID'),
         webClientId: this.get('REACT_APP_APPLE_SIGN_IN_WEB_CLIENT_ID'),
+        redirectUri: this.get('REACT_APP_APPLE_REDIRECT_URI'),
         enabled: this.getBoolean('REACT_APP_ENABLE_APPLE_LOGIN'),
       },
     };

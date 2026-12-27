@@ -75,6 +75,18 @@ La commande mobile exécute aussi `scripts/generate-env.ts` afin de générer la
 - Pour signer Android, créez localement `mobile/android/keystore.properties` avec `storeFile`, `storePassword`, `keyAlias` et `keyPassword`; ce fichier et le keystore sont ignorés par Git. Sans cette configuration, la variante release n'est pas signée pour le store.
 - Pour iOS, ouvrez le workspace généré par `pod install`, sélectionnez une équipe de signature et configurez le profil de provisionnement de production.
 
+## Connexion sociale
+
+Les parcours natifs Facebook et Apple utilisent des jetons vérifiés par le backend : Facebook envoie `access_token`; Apple et Google envoient `id_token`. Configurez d'abord Facebook et Apple dans les portails développeur correspondants et autorisez leurs identifiants d'audience dans le backend.
+
+- Facebook : renseignez `REACT_APP_FACEBOOK_APP_ID` et `REACT_APP_FACEBOOK_CLIENT_TOKEN` dans le `.env` mobile (valeurs publiques SDK uniquement), et activez `REACT_APP_ENABLE_FACEBOOK_LOGIN=true`. L'identifiant d'application doit être identique à `FACEBOOK_APP_ID` côté backend. Le manifeste Android, le schéma URL iOS et le rappel d'URL AppDelegate sont configurés dans le projet natif.
+- Apple iOS : activez Sign In with Apple pour l'App ID correspondant, sélectionnez une équipe de signature Xcode et vérifiez que l'identifiant client Apple est autorisé par `APPLE_SIGN_IN_CLIENT_IDS` côté backend.
+- Apple Android : définissez `REACT_APP_APPLE_SIGN_IN_ANDROID_CLIENT_ID` sur le Service ID Apple et `REACT_APP_APPLE_REDIRECT_URI` sur l'URL HTTPS de retour déclarée pour ce Service ID. La redirection doit correspondre exactement à celle enregistrée chez Apple.
+- Activez chaque fournisseur avec son indicateur `REACT_APP_ENABLE_*_LOGIN`; les boutons restent cachés lorsque la configuration nécessaire à la plateforme manque.
+- N'ajoutez jamais `FACEBOOK_APP_SECRET` dans l'application mobile ou son `.env`; il est réservé au backend.
+
+Après toute modification d'environnement native, reconstruisez l'application; un rechargement Metro ne met pas à jour les valeurs natives compilées.
+
 ## Vérification
 
 ```powershell

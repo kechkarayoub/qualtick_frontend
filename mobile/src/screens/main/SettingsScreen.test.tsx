@@ -7,6 +7,7 @@ import SettingsScreen from './SettingsScreen';
 const mockNavigate = jest.fn();
 const mockLogout = jest.fn();
 const mockUseLanguage = jest.fn();
+const mockUpdateSettings = jest.fn();
 const mockT = jest.fn((key: string, opts?: any) => {
 	if (key === 'home:welcome.greeting') {
 		return `hello:${opts?.name}`;
@@ -43,7 +44,13 @@ jest.mock('../../hooks/useAuth', () => ({
 	__esModule: true,
 	default: () => ({
 		logout: (...args: any[]) => mockLogout(...args),
+		user: { user_timezone: 'UTC' },
 	}),
+}));
+
+jest.mock('../../hooks/useUpdateSettings', () => ({
+	__esModule: true,
+	default: () => mockUpdateSettings,
 }));
 
 jest.mock('../../components/AppHeader', () => ({
@@ -90,6 +97,19 @@ jest.mock('../../components/LanguagePicker', () => ({
 	},
 }));
 
+jest.mock('../../components/TimezonePicker', () => ({
+	__esModule: true,
+	default: ({ visible, onClose, onSelect }: any) => {
+		const ReactLocal = require('react');
+		const { TouchableOpacity, Text } = require('react-native');
+		return ReactLocal.createElement(
+			TouchableOpacity,
+			{ testID: `TimezonePicker:${String(visible)}`, onPress: () => onSelect('Europe/Paris'), onClose },
+			ReactLocal.createElement(Text, null, `TimezonePicker:${String(visible)}`)
+		);
+	},
+}));
+
 jest.mock('@react-native-async-storage/async-storage', () => ({
 	getItem: jest.fn().mockResolvedValue(null),
 	setItem: jest.fn().mockResolvedValue(undefined),
@@ -116,6 +136,7 @@ describe('SettingsScreen', () => {
 		jest.clearAllMocks();
 		mockUseLanguage.mockReturnValue({ language: 'en' });
 		mockLogout.mockResolvedValue(undefined);
+		mockUpdateSettings.mockResolvedValue({ user_timezone: 'Europe/Paris' });
 	});
 
 	it('renders settings sections and default language display', () => {
@@ -129,6 +150,8 @@ describe('SettingsScreen', () => {
 		expect(tree.root.findByProps({ children: 'ThemeSelector' })).toBeTruthy();
 		expect(tree.root.findByProps({ children: 'English 🇺🇸' })).toBeTruthy();
 		expect(tree.root.findByProps({ children: 'LanguagePicker:false' })).toBeTruthy();
+		expect(tree.root.findByProps({ children: 'UTC' })).toBeTruthy();
+		expect(tree.root.findByProps({ children: 'TimezonePicker:false' })).toBeTruthy();
 	});
 
 	it('shows localized language names for fr and ar', () => {
@@ -170,6 +193,20 @@ describe('SettingsScreen', () => {
 		});
 
 		expect(mockNavigate).toHaveBeenCalledWith('Profile');
+	});
+
+	it('persists selected timezone through the settings endpoint', async () => {
+		const tree = renderWithAct();
+		const timezoneRow = tree.root.findByProps({ children: 'UTC' });
+		const row = findPressableAncestor(timezoneRow);
+		ReactTestRenderer.act(() => row!.props.onPress());
+		const picker = tree.root.findByProps({ testID: 'TimezonePicker:true' });
+
+		await ReactTestRenderer.act(async () => {
+			await picker.props.onPress();
+		});
+
+		expect(mockUpdateSettings).toHaveBeenCalledWith({ user_timezone: 'Europe/Paris' }, 'en');
 	});
 
 	it('triggers switches callbacks and handles logout success/error', async () => {

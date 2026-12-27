@@ -97,6 +97,11 @@ android {
         // Help react-native-config locate the proper BuildConfig class
         // See: https://github.com/luggit/react-native-config#advanced-android-setup
         resValue "string", "build_config_package", "com.qualitick.app"
+        def facebookAppId = project.env.get("REACT_APP_FACEBOOK_APP_ID", "")
+        def facebookClientToken = project.env.get("REACT_APP_FACEBOOK_CLIENT_TOKEN", "")
+        resValue "string", "facebook_app_id", facebookAppId
+        resValue "string", "facebook_client_token", facebookClientToken
+        resValue "string", "fb_login_protocol_scheme", "fb${facebookAppId}"
     }
     signingConfigs {
         debug {

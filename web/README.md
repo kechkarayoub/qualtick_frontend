@@ -76,6 +76,12 @@ Le chiffrement côté navigateur avec une clé embarquée dans le bundle ne prot
 
 Pour le lancement en local, consulter [run_web_on_local.txt](../set%20up/run_web_on_local.txt).
 
+### Connexion sociale Facebook et Apple
+
+Les connexions web utilisent Firebase Authentication avec fenêtres popup. Activez Facebook et Apple dans Firebase Authentication, configurez leurs paramètres OAuth et domaines autorisés, puis renseignez `REACT_APP_ENABLE_FACEBOOK_LOGIN=true` / `REACT_APP_ENABLE_APPLE_LOGIN=true` ainsi que les identifiants client correspondants dans `.env`. Le projet Firebase doit correspondre à celui configuré dans le frontend; les audiences Apple et Facebook doivent aussi être autorisées par le backend. Facebook transmet `access_token`; Apple et Google transmettent `id_token`.
+
+Ces valeurs `REACT_APP_*` sont publiques et intégrées au bundle. Ne placez jamais `FACEBOOK_APP_SECRET` ou une clé privée Apple dans le frontend; conservez-les côté backend.
+
 ## Documentation associée
 
 - [README principal](../README.md)

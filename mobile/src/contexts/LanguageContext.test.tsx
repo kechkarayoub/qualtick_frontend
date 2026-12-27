@@ -8,6 +8,12 @@ const mockGetItem = jest.fn();
 const mockSetItem = jest.fn();
 const mockChangeLanguage = jest.fn();
 const mockRestart = jest.fn();
+const mockUpdateSettings = jest.fn();
+
+jest.mock('../hooks/useUpdateSettings', () => ({
+	__esModule: true,
+	default: () => mockUpdateSettings,
+}));
 
 jest.mock('@react-native-async-storage/async-storage', () => ({
 	__esModule: true,
@@ -60,6 +66,7 @@ describe('LanguageContext', () => {
 		mockGetItem.mockResolvedValue(null);
 		mockSetItem.mockResolvedValue(undefined);
 		mockChangeLanguage.mockResolvedValue(undefined);
+		mockUpdateSettings.mockResolvedValue({});
 	});
 
 	afterAll(() => {
@@ -117,7 +124,25 @@ describe('LanguageContext', () => {
 		});
 
 		expect(mockChangeLanguage).toHaveBeenCalledWith('fr');
+		expect(mockUpdateSettings).toHaveBeenCalledWith({ current_language: 'fr' }, 'en');
 		expect(mockSetItem).toHaveBeenCalledWith('i18nextLng', 'fr');
+	});
+
+	it('does not apply a language change when the backend update fails', async () => {
+		mockUpdateSettings.mockRejectedValueOnce(new Error('request failed'));
+		const Probe = () => {
+			const { language, setLanguage } = useLanguage();
+			return <TouchableOpacity onPress={() => setLanguage('fr')}><Text>{language}</Text></TouchableOpacity>;
+		};
+		const tree = renderWithAct(<LanguageProvider><Probe /></LanguageProvider>);
+		await flush();
+
+		await ReactTestRenderer.act(async () => {
+			await tree.root.findByType(TouchableOpacity).props.onPress();
+		});
+
+		expect(tree.root.findByProps({ children: 'en' })).toBeTruthy();
+		expect(mockChangeLanguage).not.toHaveBeenCalled();
 	});
 
 	it('triggers RTL flow and restart prompt when switching to arabic', async () => {

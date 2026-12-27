@@ -5,30 +5,27 @@
  */
 
 export interface User {
-  id: string;
+  id: number;
   email: string;
+  username?: string;
+  current_language?: string;
   first_name?: string;
   last_name?: string;
-//   firstName?: string; // Keep for backward compatibility
-//   lastName?: string; // Keep for backward compatibility
   user_phone_number?: string;
+  user_phone_number_to_verify?: string;
   user_image_url?: string;
-  profileImage?: string; // Keep for backward compatibility
-  isEmailVerified?: boolean;
-  createdAt?: string;
-  updatedAt?: string;
+  user_initials_bg_color?: string;
   user_theme?: string;
-  user_language?: string;
   user_timezone?: string;
-  username?: string;
   user_address?: string;
-  user_birthday?: string;
+  user_birthday?: string | null;
   user_cin?: string;
   user_country?: string;
   user_gender?: string;
   permissions?: string[];
   is_superuser?: boolean;
   is_user_email_validated?: boolean;
+  is_user_phone_number_validated?: boolean;
   date_joined?: string;
 }
 
@@ -73,26 +70,39 @@ export interface RegisterCredentials {
   consentData?: ConsentData;
 }
 
-export interface SocialLoginCredentials {
+export interface SocialUser {
+  id: string;
   email: string;
-  id_token: string;
-  type_third_party: 'google' | 'facebook' | 'apple';
+  firstName: string;
+  lastName: string;
+  name: string;
+  photo?: string;
+}
+
+export type SocialAuthResult =
+  | { provider: 'facebook'; user: SocialUser; accessToken: string }
+  | { provider: 'google' | 'apple'; user: SocialUser; idToken: string; accessToken?: string };
+
+type SocialProviderToken =
+  | { type_third_party: 'facebook'; access_token: string; id_token?: never }
+  | { type_third_party: 'google' | 'apple'; id_token: string; access_token?: never };
+
+export type SocialLoginCredentials = {
+  email: string;
   from_platform: 'web' | 'android' | 'ios';
   selected_language?: string;
   consentData?: ConsentData;
-}
+} & SocialProviderToken;
 
-export interface SocialRegisterCredentials {
+export type SocialRegisterCredentials = {
   email: string;
-  id_token: string;
-  type_third_party: 'google' | 'facebook' | 'apple';
   from_platform: 'web' | 'android' | 'ios';
   selected_language?: string;
   first_name: string;
   last_name: string;
   user_image_url?: string;
   consentData?: ConsentData;
-}
+} & SocialProviderToken;
 
 export interface AuthResponse {
   user: User;

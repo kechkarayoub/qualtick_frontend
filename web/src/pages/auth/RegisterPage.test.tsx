@@ -41,8 +41,14 @@ jest.mock('../../components/SocialLoginButton', () => {
           if (provider === 'google') {
             onSuccess({
               user: { email: 'test@example.com' },
-              accessToken: 'mock-token',
+              idToken: 'mock-token',
               provider: 'google',
+            });
+          } else if (provider === 'facebook') {
+            onSuccess({
+              user: { email: 'test@example.com', firstName: 'Jane', lastName: 'Doe', picture: 'https://img' },
+              accessToken: 'facebook-access-token',
+              provider: 'facebook',
             });
           }
         }}
@@ -397,6 +403,26 @@ describe('RegisterPage', () => {
       expect(mockNavigate).toHaveBeenCalledWith('/');
 
       process.env.REACT_APP_ENABLE_GOOGLE_LOGIN = originalEnv;
+    });
+
+    it('sends Facebook access token and profile data to social registration', async () => {
+      process.env.REACT_APP_ENABLE_FACEBOOK_LOGIN = 'true';
+      process.env.REACT_APP_FACEBOOK_SIGN_IN_WEB_CLIENT_ID = 'facebook-app-id';
+      mockUseAuth.socialRegister.mockResolvedValue({ user: { id: 1, email: 'test@example.com' } });
+      render(<RegisterPage />, { wrapper: createWrapper() });
+      await userEvent.click(screen.getByTestId('social-login-facebook'));
+      await waitFor(() => expect(mockUseAuth.socialRegister).toHaveBeenCalledWith({
+        email: 'test@example.com',
+        access_token: 'facebook-access-token',
+        type_third_party: 'facebook',
+        from_platform: 'web',
+        selected_language: 'en',
+        first_name: 'Jane',
+        last_name: 'Doe',
+        user_image_url: 'https://img',
+      }));
+      delete process.env.REACT_APP_ENABLE_FACEBOOK_LOGIN;
+      delete process.env.REACT_APP_FACEBOOK_SIGN_IN_WEB_CLIENT_ID;
     });
   });
 

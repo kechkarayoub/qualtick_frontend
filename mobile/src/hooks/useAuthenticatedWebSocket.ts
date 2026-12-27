@@ -5,11 +5,11 @@
 import { useEffect } from 'react';
 
 import useAuth from './useAuth';
-import useWebSocket from './useWebSocket';
+import { useProfileWebSocket } from './useWebSocket';
 
 const useAuthenticatedWebSocket = () => {
   const { isAuthenticated } = useAuth();
-  const { connect, disconnect, ...webSocketState } = useWebSocket();
+  const { connect, disconnect, ...webSocketState } = useProfileWebSocket();
 
   useEffect(() => {
     if (isAuthenticated) {

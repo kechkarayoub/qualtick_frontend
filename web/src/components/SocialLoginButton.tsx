@@ -69,11 +69,13 @@ const SocialLoginButton: React.FC<SocialLoginButtonProps> = ({
           }
           break;
         case 'facebook':
-          // TODO: Implement Facebook login
-          throw new Error('Facebook login not implemented yet');
+          onSuccess?.(await socialAuth.signInWithFacebook());
+          setIsLoading(false);
+          break;
         case 'apple':
-          // TODO: Implement Apple login
-          throw new Error('Apple login not implemented yet');
+          onSuccess?.(await socialAuth.signInWithApple());
+          setIsLoading(false);
+          break;
         default:
           throw new Error(`Unsupported provider: ${provider}`);
       }

@@ -9,6 +9,8 @@ import { I18nManager, Alert } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import RNRestart from 'react-native-restart';
 import { useTranslation } from 'react-i18next';
+import Toast from 'react-native-toast-message';
+import useUpdateSettings from '../hooks/useUpdateSettings';
 
 export type Language = 'en' | 'fr' | 'ar';
 
@@ -30,6 +32,7 @@ const STORAGE_KEY = 'i18nextLng';
 
 export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) => {
   const { i18n } = useTranslation();
+  const updateSettings = useUpdateSettings();
   const [language, setLanguageState] = useState<Language>('en');
   const [isRTL, setIsRTL] = useState(false);
   const [isChangingLanguage, setIsChangingLanguage] = useState(false);
@@ -75,6 +78,8 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
     try {
       setIsChangingLanguage(true);
       const needsRTLChange = (newLanguage === 'ar') !== isRTL;
+
+      await updateSettings({ current_language: newLanguage }, i18n.language);
       
       // Update i18n
       await i18n.changeLanguage(newLanguage);
@@ -111,6 +116,11 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
       }
     } catch (error) {
       console.error('Error setting language:', error);
+      Toast.show({
+        type: 'error',
+        text1: i18n.t('errors:title', { defaultValue: 'Error' }),
+        text2: i18n.t('settings:preferences.updateError', { defaultValue: 'Failed to update settings' }),
+      });
     } finally {
       setIsChangingLanguage(false);
     }

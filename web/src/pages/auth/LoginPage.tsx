@@ -15,6 +15,7 @@ import i18n from '../../i18n';
 import useAuth, { LoginCredentials, SocialLoginCredentials, ResendEmailVerificationCredentials } from '../../hooks/useAuth';
 import SocialLoginButton from '../../components/SocialLoginButton';
 import ShowPasswordButton from '../../components/form/ShowPasswordButton';
+import { SocialLoginResult } from '../../services/SocialAuthService';
 
 const LoginPage: React.FC = () => {
   const { t } = useTranslation();
@@ -86,16 +87,17 @@ const LoginPage: React.FC = () => {
     }
   };
 
-  const handleSocialLoginSuccess = async (result: any) => {
+  const handleSocialLoginSuccess = async (result: SocialLoginResult) => {
     try {
       // Use the social login endpoint with proper data structure
-      const socialLoginData: SocialLoginCredentials = {
+      const commonCredentials = {
         email: result.user.email,
-        id_token: result.accessToken, // This is the JWT token from Google
-        type_third_party: result.provider as 'google' | 'facebook' | 'apple',
-        from_platform: 'web',
+        from_platform: 'web' as const,
         selected_language: i18n.language || 'en',
       };
+      const socialLoginData: SocialLoginCredentials = result.provider === 'facebook'
+        ? { ...commonCredentials, type_third_party: 'facebook', access_token: result.accessToken }
+        : { ...commonCredentials, type_third_party: result.provider, id_token: result.idToken };
       
       await socialLogin(socialLoginData);
       navigate(from, { replace: true });
@@ -191,7 +193,9 @@ const LoginPage: React.FC = () => {
 
         <div className="auth-body">
           {/* Social login options */}
-          {process.env.REACT_APP_ENABLE_GOOGLE_LOGIN === 'true' && (
+          {(process.env.REACT_APP_ENABLE_GOOGLE_LOGIN === 'true' ||
+            process.env.REACT_APP_ENABLE_FACEBOOK_LOGIN === 'true' ||
+            process.env.REACT_APP_ENABLE_APPLE_LOGIN === 'true') && (
             <>
               <div className="social-buttons">
                 <SocialLoginButton 
@@ -199,6 +203,8 @@ const LoginPage: React.FC = () => {
                   onSuccess={handleSocialLoginSuccess}
                   onError={handleSocialLoginError}
                 />
+                <SocialLoginButton provider="facebook" onSuccess={handleSocialLoginSuccess} onError={handleSocialLoginError} />
+                <SocialLoginButton provider="apple" onSuccess={handleSocialLoginSuccess} onError={handleSocialLoginError} />
               </div>
 
               <div className="divider">

@@ -155,10 +155,11 @@ describe('useWebSocket hooks', () => {
 		renderWithAct(React.createElement(Probe));
 		await flush();
 
-		messageHandlers.profile_update?.({ data: { action: 'profile_updated' } });
-		messageHandlers.profile_password_update?.({ data: { action: 'password_changed' } });
-		messageHandlers.profile_password_reset?.({ data: { action: 'logout_required' } });
+		messageHandlers.profile_update?.({ action: 'profile_updated', data: {} });
+		messageHandlers.profile_password_update?.({ action: 'password_changed' });
+		messageHandlers.profile_password_reset?.({ action: 'logout_required' });
 
 		expect(mockToastShow).toHaveBeenCalledTimes(3);
+		expect(mockLogout).toHaveBeenCalledTimes(2);
 	});
 });

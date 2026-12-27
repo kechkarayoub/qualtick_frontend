@@ -400,7 +400,7 @@
 .language-switcher__minimal-btn--active {
   background-color: var(--primary-color);
   border-color: var(--primary-color);
-  color: var(--white);
+  color: var(--color-white);
   transform: scale(1.05);
 }
 
@@ -415,7 +415,7 @@
   background: var(--gradient-primary);
   border: none;
   border-radius: var(--radius-full);
-  color: var(--white);
+  color: var(--color-white);
   cursor: pointer;
   transition: all var(--transition-fast);
   box-shadow: var(--shadow-xl);
@@ -432,7 +432,7 @@
   bottom: calc(100% + var(--spacing-md));
   right: 0;
   min-width: 200px;
-  background-color: var(--white);
+  background-color: var(--color-white);
   border: 1px solid var(--gray-200);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-2xl);
@@ -521,7 +521,7 @@
 
 .language-switcher__floating-option--active {
   background-color: var(--primary-color);
-  color: var(--white);
+  color: var(--color-white);
 }
 
 .language-switcher__floating-option:active {

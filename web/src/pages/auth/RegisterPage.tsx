@@ -1,16 +1,6 @@
 /**
- import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { useForm } from 'react-hook-form';
-import { yupResolver } from '@hookform/resolvers/yup';
-import * as yup from 'yup';
-import { useTranslation } from 'react-i18next';
-
-import useAuth, { RegisterCredentials } from '../../hooks/useAuth';
-import LoadingSpinner from '../../components/LoadingSpinner';
-import SocialLoginButton from '../../components/SocialLoginButton';
-import AuthFooter from '../../components/AuthFooter';Page Component
- * 
+ * RegisterPage Component
+ *
  * User registration page with form validation
  */
 
@@ -24,6 +14,7 @@ import i18n from '../../i18n';
 
 import useAuth, { RegisterCredentials, SocialRegisterCredentials } from '../../hooks/useAuth';
 import SocialLoginButton from '../../components/SocialLoginButton';
+import { SocialLoginResult } from '../../services/SocialAuthService';
 
 const RegisterPage: React.FC = () => {
   const { t } = useTranslation();
@@ -99,19 +90,20 @@ const RegisterPage: React.FC = () => {
     }
   };
 
-  const handleSocialRegisterSuccess = async (result: any) => {
+  const handleSocialRegisterSuccess = async (result: SocialLoginResult) => {
     try {
       // Convert social register result to registration credentials
-      const socialRegisterData: SocialRegisterCredentials = {
+      const commonCredentials = {
         email: result.user.email,
-        id_token: result.accessToken, // This is the JWT token from Google
-        type_third_party: result.provider as 'google' | 'facebook' | 'apple',
-        from_platform: 'web',
+        from_platform: 'web' as const,
         selected_language: i18n.language || 'fr',
         first_name: result.user.firstName,
         last_name: result.user.lastName,
         user_image_url: result.user.picture,
       };
+      const socialRegisterData: SocialRegisterCredentials = result.provider === 'facebook'
+        ? { ...commonCredentials, type_third_party: 'facebook', access_token: result.accessToken }
+        : { ...commonCredentials, type_third_party: result.provider, id_token: result.idToken };
       const response = await socialRegister(socialRegisterData);
       if (response?.user) {
         navigate('/');
@@ -151,7 +143,9 @@ const RegisterPage: React.FC = () => {
 
         <div className="auth-body">
           {/* Social login options */}
-          {process.env.REACT_APP_ENABLE_GOOGLE_LOGIN === 'true' && (
+          {(process.env.REACT_APP_ENABLE_GOOGLE_LOGIN === 'true' ||
+            process.env.REACT_APP_ENABLE_FACEBOOK_LOGIN === 'true' ||
+            process.env.REACT_APP_ENABLE_APPLE_LOGIN === 'true') && (
             <>
               <div className="social-buttons">
                 <SocialLoginButton 
@@ -159,6 +153,8 @@ const RegisterPage: React.FC = () => {
                   onSuccess={handleSocialRegisterSuccess}
                   onError={handleSocialRegisterError}
                 />
+                <SocialLoginButton provider="facebook" onSuccess={handleSocialRegisterSuccess} onError={handleSocialRegisterError} />
+                <SocialLoginButton provider="apple" onSuccess={handleSocialRegisterSuccess} onError={handleSocialRegisterError} />
               </div>
 
               <div className="divider">

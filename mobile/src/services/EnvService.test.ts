@@ -73,6 +73,7 @@ describe('EnvService', () => {
 			defaultCountryCode: 'US',
 			isTest: true,
 			pipeline: 'dev',
+			isLocalEnvironment: true,
 			disableLogMessage: false,
 		});
 
@@ -103,9 +104,12 @@ describe('EnvService', () => {
 			REACT_APP_FACEBOOK_SIGN_IN_ANDROID_CLIENT_ID: 'fa',
 			REACT_APP_FACEBOOK_SIGN_IN_IOS_CLIENT_ID: 'fi',
 			REACT_APP_FACEBOOK_SIGN_IN_WEB_CLIENT_ID: 'fw',
+			REACT_APP_FACEBOOK_APP_ID: 'facebook-app-id',
+			REACT_APP_FACEBOOK_CLIENT_TOKEN: 'facebook-client-token',
 			REACT_APP_APPLE_SIGN_IN_ANDROID_CLIENT_ID: 'aa',
 			REACT_APP_APPLE_SIGN_IN_IOS_CLIENT_ID: 'ai',
 			REACT_APP_APPLE_SIGN_IN_WEB_CLIENT_ID: 'aw',
+			REACT_APP_APPLE_REDIRECT_URI: 'https://example.com/apple/callback',
 			REACT_APP_USE_WEBSOCKETS: 'true',
 			REACT_APP_WS_BACKEND_HOST: 'localhost',
 			REACT_APP_WS_BACKEND_PORT: '9000',
@@ -125,6 +129,8 @@ describe('EnvService', () => {
 		expect(envService.getFirebaseConfig().apiKey).toBe('api-key');
 		expect(envService.getSocialConfig().google.enabled).toBe(true);
 		expect(envService.getSocialConfig().facebook.enabled).toBe(false);
+		expect(envService.getSocialConfig().facebook.appId).toBe('facebook-app-id');
+		expect(envService.getSocialConfig().apple.redirectUri).toBe('https://example.com/apple/callback');
 		expect(envService.getWebSocketConfig()).toEqual({
 			enabled: true,
 			host: 'localhost',

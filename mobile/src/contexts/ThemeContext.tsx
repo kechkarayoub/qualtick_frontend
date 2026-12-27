@@ -6,7 +6,10 @@
 
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { useColorScheme } from 'react-native';
+import { useTranslation } from 'react-i18next';
+import Toast from 'react-native-toast-message';
 import useAuth from '../hooks/useAuth';
+import useUpdateSettings from '../hooks/useUpdateSettings';
 
 export type Theme = 'light' | 'dark' | 'default';
 export type ResolvedTheme = 'light' | 'dark';
@@ -14,7 +17,7 @@ export type ResolvedTheme = 'light' | 'dark';
 interface ThemeContextType {
   theme: Theme;
   resolvedTheme: ResolvedTheme;
-  setTheme: (theme: Theme) => void;
+  setTheme: (theme: Theme) => Promise<void>;
   colors: ThemeColors;
 }
 
@@ -122,6 +125,8 @@ interface ThemeProviderProps {
 
 export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
   const { user } = useAuth();
+  const { i18n } = useTranslation();
+  const updateSettings = useUpdateSettings();
   const systemColorScheme = useColorScheme();
   const [theme, setThemeState] = useState<Theme>('default');
   const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>('light');
@@ -142,8 +147,21 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
     }
   }, [theme, systemColorScheme]);
 
-  const setTheme = (newTheme: Theme) => {
-    setThemeState(newTheme);
+  const setTheme = async (newTheme: Theme) => {
+    if (newTheme === theme) return;
+    try {
+      if (user) {
+        await updateSettings({ user_theme: newTheme }, i18n.language);
+      }
+      setThemeState(newTheme);
+    } catch (error) {
+      console.error('Error setting theme:', error);
+      Toast.show({
+        type: 'error',
+        text1: i18n.t('errors:title', { defaultValue: 'Error' }),
+        text2: i18n.t('settings:preferences.updateError', { defaultValue: 'Failed to update settings' }),
+      });
+    }
   };
 
   const colors = resolvedTheme === 'dark' ? darkColors : lightColors;

@@ -16,15 +16,28 @@ import { toast } from 'react-toastify';
 import { getTranslation } from '../utils/GlobalUtils'; // Import the translation helper
 
 export interface User {
-  id: string;
+  id: number;
   email: string;
   username: string;
-  firstName?: string;
-  lastName?: string;
-  phoneNumber?: string;
-  profileImage?: string;
-  isActive: boolean;
-  lastLogin?: string;
+  current_language: string;
+  first_name: string;
+  last_name: string;
+  is_superuser: boolean;
+  is_user_phone_number_validated: boolean;
+  is_user_email_validated: boolean;
+  date_joined: string;
+  permissions: string[];
+  user_address: string;
+  user_birthday: string | null;
+  user_cin: string;
+  user_country: string;
+  user_gender: string;
+  user_image_url: string;
+  user_initials_bg_color: string;
+  user_phone_number: string;
+  user_phone_number_to_verify: string;
+  user_timezone: string;
+  user_theme: string;
 }
 
 export interface AuthTokens {

@@ -25,7 +25,7 @@ class MockWebSocket {
 	public onopen: (() => void) | null = null;
 	public onerror: (() => void) | null = null;
 	public onclose: ((event: { code: number; reason: string }) => void) | null = null;
-	public onmessage: ((event: { data: string }) => void) | null = null;
+	public onmessage: ((event: { data: string }) => void | Promise<void>) | null = null;
 
 	public send = jest.fn();
 	public close = jest.fn(() => {
@@ -52,9 +52,9 @@ class MockWebSocket {
 		this.onclose?.({ code, reason });
 	}
 
-	triggerMessage(payload: any) {
+	triggerMessage(payload: any): void | Promise<void> {
 		const data = typeof payload === 'string' ? payload : JSON.stringify(payload);
-		this.onmessage?.({ data });
+		return this.onmessage?.({ data });
 	}
 }
 
@@ -185,20 +185,38 @@ describe('WebSocketService', () => {
 		socket.triggerOpen();
 		await connectPromise;
 
-		socket.triggerMessage({ type: 'profile_updated', data: { ok: true } });
+		await socket.triggerMessage({ type: 'profile_updated', data: { ok: true } });
 		expect(typed).toHaveBeenCalledWith({ type: 'profile_updated', data: { ok: true } });
 		expect(wildcard).toHaveBeenCalledWith({ type: 'profile_updated', data: { ok: true } });
 
-		socket.triggerMessage({
+		await socket.triggerMessage({
 			type: 'auth_error',
 			error: 'invalid_token',
 			message: 'Token invalid',
 			data: null,
 		});
-		await Promise.resolve();
 
 		expect(logout).toHaveBeenCalled();
 		expect(service.getConnectionState().error).toBe('Token invalid');
+	});
+
+	it('normalizes backend device_id and ignores events from the current device', async () => {
+		const WebSocketService = loadServiceClass();
+		const service = WebSocketService.getInstance();
+		const handler = jest.fn();
+		service.onMessage('profile_update', handler);
+
+		const connectPromise = service.connect();
+		const socket = await waitForSocket();
+		socket.triggerOpen();
+		await connectPromise;
+
+		await socket.triggerMessage({ type: 'profile_update', action: 'profile_updated', device_id: 'device-2', data: {} });
+		expect(handler).toHaveBeenCalledWith(expect.objectContaining({ deviceId: 'device-2' }));
+
+		handler.mockClear();
+		await socket.triggerMessage({ type: 'profile_update', action: 'profile_updated', device_id: 'device-1', data: {} });
+		expect(handler).not.toHaveBeenCalled();
 	});
 
 	it('triggers reconnect attempt on non-auth close and supports explicit disconnect', async () => {

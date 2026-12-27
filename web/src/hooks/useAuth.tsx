@@ -17,7 +17,7 @@ import SecureStorageService from '../services/SecureStorageService';
 import WebSocketService from '../services/WebSocketService';
 
 export interface User {
-  id: string;
+  id: number;
   email: string;
   username?: string;
   first_name?: string;
@@ -30,11 +30,13 @@ export interface User {
   user_cin?: string;
   user_country?: string;
   user_gender?: string;
-  user_is_email_verified?: boolean;
-  /** @deprecated use user_is_email_verified */
-  isEmailVerified?: boolean;
-  createdAt?: string;
-  updatedAt?: string;
+  is_user_email_validated?: boolean;
+  is_user_phone_number_validated?: boolean;
+  current_language?: string;
+  user_timezone?: string;
+  date_joined?: string;
+  user_initials_bg_color?: string;
+  user_phone_number_to_verify?: string;
   permissions?: string[];
   is_superuser?: boolean;
 }
@@ -69,24 +71,24 @@ export interface RegisterCredentials {
   username: string;
 }
 
-export interface SocialLoginCredentials {
+type SocialProviderToken =
+  | { type_third_party: 'facebook'; access_token: string; id_token?: never }
+  | { type_third_party: 'google' | 'apple'; id_token: string; access_token?: never };
+
+export type SocialLoginCredentials = {
   email: string;
-  id_token: string;
-  type_third_party: 'google' | 'facebook' | 'apple';
   from_platform: 'web' | 'android' | 'ios';
   selected_language?: string;
-}
+} & SocialProviderToken;
 
-export interface SocialRegisterCredentials {
+export type SocialRegisterCredentials = {
   email: string;
-  id_token: string;
-  type_third_party: 'google' | 'facebook' | 'apple';
   from_platform: 'web' | 'android' | 'ios';
   selected_language?: string;
   first_name: string; // Optional for registration
   last_name: string; // Optional for registration
   user_image_url?: string; // Optional for registration
-}
+} & SocialProviderToken;
 
 export interface ResendEmailVerificationCredentials {
   user_id?: string;
