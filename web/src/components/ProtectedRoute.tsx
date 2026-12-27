@@ -43,6 +43,10 @@ const ProtectedRoute: React.FC<ProtectedRouteProps> = ({
   // Redirect unauthenticated users to the login page, storing the attempted
   // path in navigation state so login can redirect back on success
   if (!isAuthenticated) {
+    if (location.pathname.replace(/\/+$/, '') === '/auth/login') {
+      return null;
+    }
+
     return (
       <Navigate
         to="/auth/login"

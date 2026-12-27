@@ -6,7 +6,7 @@
  */
 
 import { useEffect, useCallback, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import WebSocketService, { WebSocketMessage, ConnectionState } from '../services/WebSocketService';
 import useAuth from './useAuth';
 import { toast } from 'react-toastify';
@@ -32,6 +32,7 @@ export const useWebSocket = (): UseWebSocketReturn => {
 
   const webSocketService = WebSocketService.getInstance();
   const navigate = useNavigate();
+  const location = useLocation();
   const { logout } = useAuth();
 
   useEffect(() => {
@@ -39,11 +40,12 @@ export const useWebSocket = (): UseWebSocketReturn => {
     const handleLogout = async () => {
       try {
         await logout();
-        navigate('/auth/login');
       } catch (error) {
         console.error('Logout error:', error);
-        // Fallback navigation if logout fails
-        navigate('/auth/login');
+      } finally {
+        if (location.pathname.replace(/\/+$/, '') !== '/auth/login') {
+          navigate('/auth/login', { replace: true });
+        }
       }
     };
 
@@ -57,8 +59,11 @@ export const useWebSocket = (): UseWebSocketReturn => {
     // Initialize with current state
     setConnectionState(webSocketService.getConnectionState());
 
-    return unsubscribe;
-  }, [webSocketService, logout, navigate]);
+    return () => {
+      unsubscribe();
+      webSocketService.setLogoutHandler(null);
+    };
+  }, [webSocketService, logout, navigate, location.pathname]);
 
   const subscribe = useCallback((eventName: string, handler: (message: WebSocketMessage) => void) => {
     return webSocketService.onMessage(eventName, handler);

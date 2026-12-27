@@ -11,11 +11,11 @@ import React from 'react';
 import useAuth from './useAuth';
 
 // Mock dependencies
-jest.mock('../services/AuthenticatedApiService', () => ({
-  getInstance: jest.fn(() => ({
+jest.mock('../services/AuthenticatedApiService', () => {
+  const service = {
     login: jest.fn(),
     register: jest.fn(),
-    logout: jest.fn(),
+    logout: jest.fn().mockResolvedValue(undefined),
     getCurrentUser: jest.fn(),
     updateProfile: jest.fn(),
     socialLogin: jest.fn(),
@@ -24,32 +24,55 @@ jest.mock('../services/AuthenticatedApiService', () => ({
     requestPasswordReset: jest.fn(),
     hasValidToken: jest.fn().mockResolvedValue(false),
     setTokens: jest.fn(),
-    clearTokens: jest.fn(),
+    clearTokens: jest.fn().mockResolvedValue(undefined),
     publicHandleSessionExpired: jest.fn(),
-  })),
-}));
+  };
+  return { getInstance: jest.fn(() => service), __mock: service };
+});
 
-jest.mock('../services/SecureStorageService', () => ({
-  getInstance: jest.fn(() => ({
+jest.mock('../services/SecureStorageService', () => {
+  const service = {
     getItem: jest.fn().mockResolvedValue(null),
     setItem: jest.fn(),
-    removeItem: jest.fn(),
-    clear: jest.fn(),
+    removeItem: jest.fn().mockResolvedValue(undefined),
+    clear: jest.fn().mockResolvedValue(undefined),
     getSessionItem: jest.fn().mockResolvedValue(null),
     setSessionItem: jest.fn(),
-    removeSessionItem: jest.fn(),
-    clearSession: jest.fn(),
-  })),
-}));
+    removeSessionItem: jest.fn().mockResolvedValue(undefined),
+    clearSession: jest.fn().mockResolvedValue(undefined),
+  };
+  return { getInstance: jest.fn(() => service), __mock: service };
+});
 
-jest.mock('../services/WebSocketService', () => ({
-  getInstance: jest.fn(() => ({
+jest.mock('../services/WebSocketService', () => {
+  const service = {
     connect: jest.fn(),
-    disconnect: jest.fn(),
+    disconnect: jest.fn().mockResolvedValue(undefined),
     send: jest.fn(),
     isConnected: jest.fn(),
-  })),
+  };
+  return { getInstance: jest.fn(() => service), __mock: service };
+});
+
+jest.mock('../services/FCMService', () => ({
+  __esModule: true,
+  default: {
+    getInstance: jest.fn(() => ({
+      deregisterToken: jest.fn().mockResolvedValue(undefined),
+      destroy: jest.fn(),
+      initialize: jest.fn(),
+    })),
+  },
 }));
+
+const mockApiService = jest.requireMock('../services/AuthenticatedApiService').__mock;
+const mockApiLogout = mockApiService.logout as jest.Mock;
+const mockApiClearTokens = mockApiService.clearTokens as jest.Mock;
+const mockSecureStorage = jest.requireMock('../services/SecureStorageService').__mock;
+const mockSecureClearSession = mockSecureStorage.clearSession as jest.Mock;
+const mockSecureRemoveItem = mockSecureStorage.removeItem as jest.Mock;
+const mockSecureRemoveSessionItem = mockSecureStorage.removeSessionItem as jest.Mock;
+const mockWebSocketDisconnect = jest.requireMock('../services/WebSocketService').__mock.disconnect as jest.Mock;
 
 jest.mock('react-toastify', () => ({
   toast: {
@@ -93,6 +116,12 @@ describe('useAuth', () => {
   beforeEach(() => {
     wrapper = createWrapper();
     jest.clearAllMocks();
+    mockApiLogout.mockResolvedValue(undefined);
+    mockApiClearTokens.mockResolvedValue(undefined);
+    mockSecureClearSession.mockResolvedValue(undefined);
+    mockSecureRemoveItem.mockResolvedValue(undefined);
+    mockSecureRemoveSessionItem.mockResolvedValue(undefined);
+    mockWebSocketDisconnect.mockResolvedValue(undefined);
   });
 
   describe('Hook Initialization', () => {
@@ -257,11 +286,50 @@ describe('useAuth', () => {
         expect(result.current.isLoading).toBe(false);
       });
 
-      // Multiple operations should not crash the hook
-      expect(() => {
-        result.current.logout();
-        result.current.logout();
-      }).not.toThrow();
+      // Concurrent logout requests share one cleanup operation.
+      await Promise.all([result.current.logout(), result.current.logout()]);
+    });
+  });
+
+  describe('Logout', () => {
+    it('clears local authentication state even if backend logout fails', async () => {
+      mockApiLogout.mockRejectedValueOnce(new Error('network failure'));
+      const { result } = renderHook(() => useAuth(), { wrapper });
+
+      await result.current.logout();
+
+      expect(mockApiLogout).toHaveBeenCalledTimes(1);
+      expect(mockApiClearTokens).toHaveBeenCalledTimes(1);
+      expect(mockSecureClearSession).toHaveBeenCalledTimes(1);
+      expect(mockSecureRemoveItem).toHaveBeenCalledWith('user');
+      expect(mockSecureRemoveSessionItem).toHaveBeenCalledWith('user');
+      expect(mockWebSocketDisconnect).toHaveBeenCalledTimes(1);
+      expect(result.current.isAuthenticated).toBe(false);
+    });
+
+    it('shares one logout operation for concurrent manual and WebSocket calls', async () => {
+      mockApiLogout.mockImplementationOnce(() => new Promise((resolve) => {
+        setTimeout(resolve, 10);
+      }));
+      const { result } = renderHook(() => useAuth(), { wrapper });
+
+      await Promise.all([result.current.logout(), result.current.logout()]);
+
+      expect(mockApiLogout).toHaveBeenCalledTimes(1);
+      expect(mockApiClearTokens).toHaveBeenCalledTimes(1);
+    });
+
+    it('continues clearing auth state when an individual storage cleanup fails', async () => {
+      mockSecureClearSession.mockRejectedValueOnce(new Error('storage unavailable'));
+      const { result } = renderHook(() => useAuth(), { wrapper });
+
+      await expect(result.current.logout()).resolves.toBeUndefined();
+
+      expect(mockApiClearTokens).toHaveBeenCalledTimes(1);
+      expect(mockSecureRemoveItem).toHaveBeenCalledWith('user');
+      expect(mockSecureRemoveSessionItem).toHaveBeenCalledWith('user');
+      expect(mockWebSocketDisconnect).toHaveBeenCalledTimes(1);
+      expect(result.current.isAuthenticated).toBe(false);
     });
   });
 });

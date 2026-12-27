@@ -67,13 +67,14 @@ jest.mock('./LoadingSpinner', () => ({
 
 // Mock Navigate component
 const mockNavigate = jest.fn();
+let mockLocation = { pathname: '/protected', search: '', hash: '', state: null };
 jest.mock('react-router-dom', () => ({
   ...jest.requireActual('react-router-dom'),
   Navigate: ({ to, state }: { to: string; state?: any }) => {
     mockNavigate(to, state);
     return <div data-testid="navigate-to">{to}</div>;
   },
-  useLocation: () => ({ pathname: '/protected', search: '', hash: '', state: null }),
+  useLocation: () => mockLocation,
 }));
 
 const TestComponent = () => <div data-testid="protected-content">Protected Content</div>;
@@ -83,6 +84,7 @@ describe('ProtectedRoute', () => {
     jest.clearAllMocks();
     mockIsAuthenticated.mockReturnValue(true);
     mockIsLoading.mockReturnValue(false);
+    mockLocation = { pathname: '/protected', search: '', hash: '', state: null };
     // Reset permission state so permission-tests start with a clean slate
     mockPermissionState.isSuperuser = false;
     mockPermissionState.permissions = [];
@@ -159,6 +161,21 @@ describe('ProtectedRoute', () => {
         </MemoryRouter>
       );
 
+      expect(screen.queryByTestId('protected-content')).not.toBeInTheDocument();
+    });
+
+    it('does not issue another login redirect when already on the login route', () => {
+      mockLocation = { pathname: '/auth/login', search: '', hash: '', state: null };
+
+      render(
+        <MemoryRouter>
+          <ProtectedRoute>
+            <TestComponent />
+          </ProtectedRoute>
+        </MemoryRouter>,
+      );
+
+      expect(mockNavigate).not.toHaveBeenCalled();
       expect(screen.queryByTestId('protected-content')).not.toBeInTheDocument();
     });
 

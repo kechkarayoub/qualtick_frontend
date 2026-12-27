@@ -48,9 +48,11 @@ jest.mock('./useAuth', () => ({
 
 // Mock react-router-dom
 const mockNavigate = jest.fn();
+const mockLocation = { pathname: '/dashboard', search: '', hash: '', state: null };
 jest.mock('react-router-dom', () => ({
   ...jest.requireActual('react-router-dom'),
   useNavigate: () => mockNavigate,
+  useLocation: () => mockLocation,
 }));
 
 // Mock react-toastify
@@ -102,6 +104,7 @@ describe('useWebSocket', () => {
   beforeEach(() => {
     wrapper = createWrapper();
     jest.clearAllMocks();
+    mockLocation.pathname = '/dashboard';
     
     // Setup default mock returns
     mockWebSocketService.getConnectionState.mockReturnValue(mockConnectionState);
@@ -321,23 +324,21 @@ describe('useWebSocket', () => {
       await logoutHandler!();
 
       expect(mockUseAuth.logout).toHaveBeenCalled();
-      expect(mockNavigate).toHaveBeenCalledWith('/auth/login');
+      expect(mockNavigate).toHaveBeenCalledWith('/auth/login', { replace: true });
     });
 
-    it('should navigate to login even if logout fails', async () => {
+    it('should not navigate again when already on the login route', async () => {
       let logoutHandler: () => Promise<void>;
-      const logoutError = new Error('Logout failed');
-      
-      mockUseAuth.logout.mockRejectedValueOnce(logoutError);
+      mockLocation.pathname = '/auth/login';
       mockWebSocketService.setLogoutHandler.mockImplementation((handler) => {
         logoutHandler = handler;
       });
 
       renderHook(() => useWebSocket(), { wrapper });
-
       await logoutHandler!();
 
-      expect(mockNavigate).toHaveBeenCalledWith('/auth/login');
+      expect(mockNavigate).not.toHaveBeenCalled();
+      mockLocation.pathname = '/dashboard';
     });
   });
 
@@ -351,6 +352,7 @@ describe('useWebSocket', () => {
       unmount();
 
       expect(mockUnsubscribe).toHaveBeenCalled();
+      expect(mockWebSocketService.setLogoutHandler).toHaveBeenCalledWith(null);
     });
   });
 });

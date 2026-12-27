@@ -49,7 +49,9 @@ const MainHeader: React.FC<MainHeaderProps> = ({ pageTitle, pageSubtitle, onMenu
   const handleLogout = async () => {
     try {
       await logout();
-      navigate('/auth/login');
+      if (location.pathname.replace(/\/+$/, '') !== '/auth/login') {
+        navigate('/auth/login', { replace: true });
+      }
     } catch (error) {
       console.error('Logout error:', error);
     }

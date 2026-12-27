@@ -112,6 +112,7 @@ const apiService = AuthenticatedApiService.getInstance();
 const secureStorage = SecureStorageService.getInstance();
 const webSocketService = WebSocketService.getInstance();
 const fcmService = FCMService.getInstance();
+let activeLogoutPromise: Promise<void> | null = null;
 
 const useAuth = () => {
   const { t } = useTranslation();
@@ -301,37 +302,64 @@ const useAuth = () => {
   });
 
   // Logout function
-  const logout = useCallback(async (logoutAllDevices: boolean = false) => {
-    await fcmService.deregisterToken();
-    fcmService.destroy();
-    try {
-      const data = {
-        logout_all_devices: logoutAllDevices,
-        selected_language: i18n.language,
-      };
-      await apiService.logout(data);
-
-    } catch (error) {
-      console.error('Logout error:', error);
-      // Even if logout API call fails, continue with local cleanup
-      await apiService.clearTokens();
-      await secureStorage.removeItem('user');
-      await secureStorage.removeSessionItem('user');
-    } finally {
-      // Clear additional session data if needed
-      await secureStorage.clearSession(); // Clear all session data
-      
-      // Update auth state
-      setIsAuthenticated(false);
-      
-      // Clear query cache
-      queryClient.clear();
-
-      // Disconnect WebSocket
-      await webSocketService.disconnect();
-      
-      toast.success(t('messages.logoutSuccess'));
+  const logout = useCallback((logoutAllDevices: boolean = false): Promise<void> => {
+    if (activeLogoutPromise) {
+      return activeLogoutPromise;
     }
+
+    const operation = (async () => {
+      try {
+        try {
+          fcmService.destroy();
+        } catch (error) {
+          console.error('FCM cleanup failed:', error);
+        }
+        const results = await Promise.allSettled([
+          Promise.resolve().then(() => fcmService.deregisterToken()),
+          Promise.resolve().then(() => apiService.logout({
+            logout_all_devices: logoutAllDevices,
+            selected_language: i18n.language,
+          })),
+        ]);
+        results.forEach((result) => {
+          if (result.status === 'rejected') {
+            console.error('Logout request failed:', result.reason);
+          }
+        });
+      } finally {
+        const cleanupResults = await Promise.allSettled([
+          Promise.resolve().then(() => apiService.clearTokens()),
+          Promise.resolve().then(() => secureStorage.clearSession()),
+          Promise.resolve().then(() => secureStorage.removeItem('user')),
+          Promise.resolve().then(() => secureStorage.removeSessionItem('user')),
+          Promise.resolve().then(() => webSocketService.disconnect()),
+        ]);
+        cleanupResults.forEach((result) => {
+          if (result.status === 'rejected') {
+            console.error('Local logout cleanup failed:', result.reason);
+          }
+        });
+        setIsAuthenticated(false);
+        queryClient.clear();
+        toast.success(t('messages.logoutSuccess'));
+      }
+    })();
+
+    activeLogoutPromise = operation;
+    void operation.then(
+      () => {
+        if (activeLogoutPromise === operation) {
+          activeLogoutPromise = null;
+        }
+      },
+      () => {
+        if (activeLogoutPromise === operation) {
+          activeLogoutPromise = null;
+        }
+      },
+    );
+
+    return operation;
   }, [queryClient, t]);
 
   // Update profile mutation

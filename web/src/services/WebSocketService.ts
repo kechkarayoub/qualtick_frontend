@@ -35,7 +35,7 @@ export interface ConnectionState {
 
 type MessageHandler = (message: WebSocketMessage) => void;
 type ConnectionStateHandler = (state: ConnectionState) => void;
-type LogoutHandler = () => void;
+type LogoutHandler = (() => void) | null;
 
 class WebSocketService {
   private static instance: WebSocketService;
