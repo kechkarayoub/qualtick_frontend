@@ -1,24 +1,24 @@
 {
   "about": {
     "accessibility": "Accessibility",
-    "accessibilityDesc": "Making healthcare services accessible to everyone, everywhere",
-    "care": "Care",
-    "careDesc": "Putting patient well-being at the center of everything we do",
-    "contactText": "Have questions about our healthcare platform or want to learn more? We'd love to hear from you! Contact our team for support, partnerships, or general inquiries about digital healthcare solutions.",
+    "accessibilityDesc": "Making quality information easy for every team to access",
+    "care": "Transparency",
+    "careDesc": "Making responsibilities, evidence, and progress visible to teams",
+    "contactText": "Have questions about Qualitick or quality management? Contact our team for product support, partnerships, or general inquiries.",
     "digitalIntegration": "Digital Integration",
-    "digitalIntegrationDesc": "Paperless healthcare processes with QR code identification, digital prescriptions, and seamless integration between clinics, laboratories, radiology centers, and pharmacies.",
+    "digitalIntegrationDesc": "Centralize controlled documents and make current procedures and supporting records easier to access.",
     "excellence": "Excellence",
-    "excellenceDesc": "Striving for the highest standards in healthcare delivery",
+    "excellenceDesc": "Promoting consistent practices and measurable quality outcomes",
     "getInTouch": "Get in Touch",
-    "healthcareWorkflow": "Healthcare Workflow",
-    "healthcareWorkflowDesc": "Streamline medical appointments, lab orders, radiology requests, and prescription management between doctors, patients, and healthcare providers.",
+    "healthcareWorkflow": "Process Improvement",
+    "healthcareWorkflowDesc": "Make procedures, reviews, and follow-up actions easier to coordinate across your organization.",
     "innovation": "Innovation",
-    "innovationDesc": "Using technology to enhance healthcare delivery and patient experience",
-    "missionText": "At Qualitick, we believe in revolutionizing healthcare through digital innovation. Our platform connects patients, doctors, clinics, laboratories, and pharmacies, providing seamless tools to manage medical records, streamline healthcare processes, and improve patient care through technology.",
+    "innovationDesc": "Using practical tools to support continuous improvement",
+    "missionText": "Qualitick helps organizations make quality management part of everyday work. Bring processes, records, reviews, and improvement actions together to support consistent outcomes and continuous improvement.",
     "ourMission": "Our Mission",
     "ourValues": "Our Values",
-    "patientManagement": "Patient Management",
-    "patientManagementDesc": "Comprehensive digital health records, appointment scheduling, and seamless patient identification through QR codes and unique patient codes.",
+    "patientManagement": "Quality Records",
+    "patientManagementDesc": "Keep quality documents, evidence, and records organized so teams can find the information they need.",
     "whatWeOffer": "What We Offer"
   },
   "actions": {
@@ -56,7 +56,7 @@
     "search": "Search",
     "sending": "Sending...",
     "submit": "Submit",
-    "tagline": "Your Digital Healthcare Platform",
+    "tagline": "Quality Management, Made Clear",
     "update": "Update",
     "updating": "Updating...",
     "user": "User",
@@ -158,7 +158,7 @@
       "title": "Impact of Disabling Cookies"
     },
     "introduction": {
-      "text": "This Cookies Policy explains how {{companyName}} uses cookies and similar tracking technologies when you visit our healthcare platform. We use cookies to enhance your experience, analyze usage patterns, and provide personalized healthcare content and services.",
+      "text": "This Cookies Policy explains how {{companyName}} uses cookies and similar technologies when you visit our platform. Cookies support essential functionality, help us understand platform usage, and remember your preferences.",
       "title": "What Are Cookies?"
     },
     "lastUpdated": "Last updated:",
@@ -254,30 +254,30 @@
     "expectedBy": "Expected by",
     "advancedFeatures": "Advanced Features",
     "analytics": "Performance Analytics",
-    "analyticsDesc": "Track detailed health statistics, analyze patient progress trends, and generate comprehensive medical reports for patients and healthcare providers.",
+    "analyticsDesc": "Review quality indicators and trends to understand performance and identify opportunities to improve.",
     "communication": "Real-time Communication",
-    "communicationDesc": "Stay connected with secure messaging, patient notifications, and healthcare provider chats. Never miss important medical updates.",
+    "communicationDesc": "Keep teams informed with account notifications and clear communication around quality activities.",
     "coreFeatures": "Core Features",
     "eventOrganization": "Event Organization",
-    "eventOrganizationDesc": "Schedule medical appointments, treatment sessions, and health consultations. Send automated reminders and manage healthcare logistics seamlessly.",
+    "eventOrganizationDesc": "Coordinate reviews and follow-up activities to keep quality work moving across teams.",
     "freeTrial": "Free 30-day trial",
     "getStarted": "Ready to Get Started?",
-    "getStartedDesc": "Join thousands of healthcare organizations already using Qualitick to manage their patients and medical services.",
+    "getStartedDesc": "Bring your quality processes, records, and improvement activities together with Qualitick.",
     "integration": "Third-party Integrations",
-    "integrationDesc": "Connect with popular health monitors, payment systems, and social media platforms.",
-    "liveTracking": "Live Health Monitoring",
-    "liveTrackingDesc": "Real-time health metric updates, live medical monitoring, and instant patient status reports.",
+    "integrationDesc": "Connect quality work with the tools your organization already uses, where integrations are available.",
+    "liveTracking": "Quality Performance Tracking",
+    "liveTrackingDesc": "Follow quality indicators and action status to keep improvement work visible.",
     "mobileApp": "Mobile Application",
     "mobileAppDesc": "Access all features on the go with our native mobile apps for iOS and Android devices.",
     "noSetupFee": "No setup fees",
     "security": "Advanced Security",
     "securityDesc": "Enterprise-grade security with data encryption, secure authentication, and privacy controls.",
-    "subtitle": "Everything you need to manage, organize, and grow your healthcare community",
+    "subtitle": "Tools to organize quality work, review performance, and improve processes",
     "support": "24/7 customer support",
-    "teamManagement": "Patient Management",
-    "teamManagementDesc": "Create and manage patient profiles, track medical records, monitor health statistics, and organize healthcare activities with ease.",
-    "tournaments": "Treatment Management",
-    "tournamentsDesc": "Create and manage treatment plans with progress tracking, medication monitoring, and automated scheduling."
+    "teamManagement": "Quality Records",
+    "teamManagementDesc": "Keep quality documents, observations, and supporting evidence organized and accessible.",
+    "tournaments": "Improvement Actions",
+    "tournamentsDesc": "Record follow-up actions, assign ownership, and monitor progress toward resolution."
   },
   "footer": {
     "about": "About Us",
@@ -369,11 +369,11 @@
       "billingPayments": "Billing & Payments",
       "gettingStarted": "Getting Started",
       "privacySecurity": "Privacy & Security",
-      "patientsManagement": "Patients Management",
+      "patientsManagement": "Quality Records",
       "troubleshooting": "Troubleshooting"
     },
     "contactSupport": {
-      "button": "Contact Support",
+      "button": "Contact Us",
       "description": "Can't find what you're looking for? Our support team is here to help you with any questions or issues.",
       "email": "support@qualitick.com",
       "responseTime": "We typically respond within 24 hours",
@@ -404,7 +404,7 @@
           "question": "What is your refund policy?"
         },
         "subscriptionPlans": {
-          "answer": "We offer Free, Professional, and Enterprise healthcare plans. The Free plan includes basic features, Professional adds advanced patient analytics and priority support, while Enterprise plans include additional compliance tools and higher patient limits.",
+          "answer": "Available plans and their features are shown in your account. Contact support for information about your current options.",
           "question": "What subscription plans are available?"
         }
       },
@@ -414,11 +414,11 @@
           "question": "How do I create an account?"
         },
         "howToAccessPatients": {
-          "answer": "You can access patient records through your healthcare dashboard. Use the search function to find specific patients or browse your patient list. All patient data is securely encrypted and HIPAA-compliant.",
-          "question": "How do I access patient records?"
+          "answer": "Use the available navigation and search tools to find information your account is authorized to access. Refer to your organization’s policies for details.",
+          "question": "How do I find quality information?"
         },
         "profileSetup": {
-          "answer": "After creating your account, go to your profile settings to add your professional information, medical credentials, specializations, and profile picture. A complete profile helps patients and healthcare providers connect with you.",
+          "answer": "After creating your account, open profile settings to review your contact details, organization information, and preferences.",
           "question": "How do I set up my profile?"
         }
       },
@@ -432,22 +432,22 @@
           "question": "How do I delete my account?"
         },
         "whoCanSeeProfile": {
-          "answer": "You can control your profile visibility in Privacy Settings. You can choose to make your profile public, visible to healthcare network members only, or completely private. All medical data remains confidential regardless of profile settings.",
+          "answer": "Profile visibility and data access depend on platform settings and your organization’s policies. See the Privacy Policy for details.",
           "question": "Who can see my profile information?"
         }
       },
       "patientsManagement": {
         "createPatient": {
-          "answer": "Go to your dashboard and click 'Add Patient'. Fill in the patient details including name, medical history, contact information, and initial assessment. Ensure all required medical information is properly documented.",
-          "question": "How do I create a new patient record?"
+          "answer": "Open the relevant quality area and follow its available creation steps. Include clear details and supporting evidence where applicable.",
+          "question": "How do I create a quality record?"
         },
         "accessPatients": {
-          "answer": "As a healthcare provider, go to your patient dashboard and use the search function to find specific patients or browse your patient list. All access is logged for security and compliance purposes.",
-          "question": "How do I access patient records?"
+          "answer": "Use the navigation and search tools available to your account to locate relevant quality information.",
+          "question": "How do I find quality records?"
         },
         "manageRecords": {
-          "answer": "In your patient management panel, you can view all medical records, update treatment plans, manage appointments, and track patient progress. All changes are automatically logged for audit purposes.",
-          "question": "How do I manage patient medical records?"
+          "answer": "Update records when information changes and keep supporting evidence current. Available editing and history options depend on your account permissions.",
+          "question": "How do I keep quality records up to date?"
         }
       },
       "troubleshooting": {
@@ -543,7 +543,7 @@
     "howWeUse": {
       "items": {
         "communicate": "To communicate with you and provide customer support",
-        "connect": "To help you connect with patients and healthcare providers",
+        "connect": "To support collaboration and quality management activities",
         "improve": "To improve, personalize, and expand our services",
         "legal": "To comply with legal obligations and protect our rights",
         "notifications": "To send you notifications about your account and activities",
@@ -579,9 +579,9 @@
           "location": "Location information (if you choose to share it)",
           "name": "Name and contact information (email address, phone number)",
           "photos": "Profile photos and other images you upload",
-          "profile": "Profile information (age, medical credentials, specializations)"
+          "profile": "Profile information and professional role details"
         },
-        "text": "We may collect personal information that you voluntarily provide to us when you register for an account, create a profile, connect with healthcare providers, or contact us. This may include:",
+        "text": "We may collect personal information you provide when you register, manage your profile, use quality management features, or contact us. This may include:",
         "title": "Personal Information"
       },
       "title": "Information We Collect"
@@ -591,7 +591,7 @@
       "title": "International Data Transfers"
     },
     "introduction": {
-      "text": "At {{companyName}}, we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our healthcare platform.",
+      "text": "At {{companyName}}, we are committed to protecting your privacy and personal information. This Privacy Policy explains how we collect, use, share, and safeguard your information when you use our quality management platform.",
       "title": "Introduction"
     },
     "lastUpdated": "Last updated:",
@@ -661,7 +661,7 @@
       "title": "Intellectual Property"
     },
     "introduction": {
-      "text": "Welcome to {{companyName}}! These Terms of Service (\"Terms\") govern your use of our digital healthcare platform and services. By accessing or using our platform, you agree to be bound by these Terms.",
+      "text": "Welcome to {{companyName}}! These Terms of Service govern your use of our quality management platform and services. By accessing or using our platform, you agree to these Terms.",
       "title": "Introduction"
     },
     "lastUpdated": "Last updated:",
@@ -691,10 +691,10 @@
     "useOfServices": {
       "permitted": {
         "items": {
-          "connect": "Connect with other healthcare professionals and patients",
-          "create": "Create and manage medical patient profiles",
-          "participate": "Participate in healthcare activities and services",
-          "share": "Share healthcare-related content and experiences"
+          "connect": "Collaborate with colleagues on quality activities",
+          "create": "Create and maintain quality records and documents",
+          "participate": "Review processes and contribute to improvement actions",
+          "share": "Share relevant quality information with authorized team members"
         },
         "title": "Permitted Uses"
       },
@@ -709,7 +709,7 @@
         },
         "title": "Prohibited Uses"
       },
-      "text": "Our platform provides tools and services to help you connect with other healthcare professionals, create and manage patient profiles, and participate in healthcare activities. You may use our services for lawful purposes only.",
+      "text": "Our platform provides tools to organize quality information and support quality management activities. You may use our services for lawful purposes only.",
       "title": "Use of Services"
     },
     "userContent": {

@@ -37,10 +37,10 @@ const FeaturesModal: React.FC<FeaturesModalProps> = ({ isOpen, onClose }) => {
               />
             </div>
             <h3 className="modal-hero-title">
-              {t('common:features.title', { defaultValue: 'Powerful Features for Healthcare Platforms' })}
+              {t('common:features.title', { defaultValue: 'Quality Management for Every Team' })}
             </h3>
             <p className="modal-hero-subtitle">
-              {t('common:features.subtitle', { defaultValue: 'Everything you need to manage, organize, and deliver healthcare services' })}
+              {t('common:features.subtitle', { defaultValue: 'Tools to organize quality work, review performance, and improve processes' })}
             </p>
           </div>
         </div>
@@ -60,11 +60,11 @@ const FeaturesModal: React.FC<FeaturesModalProps> = ({ isOpen, onClose }) => {
               </div>
               <div>
                 <h5 className="modal-feature-title">
-                  {t('common:features.teamManagement', { defaultValue: 'Patient Management' })}
+                  {t('common:features.teamManagement', { defaultValue: 'Quality Records' })}
                 </h5>
                 <p className="modal-feature-text">
                   {t('common:features.teamManagementDesc', { 
-                    defaultValue: 'Manage patient records, track medical histories, monitor health statistics, and organize healthcare activities with ease.' 
+                    defaultValue: 'Keep quality documents, observations, and supporting evidence organized and accessible.' 
                   })}
                 </p>
               </div>
@@ -79,11 +79,11 @@ const FeaturesModal: React.FC<FeaturesModalProps> = ({ isOpen, onClose }) => {
               </div>
               <div>
                 <h5 className="modal-feature-title">
-                  {t('common:features.eventOrganization', { defaultValue: 'Appointment Scheduling' })}
+                  {t('common:features.eventOrganization', { defaultValue: 'Process Reviews' })}
                 </h5>
                 <p className="modal-feature-text">
                   {t('common:features.eventOrganizationDesc', { 
-                    defaultValue: 'Schedule patient appointments, medical consultations, and follow-up sessions. Send automated reminders and manage healthcare logistics seamlessly.' 
+                    defaultValue: 'Coordinate reviews and follow-up activities to keep quality work moving across teams.' 
                   })}
                 </p>
               </div>
@@ -102,7 +102,7 @@ const FeaturesModal: React.FC<FeaturesModalProps> = ({ isOpen, onClose }) => {
                 </h5>
                 <p className="modal-feature-text">
                   {t('common:features.communicationDesc', { 
-                    defaultValue: 'Stay connected with secure messaging, patient notifications, and healthcare team communication. Never miss important medical updates.' 
+                    defaultValue: 'Keep teams informed with account notifications and clear communication around quality activities.' 
                   })}
                 </p>
               </div>
@@ -121,13 +121,13 @@ const FeaturesModal: React.FC<FeaturesModalProps> = ({ isOpen, onClose }) => {
                 </h5>
                 <p className="modal-feature-text">
                   {t('common:features.analyticsDesc', { 
-                    defaultValue: 'Track detailed health statistics, analyze patient trends, and generate comprehensive reports for healthcare providers and patients.' 
+                    defaultValue: 'Review key quality indicators and trends to understand performance and identify opportunities to improve.' 
                   })}
                 </p>
               </div>
             </div>
 
-            {/* Treatment Management */}
+            {/* Improvement Action Management */}
             <div className="modal-feature-item">
               <div className="modal-feature-icon">
                 <svg viewBox="0 0 24 24" className="modal-feature-svg">
@@ -136,11 +136,11 @@ const FeaturesModal: React.FC<FeaturesModalProps> = ({ isOpen, onClose }) => {
               </div>
               <div>
                 <h5 className="modal-feature-title">
-                  {t('common:features.tournaments', { defaultValue: 'Treatment Management' })}
+                  {t('common:features.tournaments', { defaultValue: 'Improvement Actions' })}
                 </h5>
                 <p className="modal-feature-text">
                   {t('common:features.tournamentsDesc', { 
-                    defaultValue: 'Create and manage treatment plans with progress tracking, medication monitoring, and automated scheduling.' 
+                    defaultValue: 'Record follow-up actions, assign ownership, and monitor progress toward resolution.' 
                   })}
                 </p>
               </div>
@@ -182,11 +182,11 @@ const FeaturesModal: React.FC<FeaturesModalProps> = ({ isOpen, onClose }) => {
               </div>
               <div className="modal-advanced-feature-content">
                 <h5 className="modal-advanced-feature-title">
-                  {t('common:features.liveTracking', { defaultValue: 'Real-time Health Monitoring' })}
+                  {t('common:features.liveTracking', { defaultValue: 'Quality Performance Tracking' })}
                 </h5>
                 <p className="modal-advanced-feature-text">
                   {t('common:features.liveTrackingDesc', { 
-                    defaultValue: 'Real-time vital signs monitoring, live health updates, and instant medical alert notifications.' 
+                    defaultValue: 'Follow quality indicators and action status to keep improvement work visible.' 
                   })}
                 </p>
               </div>
@@ -204,7 +204,7 @@ const FeaturesModal: React.FC<FeaturesModalProps> = ({ isOpen, onClose }) => {
                 </h5>
                 <p className="modal-advanced-feature-text">
                   {t('common:features.integrationDesc', { 
-                    defaultValue: 'Connect with popular health devices, medical systems, and healthcare platforms for seamless data integration.' 
+                    defaultValue: 'Connect quality work with the tools your organization already uses, where integrations are available.' 
                   })}
                 </p>
               </div>
@@ -238,7 +238,7 @@ const FeaturesModal: React.FC<FeaturesModalProps> = ({ isOpen, onClose }) => {
             </h4>
             <p className="modal-cta-text">
               {t('common:features.getStartedDesc', { 
-                defaultValue: 'Join thousands of healthcare facilities already using Qualitick to manage their patients and medical services.' 
+                defaultValue: 'Bring your quality processes, records, and improvement activities together with Qualitick.' 
               })}
             </p>
           </div>

@@ -13,21 +13,10 @@
           "content": "Nous collectons des informations que vous nous fournissez directement, notamment :",
           "items": [
             "Nom, adresse e-mail et coordonnées",
-            "Informations professionnelles médicales",
+            "Informations sur le rôle professionnel et l'organisation",
             "Données d'authentification de compte",
             "Préférences et paramètres d'utilisateur",
             "Communications que vous nous envoyez"
-          ]
-        },
-        "medicalInfo": {
-          "title": "Informations Médicales",
-          "content": "En tant que plateforme de santé, nous collectons :",
-          "items": [
-            "Dossiers et historiques patients",
-            "Informations de traitement médical",
-            "Données de diagnostic",
-            "Observations et notes cliniques",
-            "Informations de facturation médicale"
           ]
         },
         "technicalInfo": {
@@ -47,7 +36,7 @@
       "title": "Utilisation des Données",
       "content": "Nous utilisons vos informations pour :",
       "items": [
-        "Fournir et maintenir nos services de santé",
+        "Fournir et maintenir nos services de gestion de la qualité",
         "Traiter les transactions et gérer les comptes",
         "Améliorer et personnaliser l'expérience utilisateur",
         "Communiquer avec vous concernant nos services",
@@ -60,9 +49,9 @@
       "title": "Partage d'Informations",
       "content": "Nous ne vendons jamais vos données personnelles. Nous pouvons partager vos informations dans des circonstances limitées :",
       "subsections": {
-        "healthcare": {
-          "title": "Prestataires de Soins de Santé",
-          "content": "Avec votre consentement explicite, nous pouvons partager vos informations médicales avec des professionnels de santé autorisés pour faciliter vos soins."
+        "authorizedAccess": {
+          "title": "Accès autorisé",
+          "content": "Nous partageons les informations uniquement avec les prestataires nécessaires au fonctionnement de la plateforme ou lorsque la loi l'exige, comme indiqué dans cette politique."
         },
         "service": {
           "title": "Fournisseurs de Services",
@@ -81,7 +70,7 @@
         "Chiffrement des données en transit et au repos",
         "Contrôles d'accès stricts et authentification",
         "Surveillance régulière de la sécurité et audits",
-        "Conformité HIPAA et autres réglementations",
+        "Respect des lois applicables sur la confidentialité et la protection des données",
         "Formation régulière du personnel sur la sécurité",
         "Plans de réponse aux incidents et récupération"
       ]
@@ -104,7 +93,7 @@
       "content": "Nous conservons vos données personnelles uniquement aussi longtemps que nécessaire :",
       "items": [
         "Données de compte : Tant que votre compte reste actif",
-        "Données médicales : Selon les exigences légales et réglementaires",
+        "Données liées aux activités qualité : Selon les exigences légales et réglementaires",
         "Données de communication : Généralement 3-7 ans pour les dossiers",
         "Données techniques : Généralement 12-24 mois",
         "Données de facturation : Selon les exigences fiscales et comptables"
@@ -135,11 +124,80 @@
       "content": "Si vous avez des questions concernant cette politique de confidentialité ou nos pratiques de données, veuillez nous contacter :",
       "contactInfo": {
         "email": "privacy@qualitick.com",
-        "address": "123 Rue de la Santé, Suite 456, Ville, Pays 12345",
+        "address": "Contactez notre équipe d'assistance pour connaître l'adresse professionnelle actuelle.",
         "phone": "+1 (555) 123-4567"
       }
     }
   },
   "effectiveDate": "Date d'entrée en vigueur : 1er janvier 2024",
-  "lastUpdated": "Dernière mise à jour : 1er janvier 2024"
+  "lastUpdated": "Dernière mise à jour : 1er janvier 2024",
+  "introduction": {
+    "title": "Introduction",
+    "text": "At {{companyName}}, we are committed to protecting your privacy and personal information. This Privacy Policy explains how we collect, use, share, and safeguard your information when you use our quality management platform."
+  },
+  "informationWeCollect": {
+    "title": "Information We Collect",
+    "personalInfo": {
+      "title": "Personal Information",
+      "text": "We may collect personal information you provide when you register, manage your profile, use quality management features, or contact us. This may include:",
+      "items": [
+        "Name and contact information (email address, phone number)",
+        "Profile information and professional role details",
+        "Profile photos and other images you upload",
+        "Location information (if you choose to share it)"
+      ]
+    },
+    "automaticInfo": {
+      "title": "Automatically Collected Information",
+      "text": "We automatically collect certain information when you access and use our platform:",
+      "items": [
+        "Usage data and analytics",
+        "Device information and browser type",
+        "IP address and location data",
+        "Cookies and similar tracking technologies"
+      ]
+    }
+  },
+  "howWeUse": {
+    "title": "How We Use Your Information",
+    "text": "We use the information we collect for the following purposes:",
+    "items": [
+      "To provide, operate, and maintain our platform",
+      "To improve, personalize, and expand our services",
+      "To communicate with you and provide customer support",
+      "To support collaboration and quality management activities",
+      "To send you notifications about your account and activities",
+      "To monitor and analyze usage patterns for security purposes",
+      "To comply with legal obligations and protect our rights"
+    ]
+  },
+  "yourRights": {
+    "title": "Your Privacy Rights",
+    "text": "You have the following rights regarding your personal information:",
+    "items": [
+      "Access and review your personal information",
+      "Correct inaccurate or incomplete information",
+      "Request deletion of your personal information",
+      "Restrict or object to certain processing of your information",
+      "Request data portability",
+      "Withdraw consent where applicable"
+    ]
+  },
+  "dataSecurity": {
+    "title": "Data Security",
+    "text": "We implement appropriate technical and organizational measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. However, no method of transmission over the internet or electronic storage is 100% secure."
+  },
+  "changes": {
+    "title": "Changes to This Privacy Policy",
+    "text": "We may update this Privacy Policy from time to time. We will notify you of any material changes by posting the new Privacy Policy on this page and updating the \"Last updated\" date."
+  },
+  "contact": {
+    "title": "Contact Us",
+    "text": "If you have any questions about this Privacy Policy or our privacy practices, please contact us:",
+    "email": "Email: {{supportEmail}}",
+    "address": "Address: {{companyAddress}}"
+  },
+  "footer": {
+    "text": "By using {{companyName}}, you acknowledge that you have read and understood this Privacy Policy and agree to the collection and use of your information as described herein."
+  }
 }

@@ -3,28 +3,28 @@
   "lastUpdated": "Last updated:",
   "hero": {
     "title": "Welcome to Qualitick",
-    "subtitle": "Your Digital Healthcare Platform"
+    "subtitle": "Quality Management, Made Clear"
   },
   "mission": {
     "title": "Our Mission",
-    "text": "At Qualitick, we believe in revolutionizing healthcare through digital innovation. Our platform connects patients, doctors, clinics, laboratories, and pharmacies, providing seamless tools to manage medical records, streamline healthcare processes, and improve patient care through technology."
+    "text": "Qualitick helps organizations make quality management part of everyday work. Bring processes, records, reviews, and improvement actions together to support consistent outcomes and continuous improvement."
   },
   "features": {
     "title": "What We Offer",
     "items": {
       "patientManagement": {
-        "title": "Patient Management",
-        "description": "Comprehensive digital health records, appointment scheduling, and seamless patient identification through QR codes and unique patient codes.",
+        "title": "Quality Records",
+        "description": "Keep quality documents, evidence, and records organized so teams can find the information they need.",
         "icon": "user-management"
       },
       "healthcareWorkflow": {
-        "title": "Healthcare Workflow",
-        "description": "Streamline medical appointments, lab orders, radiology requests, and prescription management between doctors, patients, and healthcare providers.",
+        "title": "Process Improvement",
+        "description": "Make procedures, reviews, and follow-up actions easier to coordinate across your organization.",
         "icon": "workflow"
       },
       "digitalIntegration": {
         "title": "Digital Integration",
-        "description": "Paperless healthcare processes with QR code identification, digital prescriptions, and seamless integration between clinics, laboratories, radiology centers, and pharmacies.",
+        "description": "Centralize controlled documents and make current procedures and supporting records easier to access.",
         "icon": "integration"
       }
     }
@@ -34,25 +34,25 @@
     "items": {
       "excellence": {
         "title": "Excellence",
-        "description": "Striving for the highest standards in healthcare delivery"
+        "description": "Promoting consistent practices and measurable quality outcomes"
       },
       "care": {
-        "title": "Care",
-        "description": "Putting patient well-being at the center of everything we do"
+        "title": "Transparency",
+        "description": "Making responsibilities, evidence, and progress visible to teams"
       },
       "innovation": {
         "title": "Innovation",
-        "description": "Using technology to enhance healthcare delivery and patient experience"
+        "description": "Using practical tools to support continuous improvement"
       },
       "accessibility": {
         "title": "Accessibility",
-        "description": "Making healthcare services accessible to everyone, everywhere"
+        "description": "Making quality information easy for every team to access"
       }
     }
   },
   "contact": {
     "title": "Get in Touch",
-    "text": "Have questions about our healthcare platform or want to learn more? We'd love to hear from you! Contact our team for support, partnerships, or general inquiries about digital healthcare solutions.",
+    "text": "Have questions about Qualitick or quality management? Contact our team for product support, partnerships, or general inquiries.",
     "email": "{{supportEmail}}"
   }
 }

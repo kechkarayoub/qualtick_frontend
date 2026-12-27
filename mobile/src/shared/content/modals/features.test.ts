@@ -9,7 +9,7 @@ describe('features content', () => {
 		expect(content.version).toBe('v1.0.0');
 		expect(content.lastUpdated).toEqual(new Date('2024-01-01'));
 
-		expect(content.content.hero.title).toBe('Powerful Features for Healthcare Platforms');
+		expect(content.content.hero.title).toBe('Quality Management for Every Team');
 		expect(content.content.coreFeatures.items).toHaveLength(6);
 		expect(content.content.advancedFeatures.items).toHaveLength(3);
 		expect(content.content.callToAction.title).toBe('Ready to Get Started?');

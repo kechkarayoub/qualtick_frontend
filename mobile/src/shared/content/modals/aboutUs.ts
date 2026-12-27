@@ -23,35 +23,35 @@ export const getAboutUsContent = (version?: string, t?: TranslationFunction): Mo
     content: {
       hero: {
         title: translate('aboutUs:hero.title', { defaultValue: 'Welcome to Qualitick' }),
-        subtitle: translate('aboutUs:hero.subtitle', { defaultValue: 'Your Digital Healthcare Platform' })
+        subtitle: translate('aboutUs:hero.subtitle', { defaultValue: 'Quality Management, Made Clear' })
       },
       mission: {
         title: translate('aboutUs:mission.title', { defaultValue: 'Our Mission' }),
         text: translate('aboutUs:mission.text', { 
-          defaultValue: 'At Qualitick, we believe in revolutionizing healthcare through digital innovation. Our platform connects patients, doctors, clinics, laboratories, and pharmacies, providing seamless tools to manage medical records, streamline healthcare processes, and improve patient care through technology.' 
+          defaultValue: 'Qualitick helps organizations make quality management part of everyday work. Bring processes, records, reviews, and improvement actions together to support consistent outcomes and continuous improvement.' 
         })
       },
       features: {
         title: translate('aboutUs:features.title', { defaultValue: 'What We Offer' }),
         items: [
           {
-            title: translate('aboutUs:features.items.patientManagement.title', { defaultValue: 'Patient Management' }),
+            title: translate('aboutUs:features.items.patientManagement.title', { defaultValue: 'Quality Records' }),
             description: translate('aboutUs:features.items.patientManagement.description', { 
-              defaultValue: 'Comprehensive digital health records, appointment scheduling, and seamless patient identification through QR codes and unique patient codes.' 
+              defaultValue: 'Keep quality documents, evidence, and records organized so teams can find the information they need.' 
             }),
             icon: 'user-management'
           },
           {
-            title: translate('aboutUs:features.items.healthcareWorkflow.title', { defaultValue: 'Healthcare Workflow' }),
+            title: translate('aboutUs:features.items.healthcareWorkflow.title', { defaultValue: 'Process Improvement' }),
             description: translate('aboutUs:features.items.healthcareWorkflow.description', { 
-              defaultValue: 'Streamline medical appointments, lab orders, radiology requests, and prescription management between doctors, patients, and healthcare providers.' 
+              defaultValue: 'Make procedures, reviews, and follow-up actions easier to coordinate across your organization.' 
             }),
             icon: 'workflow'
           },
           {
             title: translate('aboutUs:features.items.digitalIntegration.title', { defaultValue: 'Digital Integration' }),
             description: translate('aboutUs:features.items.digitalIntegration.description', { 
-              defaultValue: 'Paperless healthcare processes with QR code identification, digital prescriptions, and seamless integration between clinics, laboratories, radiology centers, and pharmacies.' 
+              defaultValue: 'Centralize controlled documents and make current procedures and supporting records easier to access.' 
             }),
             icon: 'integration'
           }
@@ -63,25 +63,25 @@ export const getAboutUsContent = (version?: string, t?: TranslationFunction): Mo
           {
             title: translate('aboutUs:values.items.excellence.title', { defaultValue: 'Excellence' }),
             description: translate('aboutUs:values.items.excellence.description', { 
-              defaultValue: 'Striving for the highest standards in healthcare delivery' 
+              defaultValue: 'Promoting consistent practices and measurable quality outcomes' 
             })
           },
           {
-            title: translate('aboutUs:values.items.care.title', { defaultValue: 'Care' }),
+            title: translate('aboutUs:values.items.care.title', { defaultValue: 'Transparency' }),
             description: translate('aboutUs:values.items.care.description', { 
-              defaultValue: 'Putting patient well-being at the center of everything we do' 
+              defaultValue: 'Making responsibilities, evidence, and progress visible to teams' 
             })
           },
           {
             title: translate('aboutUs:values.items.innovation.title', { defaultValue: 'Innovation' }),
             description: translate('aboutUs:values.items.innovation.description', { 
-              defaultValue: 'Using technology to enhance healthcare delivery and patient experience' 
+              defaultValue: 'Using practical tools to support continuous improvement' 
             })
           },
           {
             title: translate('aboutUs:values.items.accessibility.title', { defaultValue: 'Accessibility' }),
             description: translate('aboutUs:values.items.accessibility.description', { 
-              defaultValue: 'Making healthcare services accessible to everyone, everywhere' 
+              defaultValue: 'Making quality information easy for every team to access' 
             })
           }
         ]
@@ -89,7 +89,7 @@ export const getAboutUsContent = (version?: string, t?: TranslationFunction): Mo
       contact: {
         title: translate('aboutUs:contact.title', { defaultValue: 'Get in Touch' }),
         text: translate('aboutUs:contact.text', { 
-          defaultValue: 'Have questions about our healthcare platform or want to learn more? We\'d love to hear from you! Contact our team for support, partnerships, or general inquiries about digital healthcare solutions.' 
+          defaultValue: 'Have questions about Qualitick or quality management? Contact our team for product support, partnerships, or general inquiries.' 
         }),
         email: translate('aboutUs:contact.email', { defaultValue: '{supportEmail}' })
       }

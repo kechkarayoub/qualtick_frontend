@@ -47,7 +47,7 @@ const TermsOfServiceModal: React.FC<TermsOfServiceModalProps> = ({ isOpen, onClo
           </h4>
           <p className="modal-text">
             {t('common:terms.introduction.text', { 
-              defaultValue: `Welcome to ${companyName}! These Terms of Service ("Terms") govern your use of our healthcare platform and services. By accessing or using our platform, you agree to be bound by these Terms.`,
+              defaultValue: `Welcome to ${companyName}! These Terms of Service ("Terms") govern your use of our quality management platform and services. By accessing or using our platform, you agree to be bound by these Terms.`,
               companyName
             })}
           </p>
@@ -108,7 +108,7 @@ const TermsOfServiceModal: React.FC<TermsOfServiceModalProps> = ({ isOpen, onClo
           </h4>
           <p className="modal-text">
             {t('common:terms.useOfServices.text', { 
-              defaultValue: 'Our platform provides tools and services to help you connect with healthcare professionals, manage patient records, and participate in healthcare activities. You may use our services for lawful purposes only.'
+              defaultValue: 'Our platform provides tools to organize quality information and support quality management activities. You may use our services for lawful purposes only.'
             })}
           </p>
           
@@ -116,10 +116,10 @@ const TermsOfServiceModal: React.FC<TermsOfServiceModalProps> = ({ isOpen, onClo
             {t('common:terms.useOfServices.permitted.title', { defaultValue: 'Permitted Uses' })}
           </h5>
           <ul className="modal-list">
-            <li>{t('common:terms.useOfServices.permitted.items.connect', { defaultValue: 'Connect with healthcare providers and patients' })}</li>
-            <li>{t('common:terms.useOfServices.permitted.items.create', { defaultValue: 'Create and manage patient records' })}</li>
-            <li>{t('common:terms.useOfServices.permitted.items.participate', { defaultValue: 'Participate in healthcare activities and consultations' })}</li>
-            <li>{t('common:terms.useOfServices.permitted.items.share', { defaultValue: 'Share healthcare-related content and medical information' })}</li>
+            <li>{t('common:terms.useOfServices.permitted.items.connect', { defaultValue: 'Collaborate with colleagues on quality activities' })}</li>
+            <li>{t('common:terms.useOfServices.permitted.items.create', { defaultValue: 'Create and maintain quality records and documents' })}</li>
+            <li>{t('common:terms.useOfServices.permitted.items.participate', { defaultValue: 'Review processes and contribute to improvement actions' })}</li>
+            <li>{t('common:terms.useOfServices.permitted.items.share', { defaultValue: 'Share relevant quality information with authorized team members' })}</li>
           </ul>
 
           <h5 className="modal-subsection-title">

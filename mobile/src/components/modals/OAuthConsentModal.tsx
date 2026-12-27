@@ -128,7 +128,7 @@ const OAuthConsentModal: React.FC<OAuthConsentModalProps> = ({
           <View style={styles.introduction}>
             <Text style={[styles.introText, { color: colors.text }]}>
               {t('auth:oauth.consentIntro', {
-                defaultValue: 'By continuing, you agree to the following policies that govern your use of our healthcare platform:',
+                defaultValue: 'By continuing, you agree to the following policies that govern your use of the Qualitick platform:',
               })}
             </Text>
           </View>
@@ -185,8 +185,8 @@ const OAuthConsentModal: React.FC<OAuthConsentModalProps> = ({
             </Text>
           </View>
 
-          {/* Healthcare Data Notice */}
-          <View style={[styles.healthcareNotice, { backgroundColor: colors.surface }]}>
+          {/* Data Protection Notice */}
+          <View style={[styles.dataProtectionNotice, { backgroundColor: colors.surface }]}>
             <Icon 
               name="heart-outline" 
               size={20} 
@@ -194,8 +194,8 @@ const OAuthConsentModal: React.FC<OAuthConsentModalProps> = ({
               style={styles.noticeIcon}
             />
             <Text style={[styles.noticeText, { color: colors.text }]}>
-              {t('auth:oauth.healthcareNotice', {
-                defaultValue: 'As a healthcare platform, we maintain the highest standards for protecting your sensitive health information in compliance with applicable privacy laws.',
+              {t('auth:oauth.dataProtectionNotice', {
+                defaultValue: 'We handle personal information in accordance with our Privacy Policy and applicable data protection laws.',
               })}
             </Text>
           </View>
@@ -312,7 +312,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     marginBottom: 16,
   },
-  healthcareNotice: {
+  dataProtectionNotice: {
     flexDirection: 'row',
     padding: 16,
     borderRadius: 8,

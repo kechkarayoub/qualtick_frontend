@@ -1,24 +1,24 @@
 {
   "about": {
     "accessibility": "Accessibilité",
-    "accessibilityDesc": "Rendre les services de santé accessibles à tous, partout",
-    "care": "Soins",
-    "careDesc": "Placer le bien-être des patients au centre de tout ce que nous faisons",
-    "contactText": "Vous avez des questions sur notre plateforme de santé ou voulez en savoir plus ? Nous aimerions avoir de vos nouvelles ! Contactez notre équipe pour le support, les partenariats ou les demandes générales sur les solutions de santé numérique.",
+    "accessibilityDesc": "Rendre les informations qualité accessibles à toutes les équipes",
+    "care": "Transparence",
+    "careDesc": "Rendre visibles les responsabilités, les preuves et les progrès des équipes",
+    "contactText": "Des questions sur Qualitick ou la gestion de la qualité ? Contactez notre équipe pour obtenir de l'aide sur le produit, discuter d'un partenariat ou nous adresser une demande générale.",
     "digitalIntegration": "Intégration Numérique",
-    "digitalIntegrationDesc": "Processus de soins de santé sans papier avec identification par code QR, prescriptions numériques et intégration transparente entre cliniques, laboratoires, centres de radiologie et pharmacies.",
+    "digitalIntegrationDesc": "Centralisez les documents maîtrisés et facilitez l'accès aux procédures à jour et aux enregistrements associés.",
     "excellence": "Excellence",
-    "excellenceDesc": "Viser les plus hauts standards dans la prestation de soins de santé",
+    "excellenceDesc": "Promouvoir des pratiques cohérentes et des résultats qualité mesurables",
     "getInTouch": "Contactez-nous",
-    "healthcareWorkflow": "Flux de Travail Médical",
-    "healthcareWorkflowDesc": "Rationalisez les rendez-vous médicaux, les ordonnances de laboratoire, les demandes de radiologie et la gestion des prescriptions entre médecins, patients et prestataires de soins.",
+    "healthcareWorkflow": "Amélioration des processus",
+    "healthcareWorkflowDesc": "Facilitez la coordination des procédures, des revues et des actions de suivi au sein de votre organisation.",
     "innovation": "Innovation",
-    "innovationDesc": "Utiliser la technologie pour améliorer la prestation de soins de santé et l'expérience patient",
-    "missionText": "Chez Qualitick, nous croyons en la révolution des soins de santé par l'innovation numérique. Notre plateforme connecte patients, médecins, cliniques, laboratoires et pharmacies, fournissant des outils transparents pour gérer les dossiers médicaux, rationaliser les processus de soins et améliorer les soins aux patients grâce à la technologie.",
+    "innovationDesc": "Utiliser des outils pratiques pour soutenir l'amélioration continue",
+    "missionText": "Qualitick aide les organisations à intégrer la gestion de la qualité dans leurs activités quotidiennes. Centralisez processus, enregistrements, revues et actions d'amélioration pour favoriser des résultats cohérents et l'amélioration continue.",
     "ourMission": "Notre Mission",
     "ourValues": "Nos Valeurs",
-    "patientManagement": "Gestion des Patients",
-    "patientManagementDesc": "Dossiers de santé numériques complets, planification de rendez-vous et identification transparente des patients grâce aux codes QR et codes patients uniques.",
+    "patientManagement": "Enregistrements qualité",
+    "patientManagementDesc": "Organisez les documents qualité, les preuves et les enregistrements pour permettre aux équipes de retrouver les informations utiles.",
     "whatWeOffer": "Ce Que Nous Offrons"
   },
   "actions": {
@@ -56,7 +56,7 @@
     "search": "Rechercher",
     "sending": "Envoi en cours...",
     "submit": "Soumettre",
-    "tagline": "Votre Plateforme de Santé Numérique",
+    "tagline": "La gestion de la qualité, en toute clarté",
     "update": "Mettre à jour",
     "updating": "Mise à jour en cours...",
     "user": "Utilisateur",
@@ -156,7 +156,7 @@
       "title": "Impact de la Désactivation des Cookies"
     },
     "introduction": {
-      "text": "Cette Politique de Cookies explique comment {{companyName}} utilise des cookies et des technologies de suivi similaires lorsque vous visitez notre plateforme de santé numérique. Nous utilisons des cookies pour améliorer votre expérience, analyser les modèles d'utilisation et fournir un contenu personnalisé.",
+      "text": "Cette politique explique comment {{companyName}} utilise des cookies et des technologies similaires lors de votre visite. Ils contribuent au fonctionnement du site, à la compréhension de son utilisation et à la mémorisation de vos préférences.",
       "title": "Qu'est-ce que les Cookies ?"
     },
     "lastUpdated": "Dernière mise à jour :",
@@ -239,7 +239,8 @@
     "whatAreCookies": {
       "text": "Les cookies sont de petits fichiers texte qui sont stockés sur votre appareil lorsque vous visitez un site Web. Ils aident les sites Web à se souvenir des informations sur votre visite, telles que vos paramètres préférés et votre statut de connexion, ce qui peut faciliter votre prochaine visite et rendre le site plus utile pour vous.",
       "title": "Comprendre les Cookies"
-    }
+    },
+    "examples": "Examples"
   },
   "errors": {
     "generic": "Quelque chose s'est mal passé. Veuillez réessayer.",
@@ -250,31 +251,33 @@
   "features": {
     "advancedFeatures": "Fonctionnalités Avancées",
     "analytics": "Analyses de Performance",
-    "analyticsDesc": "Suivez des statistiques détaillées de santé, analysez les tendances de progrès des patients et générez des rapports médicaux complets pour les patients et les professionnels de la santé.",
+    "analyticsDesc": "Suivez les indicateurs qualité et leurs tendances pour comprendre la performance et repérer les possibilités d'amélioration.",
     "communication": "Communication en Temps Réel",
-    "communicationDesc": "Restez connecté avec la messagerie sécurisée, les notifications aux patients et les discussions de professionnels de santé. Ne manquez jamais les mises à jour médicales importantes.",
+    "communicationDesc": "Tenez les équipes informées grâce aux notifications de compte et à une communication claire sur les activités qualité.",
     "coreFeatures": "Fonctionnalités Principales",
     "eventOrganization": "Organisation d'Événements",
-    "eventOrganizationDesc": "Planifiez des rendez-vous médicaux, des séances de traitement et des consultations de santé. Envoyez des rappels automatisés et gérez la logistique des soins de santé sans effort.",
+    "eventOrganizationDesc": "Coordonnez les revues et les activités de suivi pour faire avancer les travaux qualité entre les équipes.",
     "freeTrial": "Essai gratuit de 30 jours",
     "getStarted": "Prêt à Commencer ?",
-    "getStartedDesc": "Rejoignez des milliers d'organisations de santé utilisant déjà Qualitick pour gérer leurs patients et services médicaux.",
+    "getStartedDesc": "Réunissez vos processus qualité, vos enregistrements et vos activités d'amélioration avec Qualitick.",
     "integration": "Intégrations Tierces",
-    "integrationDesc": "Connectez-vous avec des moniteurs de santé populaires, des systèmes de paiement et des plateformes de médias sociaux.",
-    "liveTracking": "Surveillance de Santé en Direct",
-    "liveTrackingDesc": "Mises à jour des métriques de santé en temps réel, surveillance médicale en direct et rapports instantanés sur l'état des patients.",
+    "integrationDesc": "Connectez les activités qualité aux outils déjà utilisés par votre organisation, lorsque des intégrations sont disponibles.",
+    "liveTracking": "Suivi de la performance qualité",
+    "liveTrackingDesc": "Suivez les indicateurs qualité et l'état des actions pour rendre visibles les progrès d'amélioration.",
     "mobileApp": "Application Mobile",
     "mobileAppDesc": "Accédez à toutes les fonctionnalités en déplacement avec nos applications mobiles natives pour appareils iOS et Android.",
     "noSetupFee": "Aucun frais d'installation",
     "security": "Sécurité Avancée",
     "securityDesc": "Sécurité de niveau entreprise avec chiffrement des données, authentification sécurisée et contrôles de confidentialité.",
-    "subtitle": "Tout ce dont vous avez besoin pour gérer, organiser et développer votre communauté de santé",
+    "subtitle": "Des outils pour organiser les activités qualité, évaluer la performance et améliorer les processus",
     "support": "Support client 24/7",
-    "teamManagement": "Gestion des Patients",
-    "teamManagementDesc": "Créez et gérez des profils de patients, suivez les dossiers médicaux, surveillez les statistiques de santé et organisez les activités de soins avec facilité.",
-    "title": "Fonctionnalités Puissantes pour les Communautés de Santé",
-    "tournaments": "Gestion des Traitements",
-    "tournamentsDesc": "Créez et gérez des plans de traitement avec suivi des progrès, surveillance des médicaments et planification automatisée."
+    "teamManagement": "Enregistrements qualité",
+    "teamManagementDesc": "Organisez les documents qualité, les observations et les preuves pour qu'ils restent accessibles.",
+    "title": "La gestion de la qualité pour chaque équipe",
+    "tournaments": "Actions d'amélioration",
+    "tournamentsDesc": "Consignez les actions de suivi, attribuez les responsabilités et surveillez leur avancement jusqu'à leur clôture.",
+    "benefits": "Benefits",
+    "expectedBy": "Expected by"
   },
   "footer": {
     "about": "À Propos",
@@ -360,11 +363,11 @@
       "billingPayments": "Facturation et Paiements",
       "gettingStarted": "Premiers Pas",
       "privacySecurity": "Confidentialité et Sécurité",
-      "patientsManagement": "Gestion des Patients",
+      "patientsManagement": "Enregistrements qualité",
       "troubleshooting": "Dépannage"
     },
     "contactSupport": {
-      "button": "Contacter le Support",
+      "button": "Contactez-nous",
       "description": "Vous ne trouvez pas ce que vous cherchez ? Notre équipe de support est là pour vous aider avec toutes vos questions ou problèmes.",
       "email": "support@qualitick.com",
       "responseTime": "Nous répondons généralement dans les 24 heures",
@@ -395,7 +398,7 @@
           "question": "Quelle est votre politique de remboursement ?"
         },
         "subscriptionPlans": {
-          "answer": "Nous proposons des formules Gratuite, Professionnelle et Entreprise de santé. La formule Gratuite inclut les fonctionnalités de base, Professionnelle ajoute des analyses patients avancées et un support prioritaire, tandis que les formules Entreprise incluent des outils de conformité supplémentaires et des limites patients plus élevées.",
+          "answer": "Les offres et leurs fonctionnalités sont présentées dans votre espace de compte. Contactez le support pour obtenir des informations sur les options disponibles.",
           "question": "Quels sont les forfaits d'abonnement disponibles ?"
         }
       },
@@ -405,12 +408,16 @@
           "question": "Comment puis-je créer un compte ?"
         },
         "howToJoinGroup": {
-          "answer": "Vous pouvez rejoindre un groupe de soins en recevant une invitation d'un coordinateur médical ou en cherchant des groupes de santé publics dans votre région. Allez dans 'Groupes de Soins' sur votre tableau de bord et utilisez la fonction de recherche ou parcourez les groupes disponibles.",
-          "question": "Comment puis-je rejoindre un groupe de soins ?"
+          "answer": "Rejoignez votre espace d'équipe à l'aide des accès fournis par votre organisation. Les espaces disponibles dépendent de votre compte.",
+          "question": "Comment accéder à mon espace d'équipe ?"
         },
         "profileSetup": {
-          "answer": "Après avoir créé votre compte, allez dans les paramètres de votre profil pour ajouter vos informations personnelles, informations d'identification médicales, niveau de compétence, et photo de profil. Un profil complet aide les autres professionnels de santé et patients à vous trouver.",
+          "answer": "Après avoir créé votre compte, ouvrez les paramètres du profil pour vérifier vos coordonnées, les informations de votre organisation et vos préférences.",
           "question": "Comment puis-je configurer mon profil ?"
+        },
+        "howToAccessPatients": {
+          "answer": "Use the available navigation and search tools to find information your account is authorized to access. Refer to your organization’s policies for details.",
+          "question": "How do I find quality information?"
         }
       },
       "privacySecurity": {
@@ -429,15 +436,15 @@
       },
       "groupsManagement": {
         "createGroup": {
-          "answer": "Allez dans votre tableau de bord et cliquez sur 'Créer un Groupe de Soins'. Remplissez les détails de votre groupe incluant le nom, spécialité médicale, localisation, et description du groupe. Vous pouvez ensuite inviter des professionnels de santé à rejoindre votre groupe.",
-          "question": "Comment puis-je créer un nouveau groupe de soins ?"
+          "answer": "Ouvrez l'espace qualité concerné et suivez les étapes disponibles. Ajoutez des informations claires et les preuves utiles, le cas échéant.",
+          "question": "Comment créer un enregistrement qualité ?"
         },
         "inviteProfessionals": {
-          "answer": "En tant que coordinateur de groupe, allez sur la page de votre groupe et cliquez sur 'Inviter des Professionnels'. Vous pouvez envoyer des invitations par email ou partager le code d'invitation de votre groupe avec des membres potentiels.",
+          "answer": "Invitez les membres de votre équipe selon les options disponibles dans votre compte et les règles de votre organisation.",
           "question": "Comment puis-je inviter des professionnels dans mon groupe ?"
         },
         "manageRoster": {
-          "answer": "Dans votre panneau de gestion de groupe, vous pouvez voir tous les membres du groupe, assigner des rôles (coordinateur principal, coordinateur adjoint), gérer le statut des professionnels (actif, inactif), et retirer des membres si nécessaire.",
+          "answer": "Les accès et rôles disponibles dépendent des paramètres de votre organisation. Contactez votre administrateur si vous devez les modifier.",
           "question": "Comment puis-je gérer la liste de mon groupe ?"
         }
       },
@@ -453,6 +460,20 @@
         "performanceIssues": {
           "answer": "Essayez d'actualiser la page ou de redémarrer l'app. Videz le cache de votre navigateur et assurez-vous d'avoir une connexion internet stable. Si les problèmes persistent, essayez d'utiliser un navigateur différent ou de mettre à jour votre navigateur actuel.",
           "question": "L'application fonctionne lentement"
+        }
+      },
+      "patientsManagement": {
+        "createPatient": {
+          "answer": "Open the relevant quality area and follow its available creation steps. Include clear details and supporting evidence where applicable.",
+          "question": "How do I create a quality record?"
+        },
+        "accessPatients": {
+          "answer": "Use the navigation and search tools available to your account to locate relevant quality information.",
+          "question": "How do I find quality records?"
+        },
+        "manageRecords": {
+          "answer": "Update records when information changes and keep supporting evidence current. Available editing and history options depend on your account permissions.",
+          "question": "How do I keep quality records up to date?"
         }
       }
     },
@@ -531,7 +552,7 @@
     "howWeUse": {
       "items": {
         "communicate": "Pour communiquer avec vous et fournir un support client",
-        "connect": "Pour vous aider à vous connecter avec des patients et professionnels de santé",
+        "connect": "Pour soutenir la collaboration et les activités de gestion de la qualité",
         "improve": "Pour améliorer, personnaliser et étendre nos services",
         "legal": "Pour respecter les obligations légales et protéger nos droits",
         "notifications": "Pour vous envoyer des notifications concernant votre compte et vos activités",
@@ -567,9 +588,9 @@
           "location": "Informations de localisation (si vous choisissez de les partager)",
           "name": "Nom et coordonnées (adresse email, numéro de téléphone)",
           "photos": "Photos de profil et autres images que vous téléchargez",
-          "profile": "Informations de profil (âge, identifiants médicaux, spécialisations)"
+          "profile": "Informations de profil et détails du rôle professionnel"
         },
-        "text": "Nous pouvons collecter des informations personnelles que vous nous fournissez volontairement lorsque vous vous inscrivez pour un compte, créez un profil, rejoignez des équipes, ou nous contactez. Cela peut inclure :",
+        "text": "Nous pouvons collecter les informations personnelles que vous fournissez lors de la création d'un compte, de la gestion de votre profil, de l'utilisation des fonctions de gestion de la qualité ou lorsque vous nous contactez. Cela peut inclure :",
         "title": "Informations Personnelles"
       },
       "title": "Informations que Nous Collectons"
@@ -579,7 +600,7 @@
       "title": "Transferts Internationaux de Données"
     },
     "introduction": {
-      "text": "Chez {{companyName}}, nous nous engageons à protéger votre vie privée et à garantir la sécurité de vos informations personnelles. Cette Politique de confidentialité explique comment nous collectons, utilisons, divulguons et protégeons vos informations lorsque vous utilisez notre plateforme de santé numérique.",
+      "text": "Chez {{companyName}}, nous nous engageons à protéger votre vie privée et vos informations personnelles. Cette politique explique comment nous recueillons, utilisons, partageons et protégeons vos informations lorsque vous utilisez notre plateforme de gestion de la qualité.",
       "title": "Introduction"
     },
     "lastUpdated": "Dernière mise à jour :",
@@ -649,7 +670,7 @@
       "title": "Propriété Intellectuelle"
     },
     "introduction": {
-      "text": "Bienvenue sur {{companyName}} ! Ces Conditions de service (\"Conditions\") régissent votre utilisation de notre plateforme numérique de santé et de nos services. En accédant ou en utilisant notre plateforme, vous acceptez d'être lié par ces Conditions.",
+      "text": "Bienvenue sur {{companyName}} ! Ces conditions régissent votre utilisation de notre plateforme de gestion de la qualité et de ses services. En accédant à la plateforme ou en l'utilisant, vous acceptez ces conditions.",
       "title": "Introduction"
     },
     "lastUpdated": "Dernière mise à jour :",
@@ -679,10 +700,10 @@
     "useOfServices": {
       "permitted": {
         "items": {
-          "connect": "Se connecter avec d'autres professionnels de santé et patients",
-          "create": "Créer et gérer des profils médicaux de patients",
-          "participate": "Participer à des activités et services de santé",
-          "share": "Partager du contenu et des expériences liés à la santé"
+          "connect": "Collaborer avec des collègues sur des activités qualité",
+          "create": "Créer et tenir à jour des enregistrements et documents qualité",
+          "participate": "Examiner les processus et contribuer aux actions d'amélioration",
+          "share": "Partager les informations qualité utiles avec les membres autorisés de l'équipe"
         },
         "title": "Utilisations Autorisées"
       },
@@ -697,7 +718,7 @@
         },
         "title": "Utilisations Interdites"
       },
-      "text": "Notre plateforme fournit des outils et services pour vous aider à vous connecter avec d'autres professionnels de santé, créer et gérer des profils de patients, et participer à des activités de santé. Vous ne pouvez utiliser nos services qu'à des fins légales.",
+      "text": "Notre plateforme fournit des outils pour organiser les informations qualité et soutenir les activités de gestion de la qualité. Vous ne pouvez utiliser nos services qu'à des fins légales.",
       "title": "Utilisation des Services"
     },
     "userContent": {
@@ -758,5 +779,14 @@
     "required": "{{field}} est requis",
     "time": "Veuillez saisir une heure valide",
     "url": "Veuillez saisir une URL valide"
-  }
+  },
+  "help": {
+    "title": "Help Center",
+    "solution": "Solution",
+    "hours": "Hours"
+  },
+  "lastUpdated": "Last updated",
+  "email": "Email",
+  "phone": "Phone",
+  "address": "Address"
 }

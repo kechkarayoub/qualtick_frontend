@@ -32,7 +32,7 @@ jest.mock('react-i18next', () => ({
   useTranslation: () => ({
     t: (key: string, options?: any) => {
       const translations: { [key: string]: string } = {
-                'common:app.tagline': 'Your Digital Healthcare Platform',
+                'common:app.tagline': 'Quality Management, Made Clear',
         'common:app.allRightsReserved': 'All rights reserved.',
         'common:footer.quickLinks': 'Quick Links',
         'common:footer.about': 'About Us',
@@ -155,7 +155,7 @@ describe('AuthFooter', () => {
     it('should render brand section with name and tagline', () => {
       render(<AuthFooter />);
       expect(screen.getByText('Qualitick')).toBeInTheDocument();
-      expect(screen.getByText('Your Digital Healthcare Platform')).toBeInTheDocument();
+      expect(screen.getByText('Quality Management, Made Clear')).toBeInTheDocument();
     });
 
     it('should render current year in copyright', () => {
@@ -439,7 +439,7 @@ describe('AuthFooter', () => {
       render(<AuthFooter />);
       
       // Check that translated strings are rendered
-      expect(screen.getByText('Your Digital Healthcare Platform')).toBeInTheDocument();
+      expect(screen.getByText('Quality Management, Made Clear')).toBeInTheDocument();
       expect(screen.getByText('Quick Links')).toBeInTheDocument();
       expect(screen.getByText('Support')).toBeInTheDocument();
       expect(screen.getByText('About Us')).toBeInTheDocument();

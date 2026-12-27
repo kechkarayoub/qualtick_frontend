@@ -24,7 +24,7 @@ export const getTermsOfServiceContent = (version?: string, t?: TranslationFuncti
       introduction: {
         title: translate('terms:introduction.title', { defaultValue: 'Introduction' }),
         text: translate('terms:introduction.text', { 
-          defaultValue: 'Welcome to {companyName}! These Terms of Service ("Terms") govern your use of our healthcare platform and services. By accessing or using our platform, you agree to be bound by these Terms.' 
+          defaultValue: 'Welcome to {companyName}! These Terms of Service ("Terms") govern your use of our quality management platform and services. By accessing or using our platform, you agree to be bound by these Terms.' 
         })
       },
       acceptance: {
@@ -74,22 +74,22 @@ export const getTermsOfServiceContent = (version?: string, t?: TranslationFuncti
       useOfServices: {
         title: translate('terms:useOfServices.title', { defaultValue: 'Use of Services' }),
         text: translate('terms:useOfServices.text', { 
-          defaultValue: 'Our platform provides tools and services to help you connect with healthcare professionals, manage patient records, and participate in healthcare activities. You may use our services for lawful purposes only.' 
+          defaultValue: 'Our platform provides tools to organize quality information and support quality management activities. You may use our services for lawful purposes only.' 
         }),
         permitted: {
           title: translate('terms:useOfServices.permitted.title', { defaultValue: 'Permitted Uses' }),
           items: [
             translate('terms:useOfServices.permitted.items.connect', { 
-              defaultValue: 'Connect with healthcare providers and patients' 
+              defaultValue: 'Collaborate with colleagues on quality activities' 
             }),
             translate('terms:useOfServices.permitted.items.create', { 
-              defaultValue: 'Create and manage patient records' 
+              defaultValue: 'Create and maintain quality records and documents' 
             }),
             translate('terms:useOfServices.permitted.items.participate', { 
-              defaultValue: 'Participate in healthcare activities and consultations' 
+              defaultValue: 'Review processes and contribute to improvement actions' 
             }),
             translate('terms:useOfServices.permitted.items.share', { 
-              defaultValue: 'Share healthcare-related content and medical information' 
+              defaultValue: 'Share relevant quality information with authorized team members' 
             })
           ]
         },

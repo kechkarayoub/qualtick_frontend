@@ -24,7 +24,7 @@ export const getCookiesPolicyContent = (version?: string, t?: TranslationFunctio
       introduction: {
         title: translate('cookiesPolicy:introduction.title', { defaultValue: 'What Are Cookies?' }),
         text: translate('cookiesPolicy:introduction.text', { 
-          defaultValue: 'This Cookies Policy explains how {companyName} uses cookies and similar tracking technologies when you visit our healthcare platform. We use cookies to enhance your experience, analyze usage patterns, and provide personalized healthcare content and services.' 
+          defaultValue: 'This Cookies Policy explains how {companyName} uses cookies and similar tracking technologies when you visit our platform. We use cookies to support essential functionality, understand platform usage, and remember your preferences.' 
         })
       },
       whatAreCookies: {

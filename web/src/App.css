@@ -2233,7 +2233,7 @@ a:hover {
 /* RTL Support for Modals */
 [dir="rtl"] .modal-header,
 .modal-overlay.rtl .modal-header {
-  flex-direction: row-reverse;
+  /* flex-direction: row-reverse; */
 }
 
 [dir="rtl"] .modal-footer,
@@ -2243,13 +2243,13 @@ a:hover {
 
 [dir="rtl"] .modal-feature-item,
 .modal-overlay.rtl .modal-feature-item {
-  flex-direction: row-reverse;
+  /* flex-direction: row-reverse; */
   text-align: right;
 }
 
 [dir="rtl"] .modal-contact-item,
 .modal-overlay.rtl .modal-contact-item {
-  flex-direction: row-reverse;
+  /* flex-direction: row-reverse; */
 }
 
 [dir="rtl"] .modal-value-item,
@@ -4229,6 +4229,8 @@ a:hover {
   background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
   border-radius: 10px;
   color: white;
+  margin-bottom: auto;
+  margin-top: auto;
 }
 
 .modal-feature-svg {
@@ -4514,6 +4516,8 @@ a:hover {
   background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
   border-radius: 10px;
   color: white;
+  margin-bottom: auto;
+  margin-top: auto;
 }
 
 .contact-info-svg {
@@ -5159,15 +5163,17 @@ a:hover {
 }
 
 .help-contact-support-button.primary {
-  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
-  color: white;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background: white;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .help-contact-support-button.primary:hover {
-  background: linear-gradient(135deg, var(--color-primary-hover) 0%, var(--color-accent-hover) 100%);
+  background: var(--color-primary);
+  color: white;
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
 }
 
 .help-contact-support-button.secondary {

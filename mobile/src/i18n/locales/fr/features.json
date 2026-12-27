@@ -2,35 +2,35 @@
   "title": "Fonctionnalités",
   "lastUpdated": "Dernière mise à jour :",
   "hero": {
-    "title": "Fonctionnalités puissantes pour les plateformes de santé",
-    "subtitle": "Tout ce dont vous avez besoin pour gérer, organiser et fournir des services de santé"
+    "title": "La gestion de la qualité pour chaque équipe",
+    "subtitle": "Des outils pour organiser les activités qualité, évaluer la performance et améliorer les processus"
   },
   "coreFeatures": {
     "title": "Fonctionnalités principales",
     "items": {
       "patientManagement": {
-        "title": "Gestion des patients",
-        "description": "Gérez les dossiers patients, suivez les antécédents médicaux, surveillez les statistiques de santé et organisez les activités de soins de santé en toute simplicité.",
+        "title": "Enregistrements qualité",
+        "description": "Organisez les documents qualité, les observations et les preuves pour qu'ils restent accessibles.",
         "icon": "team-management"
       },
       "appointmentScheduling": {
-        "title": "Planification de rendez-vous",
-        "description": "Planifiez les rendez-vous patients, les consultations médicales et les séances de suivi. Envoyez des rappels automatisés et gérez la logistique de soins de santé de manière transparente.",
+        "title": "Revues de processus",
+        "description": "Coordonnez les revues et les activités de suivi pour faire avancer les travaux qualité entre les équipes.",
         "icon": "calendar"
       },
       "realtimeCommunication": {
         "title": "Communication en temps réel",
-        "description": "Restez connecté avec la messagerie sécurisée, les notifications patients et la communication d'équipe de soins. Ne manquez jamais les mises à jour médicales importantes.",
+        "description": "Tenez les équipes informées grâce aux notifications de compte et à une communication claire sur les activités qualité.",
         "icon": "chat"
       },
       "performanceAnalytics": {
         "title": "Analyses de performance",
-        "description": "Suivez les statistiques de santé détaillées, analysez les tendances des patients et générez des rapports complets pour les prestataires de soins et les patients.",
+        "description": "Suivez les indicateurs qualité et leurs tendances pour comprendre la performance et repérer les possibilités d'amélioration.",
         "icon": "analytics"
       },
       "treatmentManagement": {
-        "title": "Gestion des traitements",
-        "description": "Créez et gérez les plans de traitement avec suivi des progrès, surveillance des médicaments et planification automatisée.",
+        "title": "Actions d'amélioration",
+        "description": "Consignez les actions de suivi, attribuez les responsabilités et surveillez leur avancement jusqu'à leur clôture.",
         "icon": "documents"
       },
       "mobileApplication": {
@@ -44,13 +44,13 @@
     "title": "Fonctionnalités avancées",
     "items": {
       "realtimeMonitoring": {
-        "title": "Surveillance de santé en temps réel",
-        "description": "Surveillance des signes vitaux en temps réel, mises à jour de santé en direct et notifications d'alerte médicale instantanées.",
+        "title": "Suivi de la performance qualité",
+        "description": "Suivez les indicateurs qualité et l'état des actions pour rendre visibles les progrès d'amélioration.",
         "icon": "clock"
       },
       "thirdPartyIntegrations": {
         "title": "Intégrations tierces",
-        "description": "Connectez-vous avec des appareils de santé populaires, des systèmes médicaux et des plateformes de soins de santé pour une intégration de données transparente.",
+        "description": "Connectez les activités qualité aux outils déjà utilisés par votre organisation, lorsque des intégrations sont disponibles.",
         "icon": "integration"
       },
       "advancedSecurity": {
@@ -62,6 +62,6 @@
   },
   "callToAction": {
     "title": "Prêt à commencer ?",
-    "description": "Rejoignez des milliers d'établissements de santé qui utilisent déjà Qualitick pour gérer leurs patients et services médicaux."
+    "description": "Réunissez vos processus qualité, vos enregistrements et vos activités d'amélioration avec Qualitick."
   }
 }

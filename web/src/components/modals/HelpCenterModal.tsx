@@ -64,8 +64,8 @@ const HelpCenterModal: React.FC<HelpCenterModalProps> = ({ isOpen, onClose, onCo
     },
     {
       id: 'patients',
-      name: t('common:helpCenter.categories.patientsManagement', { defaultValue: 'Patients Management' }),
-      description: t('common:helpCenter.categories.patientsManagement', { defaultValue: 'Creating and managing patient records' }),
+      name: t('common:helpCenter.categories.patientsManagement', { defaultValue: 'Quality Records' }),
+      description: t('common:helpCenter.categories.patientsManagementDescription', { defaultValue: 'Organizing quality records, evidence, and documents' }),
       icon: (
         <svg viewBox="0 0 24 24" className="help-category-icon">
           <path d="M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22A10,10 0 0,1 2,12A10,10 0 0,1 12,2M11,7V9H13V15H15V17H9V15H11V11H9V9H11V7Z" fill="currentColor"/>
@@ -132,29 +132,29 @@ const HelpCenterModal: React.FC<HelpCenterModalProps> = ({ isOpen, onClose, onCo
       })
     },
     
-    // Patients Management FAQs
+    // Quality Records FAQs
     {
       id: 'patients-1',
       category: 'patients',
-      question: t('common:helpCenter.faqs.patientsManagement.createPatient.question', { defaultValue: 'How do I create a new patient record?' }),
+      question: t('common:helpCenter.faqs.patientsManagement.createPatient.question', { defaultValue: 'How do I create a quality record?' }),
       answer: t('common:helpCenter.faqs.patientsManagement.createPatient.answer', { 
-        defaultValue: 'Go to your dashboard and click Add Patient. Fill in the patient details including name, medical history, contact information, and initial assessment. Ensure all required medical information is properly documented.' 
+        defaultValue: 'Open the relevant quality area and follow its available creation steps. Include clear details and supporting evidence where applicable.' 
       })
     },
     {
       id: 'patients-2',
       category: 'patients',
-      question: t('common:helpCenter.faqs.gettingStarted.howToAccessPatients.question', { defaultValue: 'How do I access patient records?' }),
+      question: t('common:helpCenter.faqs.gettingStarted.howToAccessPatients.question', { defaultValue: 'How do I find quality information?' }),
       answer: t('common:helpCenter.faqs.gettingStarted.howToAccessPatients.answer', { 
-        defaultValue: 'You can access patient records through your healthcare dashboard. Use the search function to find specific patients or browse your patient list. All patient data is securely encrypted and HIPAA-compliant.' 
+        defaultValue: 'Use the available navigation and search tools to locate information you are authorized to access. Refer to your organization’s access policies for details.' 
       })
     },
     {
       id: 'patients-3',
       category: 'patients',
-      question: t('common:helpCenter.faqs.patientsManagement.manageRecords.question', { defaultValue: 'How do I manage patient medical records?' }),
+      question: t('common:helpCenter.faqs.patientsManagement.manageRecords.question', { defaultValue: 'How do I keep quality records up to date?' }),
       answer: t('common:helpCenter.faqs.patientsManagement.manageRecords.answer', { 
-        defaultValue: 'In your patient management panel, you can view all medical records, update treatment plans, manage appointments, and track patient progress. All changes are automatically logged for audit purposes.' 
+        defaultValue: 'Update records when information changes and keep related evidence current. Available editing and history options depend on your account permissions.' 
       })
     },
     
@@ -224,7 +224,7 @@ const HelpCenterModal: React.FC<HelpCenterModalProps> = ({ isOpen, onClose, onCo
       category: 'mobile',
       question: t('common:helpCenter.faqs.gettingStarted.profileSetup.question', { defaultValue: 'How do I set up my profile?' }),
       answer: t('common:helpCenter.faqs.gettingStarted.profileSetup.answer', { 
-        defaultValue: 'After creating your account, go to your profile settings to add your professional information, medical credentials, specializations, and profile picture. A complete profile helps patients and healthcare providers connect with you.' 
+        defaultValue: 'After creating your account, open profile settings to review your contact details, organization information, and preferences.' 
       })
     },
     
@@ -242,7 +242,7 @@ const HelpCenterModal: React.FC<HelpCenterModalProps> = ({ isOpen, onClose, onCo
       category: 'privacy',
       question: t('common:helpCenter.faqs.privacySecurity.whoCanSeeProfile.question', { defaultValue: 'Who can see my profile information?' }),
       answer: t('common:helpCenter.faqs.privacySecurity.whoCanSeeProfile.answer', { 
-        defaultValue: 'You can control your profile visibility in Privacy Settings. You can choose to make your profile public, visible to healthcare network members only, or completely private. All medical data remains confidential regardless of profile settings.' 
+        defaultValue: 'Profile visibility and data access depend on platform settings and your organization’s policies. Review the Privacy Policy for details about how information is handled.' 
       })
     }
   ], [t]);

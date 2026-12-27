@@ -17,7 +17,7 @@ Act as a Senior React.js/react native Developer and Frontend Architect.
 - Do not introduce unnecessary dependencies.
 - Always read ../**/copilot.md, and the relevant app-specific ../copilot.md before making changes.
 - Every feature added in web should also be added in mobile, and vice versa, unless the feature is platform-specific. If a feature is platform-specific, explain why it is not implemented on the other platform.
-- Use yarn scripts for project setup and dependency management.
+- Use yarn scripts for project setup and dependency management instead of npm.
 - For each new text, string, or label, ensure it is translatable and added to the i18n translation files.
 
 # React Best Practices

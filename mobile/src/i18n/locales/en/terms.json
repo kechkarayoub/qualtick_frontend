@@ -3,7 +3,7 @@
   "lastUpdated": "Last updated:",
   "introduction": {
     "title": "Introduction",
-    "text": "Welcome to {{companyName}}! These Terms of Service (\"Terms\") govern your use of our healthcare platform and services. By accessing or using our platform, you agree to be bound by these Terms."
+    "text": "Welcome to {{companyName}}! These Terms of Service govern your use of our quality management platform and services. By accessing or using our platform, you agree to these Terms."
   },
   "acceptance": {
     "title": "Acceptance of Terms",
@@ -31,14 +31,14 @@
   },
   "useOfServices": {
     "title": "Use of Services",
-    "text": "Our platform provides tools and services to help you connect with healthcare professionals, manage patient records, and participate in healthcare activities. You may use our services for lawful purposes only.",
+    "text": "Our platform provides tools to organize quality information and support quality management activities. You may use our services for lawful purposes only.",
     "permitted": {
       "title": "Permitted Uses",
       "items": {
-        "connect": "Connect with healthcare providers and patients",
-        "create": "Create and manage patient records",
-        "participate": "Participate in healthcare activities and consultations",
-        "share": "Share healthcare-related content and medical information"
+        "connect": "Collaborate with colleagues on quality activities",
+        "create": "Create and maintain quality records and documents",
+        "participate": "Review processes and contribute to improvement actions",
+        "share": "Share relevant quality information with authorized team members"
       }
     },
     "prohibited": {

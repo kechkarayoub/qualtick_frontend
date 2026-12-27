@@ -17,9 +17,9 @@
       "icon": "user"
     },
     "patients": {
-      "name": "Patients Management",
-      "description": "Creating and managing patient records",
-      "icon": "patients"
+      "name": "Quality Records",
+      "description": "Organizing records, evidence, and documents",
+      "icon": "folder"
     },
     "technical": {
       "name": "Troubleshooting",
@@ -36,6 +36,24 @@
       "description": "Getting started and setup guides",
       "icon": "mobile"
     }
+  },
+  "faqs": {
+    "account1": { "question": "How do I change my password?", "answer": "Open Account Settings, select Security, and choose Change Password. Enter your current password and then set a new one." },
+    "account2": { "question": "How do I update my email address?", "answer": "In Account Settings, edit your email address and verify the new address before the change takes effect." },
+    "account3": { "question": "How do I delete my account?", "answer": "Open Account Settings, select Privacy & Security, and choose Delete Account. This action is permanent and cannot be undone." },
+    "patients1": { "question": "How do I create a quality record?", "answer": "Open the relevant quality area and follow its creation steps. Include clear details and supporting evidence where applicable." },
+    "patients2": { "question": "How do I find quality information?", "answer": "Use the navigation and search tools available to your account. Your organization’s access policies determine which information you can view." },
+    "patients3": { "question": "How do I keep quality records up to date?", "answer": "Update records when information changes and keep related evidence current. Editing and history options depend on your account permissions." },
+    "technical1": { "question": "The app is running slowly", "answer": "Refresh the page or restart the app, clear your browser cache, and check your internet connection. If the problem continues, try an up-to-date browser." },
+    "technical2": { "question": "I'm not receiving notifications", "answer": "Check that notifications are enabled, confirm your email address, and check your spam folder. On mobile, ensure the app has permission to send notifications." },
+    "technical3": { "question": "I can't log into my account", "answer": "Confirm that you are using the correct email and password. If needed, use Forgot Password. You can also clear your browser cache or try another browser." },
+    "billing1": { "question": "What subscription plans are available?", "answer": "Available plans and features are shown in your account. Contact support for information about your current options." },
+    "billing2": { "question": "What is your refund policy?", "answer": "Refund eligibility depends on the terms of your subscription. Contact support with your account and payment details for assistance." },
+    "billing3": { "question": "How do I update my payment method?", "answer": "Open Account Settings, select Billing, and choose Payment Methods to add or update a payment method, if this option is available for your account." },
+    "mobile1": { "question": "How do I create an account?", "answer": "Select Sign Up on the home page, enter your email, create a password, and verify your email address to get started." },
+    "mobile2": { "question": "How do I set up my profile?", "answer": "After creating your account, open profile settings to review your contact details, organization information, and preferences." },
+    "privacy1": { "question": "How do you protect my personal data?", "answer": "We use security measures to protect your data. We do not sell your personal information and handle it as described in our Privacy Policy." },
+    "privacy2": { "question": "Who can see my profile information?", "answer": "Profile visibility and data access depend on platform settings and your organization’s policies. Review the Privacy Policy for details." }
   },
   "contactSupport": {
     "title": "Need More Help?",

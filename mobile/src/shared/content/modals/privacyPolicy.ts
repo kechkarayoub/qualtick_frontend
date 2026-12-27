@@ -39,7 +39,7 @@ export const getPrivacyPolicyContent = (version?: string, t?: TranslationFunctio
               defaultValue: 'Name, email address, and contact information' 
             }),
             translate('privacyPolicy:sections.dataCollection.subsections.personalInfo.items.1', { 
-              defaultValue: 'Medical professional information' 
+              defaultValue: 'Professional role and organization information' 
             }),
             translate('privacyPolicy:sections.dataCollection.subsections.personalInfo.items.2', { 
               defaultValue: 'Account authentication data' 
@@ -81,7 +81,7 @@ export const getPrivacyPolicyContent = (version?: string, t?: TranslationFunctio
         text: translate('privacyPolicy:sections.dataUsage.content', { defaultValue: 'We use your information to:' }),
         items: [
           translate('privacyPolicy:sections.dataUsage.items.0', { 
-            defaultValue: 'Provide and maintain our healthcare services' 
+            defaultValue: 'Provide and maintain our quality management services' 
           }),
           translate('privacyPolicy:sections.dataUsage.items.1', { 
             defaultValue: 'Process transactions and manage accounts' 
@@ -109,8 +109,8 @@ export const getPrivacyPolicyContent = (version?: string, t?: TranslationFunctio
           defaultValue: 'We never sell your personal data. We may share your information in limited circumstances:' 
         }),
         items: [
-          translate('privacyPolicy:sections.dataSharing.subsections.healthcare.content', { 
-            defaultValue: 'With your explicit consent, we may share your medical information with authorized healthcare professionals to facilitate your care.' 
+          translate('privacyPolicy:sections.dataSharing.subsections.authorizedAccess.content', { 
+            defaultValue: 'We share information only with service providers needed to operate the platform or when legally required, as explained in this policy.' 
           }),
           translate('privacyPolicy:sections.dataSharing.subsections.service.content', { 
             defaultValue: 'We share data with trusted third-party service providers who help us operate our services, under strict confidentiality obligations.' 
@@ -136,7 +136,7 @@ export const getPrivacyPolicyContent = (version?: string, t?: TranslationFunctio
             defaultValue: 'Regular security monitoring and auditing' 
           }),
           translate('privacyPolicy:sections.dataSecurity.items.3', { 
-            defaultValue: 'HIPAA compliance and other regulations' 
+            defaultValue: 'Compliance with applicable privacy and data protection laws' 
           }),
           translate('privacyPolicy:sections.dataSecurity.items.4', { 
             defaultValue: 'Regular staff security training' 
@@ -224,7 +224,7 @@ export const getPrivacyPolicyContent = (version?: string, t?: TranslationFunctio
           defaultValue: 'privacy@qualitick.com' 
         }),
         address: translate('privacyPolicy:sections.contact.contactInfo.address', { 
-          defaultValue: '123 Healthcare Street, Suite 456, City, Country 12345' 
+          defaultValue: 'Contact our support team for the current business address.' 
         })
       },
       footer: {

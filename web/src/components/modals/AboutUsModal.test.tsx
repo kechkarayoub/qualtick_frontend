@@ -3,9 +3,9 @@
  * 
  * This test suite covers:
  * - Modal rendering with BaseModal integration
- * - Company information and branding display for healthcare platform
- * - Mission and values sections rendering (healthcare-focused)
- * - Feature highlights and descriptions (patient management, healthcare workflow, digital integration)
+ * - Company information and branding display for the quality-management platform
+ * - Mission and values sections rendering
+ * - Feature highlights and descriptions (quality records, process improvement, digital integration)
  * - Environment variable usage (support email)
  * - Contact information display
  * - Modal interactions and closing
@@ -32,27 +32,27 @@ jest.mock('react-i18next', () => ({
       const translations: { [key: string]: string } = {
         'common:footer.about': 'About Us',
         'common:app.welcome': 'Welcome to Qualitick',
-        'common:app.tagline': 'Your Digital Healthcare Platform',
+        'common:app.tagline': 'Quality Management, Made Clear',
         'common:about.ourMission': 'Our Mission',
-        'common:about.missionText': 'At Qualitick, we believe in revolutionizing healthcare through digital innovation. Our platform connects patients, doctors, clinics, laboratories, and pharmacies, providing seamless tools to manage medical records, streamline healthcare processes, and improve patient care through technology.',
+        'common:about.missionText': 'Qualitick helps organizations make quality management part of everyday work. Bring processes, records, reviews, and improvement actions together to support consistent outcomes and continuous improvement.',
         'common:about.whatWeOffer': 'What We Offer',
-        'common:about.patientManagement': 'Patient Management',
-        'common:about.patientManagementDesc': 'Comprehensive digital health records, appointment scheduling, and seamless patient identification through QR codes and unique patient codes.',
-        'common:about.healthcareWorkflow': 'Healthcare Workflow',
-        'common:about.healthcareWorkflowDesc': 'Streamline medical appointments, lab orders, radiology requests, and prescription management between doctors, patients, and healthcare providers.',
+        'common:about.qualityRecords': 'Quality Records',
+        'common:about.qualityRecordsDesc': 'Keep quality documents, evidence, and records organized so teams can find the information they need.',
+        'common:about.processImprovement': 'Process Improvement',
+        'common:about.processImprovementDesc': 'Make procedures, reviews, and follow-up actions easier to coordinate across your organization.',
         'common:about.digitalIntegration': 'Digital Integration',
-        'common:about.digitalIntegrationDesc': 'Paperless healthcare processes with QR code identification, digital prescriptions, and seamless integration between clinics, laboratories, radiology centers, and pharmacies.',
+        'common:about.digitalIntegrationDesc': 'Centralize controlled documents and make current procedures and supporting records easier to access.',
         'common:about.ourValues': 'Our Values',
         'common:about.excellence': 'Excellence',
-        'common:about.excellenceDesc': 'Striving for the highest standards in healthcare delivery',
-        'common:about.care': 'Care',
-        'common:about.careDesc': 'Putting patient well-being at the center of everything we do',
+        'common:about.excellenceDesc': 'Promoting consistent practices and measurable quality outcomes',
+        'common:about.transparency': 'Transparency',
+        'common:about.transparencyDesc': 'Making responsibilities, evidence, and progress visible to teams',
         'common:about.innovation': 'Innovation',
-        'common:about.innovationDesc': 'Using technology to enhance healthcare delivery and patient experience',
+        'common:about.innovationDesc': 'Using practical tools to support continuous improvement',
         'common:about.accessibility': 'Accessibility',
-        'common:about.accessibilityDesc': 'Making healthcare services accessible to everyone, everywhere',
+        'common:about.accessibilityDesc': 'Making quality information easy for every team to access',
         'common:about.getInTouch': 'Get in Touch',
-        'common:about.contactText': 'Have questions about our healthcare platform or want to learn more? We\'d love to hear from you! Contact our team for support, partnerships, or general inquiries about digital healthcare solutions.',
+        'common:about.contactText': 'Have questions about Qualitick or quality management? Contact our team for product support, partnerships, or general inquiries.',
       };
       return options?.defaultValue || translations[key] || key;
     },
@@ -154,14 +154,14 @@ describe('AboutUsModal', () => {
       render(<AboutUsModal {...defaultProps} />);
       
       expect(screen.getByText('Welcome to Qualitick')).toBeInTheDocument();
-      expect(screen.getByText('Your Digital Healthcare Platform')).toBeInTheDocument();
+      expect(screen.getByText('Quality Management, Made Clear')).toBeInTheDocument();
     });
 
     it('should have proper hero section structure', () => {
       render(<AboutUsModal {...defaultProps} />);
       
       const heroTitle = screen.getByText('Welcome to Qualitick');
-      const heroSubtitle = screen.getByText('Your Digital Healthcare Platform');
+      const heroSubtitle = screen.getByText('Quality Management, Made Clear');
       
       expect(heroTitle).toHaveClass('modal-hero-title');
       expect(heroSubtitle).toHaveClass('modal-hero-subtitle');
@@ -178,7 +178,7 @@ describe('AboutUsModal', () => {
     it('should render mission text', () => {
       render(<AboutUsModal {...defaultProps} />);
       
-      const missionText = screen.getByText(/At Qualitick, we believe in revolutionizing healthcare through digital innovation/);
+      const missionText = screen.getByText(/Qualitick helps organizations make quality management part of everyday work/);
       expect(missionText).toBeInTheDocument();
       expect(missionText).toHaveClass('modal-text');
     });
@@ -191,25 +191,25 @@ describe('AboutUsModal', () => {
       expect(screen.getByText('What We Offer')).toBeInTheDocument();
     });
 
-    it('should render patient management feature', () => {
+    it('should render quality records feature', () => {
       render(<AboutUsModal {...defaultProps} />);
       
-      expect(screen.getByText('Patient Management')).toBeInTheDocument();
-      expect(screen.getByText(/Comprehensive digital health records, appointment scheduling/)).toBeInTheDocument();
+      expect(screen.getByText('Quality Records')).toBeInTheDocument();
+      expect(screen.getByText(/Keep quality documents, evidence, and records organized/)).toBeInTheDocument();
     });
 
-    it('should render healthcare workflow feature', () => {
+    it('should render process improvement feature', () => {
       render(<AboutUsModal {...defaultProps} />);
       
-      expect(screen.getByText('Healthcare Workflow')).toBeInTheDocument();
-      expect(screen.getByText(/Streamline medical appointments, lab orders, radiology requests/)).toBeInTheDocument();
+      expect(screen.getByText('Process Improvement')).toBeInTheDocument();
+      expect(screen.getByText(/Make procedures, reviews, and follow-up actions easier/)).toBeInTheDocument();
     });
 
     it('should render digital integration feature', () => {
       render(<AboutUsModal {...defaultProps} />);
       
       expect(screen.getByText('Digital Integration')).toBeInTheDocument();
-      expect(screen.getByText(/Paperless healthcare processes with QR code identification/)).toBeInTheDocument();
+      expect(screen.getByText(/Centralize controlled documents/)).toBeInTheDocument();
     });
 
     it('should render feature icons with proper SVG structure', () => {
@@ -235,28 +235,28 @@ describe('AboutUsModal', () => {
       render(<AboutUsModal {...defaultProps} />);
       
       expect(screen.getByText('Excellence')).toBeInTheDocument();
-      expect(screen.getByText('Striving for the highest standards in healthcare delivery')).toBeInTheDocument();
+      expect(screen.getByText('Promoting consistent practices and measurable quality outcomes')).toBeInTheDocument();
     });
 
-    it('should render care value', () => {
+    it('should render transparency value', () => {
       render(<AboutUsModal {...defaultProps} />);
       
-      expect(screen.getByText('Care')).toBeInTheDocument();
-      expect(screen.getByText('Putting patient well-being at the center of everything we do')).toBeInTheDocument();
+      expect(screen.getByText('Transparency')).toBeInTheDocument();
+      expect(screen.getByText('Making responsibilities, evidence, and progress visible to teams')).toBeInTheDocument();
     });
 
     it('should render innovation value', () => {
       render(<AboutUsModal {...defaultProps} />);
       
       expect(screen.getByText('Innovation')).toBeInTheDocument();
-      expect(screen.getByText('Using technology to enhance healthcare delivery and patient experience')).toBeInTheDocument();
+      expect(screen.getByText('Using practical tools to support continuous improvement')).toBeInTheDocument();
     });
 
     it('should render accessibility value', () => {
       render(<AboutUsModal {...defaultProps} />);
       
       expect(screen.getByText('Accessibility')).toBeInTheDocument();
-      expect(screen.getByText('Making healthcare services accessible to everyone, everywhere')).toBeInTheDocument();
+      expect(screen.getByText('Making quality information easy for every team to access')).toBeInTheDocument();
     });
   });
 
@@ -270,7 +270,7 @@ describe('AboutUsModal', () => {
     it('should render contact text', () => {
       render(<AboutUsModal {...defaultProps} />);
       
-      const contactText = screen.getByText(/Have questions about our healthcare platform or want to learn more/);
+      const contactText = screen.getByText(/Have questions about Qualitick or quality management/);
       expect(contactText).toBeInTheDocument();
     });
 

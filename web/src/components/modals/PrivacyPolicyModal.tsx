@@ -47,7 +47,7 @@ const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, onClose
           </h4>
           <p className="modal-text">
             {t('common:privacy.introduction.text', { 
-              defaultValue: `At ${companyName}, we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our healthcare platform.`,
+              defaultValue: `At ${companyName}, we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our quality management platform.`,
               companyName
             })}
           </p>
@@ -64,12 +64,12 @@ const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, onClose
           </h5>
           <p className="modal-text">
             {t('common:privacy.informationWeCollect.personalInfo.text', { 
-              defaultValue: 'We may collect personal information that you voluntarily provide to us when you register for an account, create a profile, connect with healthcare providers, or contact us. This may include:'
+              defaultValue: 'We may collect personal information that you voluntarily provide when you register, manage your profile, use quality management features, or contact us. This may include:'
             })}
           </p>
           <ul className="modal-list">
             <li>{t('common:privacy.informationWeCollect.personalInfo.items.name', { defaultValue: 'Name and contact information (email address, phone number)' })}</li>
-            <li>{t('common:privacy.informationWeCollect.personalInfo.items.profile', { defaultValue: 'Profile information (age, medical credentials, specializations)' })}</li>
+            <li>{t('common:privacy.informationWeCollect.personalInfo.items.profile', { defaultValue: 'Profile information and professional role details' })}</li>
             <li>{t('common:privacy.informationWeCollect.personalInfo.items.photos', { defaultValue: 'Profile photos and other images you upload' })}</li>
             <li>{t('common:privacy.informationWeCollect.personalInfo.items.location', { defaultValue: 'Location information (if you choose to share it)' })}</li>
           </ul>
@@ -102,7 +102,7 @@ const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, onClose
             <li>{t('common:privacy.howWeUse.items.provide', { defaultValue: 'To provide, operate, and maintain our platform' })}</li>
             <li>{t('common:privacy.howWeUse.items.improve', { defaultValue: 'To improve, personalize, and expand our services' })}</li>
             <li>{t('common:privacy.howWeUse.items.communicate', { defaultValue: 'To communicate with you and provide customer support' })}</li>
-            <li>{t('common:privacy.howWeUse.items.connect', { defaultValue: 'To help you connect with patients and healthcare providers' })}</li>
+            <li>{t('common:privacy.howWeUse.items.connect', { defaultValue: 'To support collaboration and quality management activities' })}</li>
             <li>{t('common:privacy.howWeUse.items.notifications', { defaultValue: 'To send you notifications about your account and activities' })}</li>
             <li>{t('common:privacy.howWeUse.items.security', { defaultValue: 'To monitor and analyze usage patterns for security purposes' })}</li>
             <li>{t('common:privacy.howWeUse.items.legal', { defaultValue: 'To comply with legal obligations and protect our rights' })}</li>

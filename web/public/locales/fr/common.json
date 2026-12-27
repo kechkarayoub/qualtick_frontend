@@ -1,24 +1,24 @@
 {
   "about": {
     "accessibility": "Accessibilité",
-    "accessibilityDesc": "Rendre les services de santé accessibles à tous, partout",
-    "care": "Soins",
-    "careDesc": "Placer le bien-être des patients au centre de tout ce que nous faisons",
-    "contactText": "Vous avez des questions sur notre plateforme de santé ou voulez en savoir plus ? Nous aimerions avoir de vos nouvelles ! Contactez notre équipe pour le support, les partenariats ou les demandes générales sur les solutions de santé numérique.",
+    "accessibilityDesc": "Rendre les informations qualité accessibles à toutes les équipes",
+    "care": "Transparence",
+    "careDesc": "Rendre visibles les responsabilités, les preuves et les progrès des équipes",
+    "contactText": "Des questions sur Qualitick ou la gestion de la qualité ? Contactez notre équipe pour obtenir de l'aide sur le produit, discuter d'un partenariat ou nous adresser une demande générale.",
     "digitalIntegration": "Intégration Numérique",
-    "digitalIntegrationDesc": "Processus de soins de santé sans papier avec identification par code QR, prescriptions numériques et intégration transparente entre cliniques, laboratoires, centres de radiologie et pharmacies.",
+    "digitalIntegrationDesc": "Centraliser les documents maîtrisés et faciliter l'accès aux procédures à jour et aux enregistrements associés.",
     "excellence": "Excellence",
-    "excellenceDesc": "Viser les plus hauts standards dans la prestation de soins de santé",
+    "excellenceDesc": "Promouvoir des pratiques cohérentes et des résultats qualité mesurables",
     "getInTouch": "Entrez en Contact",
-    "healthcareWorkflow": "Flux de Travail Médical",
-    "healthcareWorkflowDesc": "Rationalisez les rendez-vous médicaux, les ordonnances de laboratoire, les demandes de radiologie et la gestion des prescriptions entre médecins, patients et prestataires de soins.",
+    "processImprovement": "Amélioration des processus",
+    "processImprovementDesc": "Faciliter la coordination des procédures, des revues et des actions de suivi au sein de votre organisation.",
     "innovation": "Innovation",
-    "innovationDesc": "Utiliser la technologie pour améliorer la prestation de soins de santé et l'expérience patient",
-    "missionText": "Chez Qualitick, nous croyons en la révolution des soins de santé par l'innovation numérique. Notre plateforme connecte patients, médecins, cliniques, laboratoires et pharmacies, fournissant des outils transparents pour gérer les dossiers médicaux, rationaliser les processus de soins et améliorer les soins aux patients grâce à la technologie.",
+    "innovationDesc": "Utiliser des outils pratiques pour soutenir l'amélioration continue",
+    "missionText": "Qualitick aide les organisations à intégrer la gestion de la qualité dans leurs activités quotidiennes. Centralisez processus, enregistrements, revues et actions d'amélioration pour favoriser des résultats cohérents et l'amélioration continue.",
     "ourMission": "Notre Mission",
     "ourValues": "Nos Valeurs",
-    "patientManagement": "Gestion des Patients",
-    "patientManagementDesc": "Dossiers de santé numériques complets, planification de rendez-vous et identification transparente des patients grâce aux codes QR et codes patients uniques.",
+    "qualityRecords": "Enregistrements qualité",
+    "qualityRecordsDesc": "Organiser les documents qualité, les preuves et les enregistrements pour permettre aux équipes de retrouver les informations utiles.",
     "whatWeOffer": "Ce Que Nous Offrons"
   },
   "actions": {
@@ -32,7 +32,7 @@
     "or": "ou",
     "remember": "Se souvenir de moi",
     "sending": "Envoi en cours...",
-    "tagline": "Votre plateforme de santé numérique",
+    "tagline": "La gestion de la qualité, en toute clarté",
     "updating": "Mise à jour en cours...",
     "welcome": "Bienvenue sur Qualitick"
   },
@@ -121,7 +121,7 @@
       "title": "Impact de la Désactivation des Cookies"
     },
     "introduction": {
-      "text": "Cette Politique des Cookies explique comment {{companyName}} utilise les cookies et technologies de suivi similaires lorsque vous visitez notre plateforme de santé. Nous utilisons les cookies pour améliorer votre expérience, analyser les modèles d'utilisation et fournir du contenu et des services de santé personnalisés.",
+      "text": "Cette politique explique comment {{companyName}} utilise des cookies et technologies similaires lors de votre visite. Ils contribuent au fonctionnement du site, à la compréhension de son utilisation et à la mémorisation de vos préférences.",
       "title": "Que sont les Cookies ?"
     },
     "lastUpdated": "Dernière mise à jour :",
@@ -212,28 +212,28 @@
   "features": {
     "advancedFeatures": "Fonctionnalités Avancées",
     "analytics": "Analyses de Performance",
-    "analyticsDesc": "Suivez des statistiques détaillées de santé, analysez les tendances de progrès des patients et générez des rapports médicaux complets pour les patients et les professionnels de la santé.",
+    "analyticsDesc": "Suivez les indicateurs qualité et leurs tendances pour comprendre la performance et repérer les possibilités d'amélioration.",
     "communication": "Communication en Temps Réel",
-    "communicationDesc": "Restez connecté avec la messagerie sécurisée, les notifications aux patients et les discussions de professionnels de santé. Ne manquez jamais les mises à jour médicales importantes.",
+    "communicationDesc": "Tenez les équipes informées grâce aux notifications de compte et à une communication claire sur les activités qualité.",
     "coreFeatures": "Fonctionnalités Principales",
-    "eventOrganization": "Organisation d'Événements",
-    "eventOrganizationDesc": "Planifiez des rendez-vous médicaux, des séances de traitement et des consultations de santé. Envoyez des rappels automatisés et gérez la logistique des soins de santé sans effort.",
+    "eventOrganization": "Revues de processus",
+    "eventOrganizationDesc": "Coordonnez les revues et les activités de suivi pour faire avancer les travaux qualité entre les équipes.",
     "getStarted": "Prêt à Commencer ?",
-    "getStartedDesc": "Rejoignez des milliers d'organisations de santé qui utilisent déjà Qualitick pour gérer leurs patients et services médicaux.",
+    "getStartedDesc": "Réunissez vos processus qualité, vos enregistrements et vos activités d'amélioration avec Qualitick.",
     "integration": "Intégrations Tierces",
-    "integrationDesc": "Connectez-vous avec des moniteurs de santé populaires, des systèmes de paiement et des plateformes de médias sociaux.",
-    "liveTracking": "Surveillance de Santé en Direct",
-    "liveTrackingDesc": "Mises à jour des métriques de santé en temps réel, surveillance médicale en direct et rapports instantanés sur l'état des patients.",
+    "integrationDesc": "Connectez les activités qualité aux outils déjà utilisés par votre organisation, lorsque des intégrations sont disponibles.",
+    "liveTracking": "Suivi de la performance qualité",
+    "liveTrackingDesc": "Suivez les indicateurs qualité et l'état des actions pour rendre visibles les progrès d'amélioration.",
     "mobileApp": "Application Mobile",
     "mobileAppDesc": "Accédez à toutes les fonctionnalités en déplacement avec nos applications mobiles natives pour iOS et Android.",
     "security": "Sécurité Avancée",
     "securityDesc": "Sécurité de niveau entreprise avec chiffrement des données, authentification sécurisée et contrôles de confidentialité.",
-    "subtitle": "Tout ce dont vous avez besoin pour gérer, organiser et développer votre communauté de santé",
-    "teamManagement": "Gestion des Patients",
-    "teamManagementDesc": "Créez et gérez des profils de patients, suivez les dossiers médicaux, surveillez les statistiques de santé et organisez les activités de soins facilement.",
-    "title": "Fonctionnalités Puissantes pour les Communautés de Santé",
-    "tournaments": "Gestion des Traitements",
-    "tournamentsDesc": "Créez et gérez des plans de traitement avec suivi des progrès, surveillance des médicaments et planification automatisée."
+    "subtitle": "Des outils pour organiser les activités qualité, évaluer la performance et améliorer les processus",
+    "teamManagement": "Enregistrements qualité",
+    "teamManagementDesc": "Organisez les documents qualité, les observations et les preuves pour qu'ils restent accessibles.",
+    "title": "La gestion de la qualité pour chaque équipe",
+    "tournaments": "Actions d'amélioration",
+    "tournamentsDesc": "Consignez les actions de suivi, attribuez les responsabilités et surveillez leur avancement jusqu'à leur clôture."
   },
   "footer": {
     "about": "À propos de nous",
@@ -296,11 +296,12 @@
       "accountSettings": "Paramètres du Compte",
       "billingPayments": "Facturation et Paiements",
       "gettingStarted": "Commencer",
-      "patientsManagement": "Gestion des Patients",
+      "patientsManagement": "Enregistrements qualité",
+      "patientsManagementDescription": "Organiser les enregistrements qualité, les preuves et les documents",
       "troubleshooting": "Dépannage"
     },
     "contactSupport": {
-      "button": "Contacter le Support",
+      "button": "Contactez-nous",
       "description": "Vous ne trouvez pas ce que vous cherchez ? Notre équipe de support est là pour vous aider avec toutes vos questions ou problèmes.",
       "title": "Besoin d'Aide Supplémentaire ?"
     },
@@ -325,7 +326,7 @@
           "question": "Quelle est votre politique de remboursement ?"
         },
         "subscriptionPlans": {
-          "answer": "Nous offrons des plans Gratuit, Professionnel et Entreprise de santé. Le plan Gratuit inclut les fonctionnalités de base, Professionnel ajoute des analyses patients avancées et un support prioritaire, tandis que les plans Entreprise incluent des outils de conformité supplémentaires et des limites patients plus élevées.",
+          "answer": "Les offres et leurs fonctionnalités sont présentées dans votre espace de compte. Contactez le support pour obtenir des informations sur les options disponibles.",
           "question": "Quels plans d'abonnement sont disponibles ?"
         }
       },
@@ -335,11 +336,11 @@
           "question": "Comment créer un compte ?"
         },
         "howToAccessPatients": {
-          "answer": "Vous pouvez accéder aux dossiers patients via votre tableau de bord médical. Utilisez la fonction de recherche pour trouver des patients spécifiques ou parcourez votre liste de patients. Toutes les données patients sont cryptées de manière sécurisée et conformes HIPAA.",
-          "question": "Comment accéder aux dossiers patients ?"
+          "answer": "Utilisez la navigation et les outils de recherche disponibles pour retrouver les informations auxquelles votre compte vous donne accès. Consultez les règles de votre organisation pour en savoir plus.",
+          "question": "Comment retrouver les informations qualité ?"
         },
         "profileSetup": {
-          "answer": "Après avoir créé votre compte, allez dans les paramètres de votre profil pour ajouter vos informations professionnelles, identifiants médicaux, spécialisations et photo de profil. Un profil complet aide les patients et professionnels de santé à vous contacter.",
+          "answer": "Après avoir créé votre compte, ouvrez les paramètres du profil pour vérifier vos coordonnées, les informations de votre organisation et vos préférences.",
           "question": "Comment configurer mon profil ?"
         }
       },
@@ -353,18 +354,18 @@
           "question": "Comment supprimer mon compte ?"
         },
         "whoCanSeeProfile": {
-          "answer": "Vous pouvez contrôler la visibilité de votre profil dans les Paramètres de Confidentialité. Vous pouvez choisir de rendre votre profil public, visible uniquement aux membres du réseau médical ou complètement privé. Toutes les données médicales restent confidentielles quel que soit le paramètre de profil.",
+          "answer": "La visibilité du profil et l'accès aux données dépendent des paramètres de la plateforme et des règles de votre organisation. Consultez la politique de confidentialité pour plus d'informations.",
           "question": "Qui peut voir les informations de mon profil ?"
         }
       },
       "patientsManagement": {
         "createPatient": {
-          "answer": "Allez dans votre tableau de bord et cliquez sur 'Ajouter un Patient'. Remplissez les détails du patient incluant le nom, historique médical, informations de contact et évaluation initiale. Assurez-vous que toutes les informations médicales requises sont correctement documentées.",
-          "question": "Comment créer un nouveau dossier patient ?"
+          "answer": "Ouvrez l'espace qualité concerné et suivez les étapes de création proposées. Ajoutez des informations claires et les preuves utiles, le cas échéant.",
+          "question": "Comment créer un enregistrement qualité ?"
         },
         "manageRecords": {
-          "answer": "Dans votre panneau de gestion patients, vous pouvez voir tous les dossiers médicaux, mettre à jour les plans de traitement, gérer les rendez-vous et suivre les progrès des patients. Tous les changements sont automatiquement enregistrés à des fins d'audit.",
-          "question": "Comment gérer les dossiers médicaux des patients ?"
+          "answer": "Mettez les enregistrements à jour lorsque les informations évoluent et conservez les preuves associées à jour. Les options d'édition et d'historique dépendent des autorisations de votre compte.",
+          "question": "Comment maintenir les enregistrements qualité à jour ?"
         }
       },
       "troubleshooting": {
@@ -443,7 +444,7 @@
     "howWeUse": {
       "items": {
         "communicate": "Pour communiquer avec vous et fournir un support client",
-        "connect": "Pour vous aider à vous connecter avec des patients et professionnels de santé",
+        "connect": "Pour soutenir la collaboration et les activités de gestion de la qualité",
         "improve": "Pour améliorer, personnaliser et étendre nos services",
         "legal": "Pour nous conformer aux obligations légales et protéger nos droits",
         "notifications": "Pour vous envoyer des notifications concernant votre compte et vos activités",
@@ -479,9 +480,9 @@
           "location": "Informations de localisation (si vous choisissez de les partager)",
           "name": "Nom et informations de contact (adresse e-mail, numéro de téléphone)",
           "photos": "Photos de profil et autres images que vous téléchargez",
-          "profile": "Informations de profil (âge, identifiants médicaux, spécialisations)"
+          "profile": "Informations de profil et détails du rôle professionnel"
         },
-        "text": "Nous pouvons collecter des informations personnelles que vous nous fournissez volontairement lorsque vous créez un compte, créez un profil, vous connectez avec des professionnels de santé ou nous contactez. Cela peut inclure :",
+        "text": "Nous pouvons collecter les informations personnelles que vous fournissez lors de la création d'un compte, de la gestion de votre profil, de l'utilisation des fonctions de gestion de la qualité ou lorsque vous nous contactez. Cela peut inclure :",
         "title": "Informations Personnelles"
       },
       "title": "Informations que Nous Collectons"
@@ -491,7 +492,7 @@
       "title": "Transferts Internationaux de Données"
     },
     "introduction": {
-      "text": "Chez {{companyName}}, nous nous engageons à protéger votre vie privée et à assurer la sécurité de vos informations personnelles. Cette Politique de Confidentialité explique comment nous collectons, utilisons, divulguons et protégeons vos informations lorsque vous utilisez notre plateforme de santé.",
+      "text": "Chez {{companyName}}, nous nous engageons à protéger votre vie privée et vos informations personnelles. Cette politique explique comment nous recueillons, utilisons, partageons et protégeons vos informations lorsque vous utilisez notre plateforme de gestion de la qualité.",
       "title": "Introduction"
     },
     "lastUpdated": "Dernière mise à jour :",
@@ -560,7 +561,7 @@
       "title": "Propriété Intellectuelle"
     },
     "introduction": {
-      "text": "Bienvenue sur {{companyName}} ! Ces Conditions d'Utilisation (\"Conditions\") régissent votre utilisation de notre plateforme de santé et de nos services. En accédant ou en utilisant notre plateforme, vous acceptez d'être lié par ces Conditions.",
+      "text": "Bienvenue sur {{companyName}} ! Ces conditions d'utilisation régissent votre utilisation de notre plateforme de gestion de la qualité et de ses services. En accédant à la plateforme ou en l'utilisant, vous acceptez ces conditions.",
       "title": "Introduction"
     },
     "lastUpdated": "Dernière mise à jour :",
@@ -590,10 +591,10 @@
     "useOfServices": {
       "permitted": {
         "items": {
-          "connect": "Se connecter avec des professionnels de santé et patients",
-          "create": "Créer et gérer des dossiers patients",
-          "participate": "Participer à des activités de santé et consultations",
-          "share": "Partager du contenu lié à la santé et des informations médicales"
+          "connect": "Collaborer avec des collègues sur des activités qualité",
+          "create": "Créer et tenir à jour des enregistrements et documents qualité",
+          "participate": "Examiner les processus et contribuer aux actions d'amélioration",
+          "share": "Partager les informations qualité utiles avec les membres autorisés de l'équipe"
         },
         "title": "Utilisations Autorisées"
       },
@@ -608,7 +609,7 @@
         },
         "title": "Utilisations Interdites"
       },
-      "text": "Notre plateforme fournit des outils et services pour vous aider à vous connecter avec des professionnels de santé, gérer les dossiers patients, et participer à des activités de santé. Vous ne pouvez utiliser nos services qu'à des fins légales.",
+      "text": "Notre plateforme fournit des outils pour organiser les informations qualité et soutenir les activités de gestion de la qualité. Vous ne pouvez utiliser nos services qu'à des fins légales.",
       "title": "Utilisation des Services"
     },
     "userContent": {

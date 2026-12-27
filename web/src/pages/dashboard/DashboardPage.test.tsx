@@ -73,7 +73,7 @@ describe('DashboardPage', () => {
       t: (key: string, params?: any) => {
         const translations: { [key: string]: string } = {
           'dashboard:welcome': `Welcome back, ${params?.name || 'User'}!`,
-          'dashboard:description': 'Here\'s your healthcare overview',
+          'dashboard:description': 'Here’s your quality management overview',
           'dashboard:stats.totalSessions': 'Total Sessions',
           'dashboard:stats.successes': 'Successful Sessions',
           'dashboard:stats.failures': 'Failed Sessions',
@@ -164,7 +164,7 @@ describe('DashboardPage', () => {
     it('should display dashboard description', () => {
       renderWithRouter();
       
-      expect(screen.getByText('Here\'s your healthcare overview')).toBeInTheDocument();
+      expect(screen.getByText('Here’s your quality management overview')).toBeInTheDocument();
     });
   });
 
@@ -310,7 +310,7 @@ describe('DashboardPage', () => {
       renderWithRouter();
       
       expect(tMock).toHaveBeenCalledWith('dashboard:welcome', { name: 'John Doe' });
-      expect(tMock).toHaveBeenCalledWith('dashboard:description');
+      expect(tMock).toHaveBeenCalledWith('dashboard:description', expect.any(Object));
       expect(tMock).toHaveBeenCalledWith('dashboard:stats.totalSessions');
       expect(tMock).toHaveBeenCalledWith('dashboard:stats.successes');
       expect(tMock).toHaveBeenCalledWith('dashboard:stats.failures');

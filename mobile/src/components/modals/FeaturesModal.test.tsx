@@ -83,7 +83,7 @@ describe('FeaturesModal', () => {
 						title: 'Core',
 						features: [{ title: 'Audit Engine', description: 'Core desc', benefits: ['Fast', 'Reliable'] }],
 					},
-					patient: { title: 'Patient', features: [{ title: 'Patient Portal', description: 'Portal desc' }] },
+					patient: { title: 'Quality Records', features: [{ title: 'Quality Record Manager', description: 'Organize evidence and controlled documents' }] },
 					provider: { title: 'Provider', features: [{ title: 'Provider Dashboard', description: 'Dash desc' }] },
 					administrative: { title: 'Admin', features: [{ title: 'Admin Console', description: 'Admin desc' }] },
 					technology: {
@@ -104,7 +104,7 @@ describe('FeaturesModal', () => {
 
 		expect(tree.root.findByProps({ children: 'Audit Engine' })).toBeTruthy();
 		expect(tree.root.findAllByType(Text).some((n) => String(n.props.children).includes('Fast'))).toBe(true);
-		expect(tree.root.findByProps({ children: 'Patient Portal' })).toBeTruthy();
+		expect(tree.root.findByProps({ children: 'Quality Record Manager' })).toBeTruthy();
 		expect(tree.root.findByProps({ children: 'Provider Dashboard' })).toBeTruthy();
 		expect(tree.root.findByProps({ children: 'Admin Console' })).toBeTruthy();
 		expect(tree.root.findAllByType(Text).some((n) => String(n.props.children).includes('REST'))).toBe(true);

@@ -3,16 +3,16 @@
   "lastUpdated": "Last updated:",
   "introduction": {
     "title": "Introduction",
-    "text": "At {{companyName}}, we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our healthcare platform."
+    "text": "At {{companyName}}, we are committed to protecting your privacy and personal information. This Privacy Policy explains how we collect, use, share, and safeguard your information when you use our quality management platform."
   },
   "informationWeCollect": {
     "title": "Information We Collect",
     "personalInfo": {
       "title": "Personal Information",
-      "text": "We may collect personal information that you voluntarily provide to us when you register for an account, create a profile, connect with healthcare providers, or contact us. This may include:",
+      "text": "We may collect personal information you provide when you register, manage your profile, use quality management features, or contact us. This may include:",
       "items": [
         "Name and contact information (email address, phone number)",
-        "Profile information (age, medical credentials, specializations)",
+        "Profile information and professional role details",
         "Profile photos and other images you upload",
         "Location information (if you choose to share it)"
       ]
@@ -35,7 +35,7 @@
       "To provide, operate, and maintain our platform",
       "To improve, personalize, and expand our services",
       "To communicate with you and provide customer support",
-      "To help you connect with patients and healthcare providers",
+      "To support collaboration and quality management activities",
       "To send you notifications about your account and activities",
       "To monitor and analyze usage patterns for security purposes",
       "To comply with legal obligations and protect our rights"

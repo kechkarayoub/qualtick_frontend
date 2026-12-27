@@ -17,9 +17,9 @@
       "icon": "user"
     },
     "patients": {
-      "name": "Gestion des patients",
-      "description": "Création et gestion des dossiers patients",
-      "icon": "patients"
+      "name": "Enregistrements qualité",
+      "description": "Organisation des enregistrements, des preuves et des documents",
+      "icon": "folder"
     },
     "technical": {
       "name": "Dépannage",
@@ -36,6 +36,24 @@
       "description": "Guides de démarrage et de configuration",
       "icon": "mobile"
     }
+  },
+  "faqs": {
+    "account1": { "question": "Comment modifier mon mot de passe ?", "answer": "Ouvrez les paramètres du compte, sélectionnez Sécurité, puis Modifier le mot de passe. Saisissez votre mot de passe actuel et choisissez-en un nouveau." },
+    "account2": { "question": "Comment modifier mon adresse e-mail ?", "answer": "Dans les paramètres du compte, modifiez votre adresse e-mail et vérifiez la nouvelle adresse avant que le changement ne prenne effet." },
+    "account3": { "question": "Comment supprimer mon compte ?", "answer": "Ouvrez les paramètres du compte, sélectionnez Confidentialité et sécurité, puis Supprimer le compte. Cette action est définitive." },
+    "patients1": { "question": "Comment créer un enregistrement qualité ?", "answer": "Ouvrez l’espace qualité concerné et suivez les étapes de création proposées. Ajoutez des informations claires et les preuves utiles, le cas échéant." },
+    "patients2": { "question": "Comment trouver des informations qualité ?", "answer": "Utilisez la navigation et la recherche disponibles dans votre compte. Les règles d’accès de votre organisation déterminent les informations consultables." },
+    "patients3": { "question": "Comment maintenir à jour les enregistrements qualité ?", "answer": "Mettez les enregistrements à jour lorsque les informations changent et actualisez les preuves associées. Les options de modification dépendent de vos autorisations." },
+    "technical1": { "question": "L’application est lente", "answer": "Actualisez la page ou redémarrez l’application, videz le cache du navigateur et vérifiez votre connexion Internet. Si le problème persiste, essayez un navigateur à jour." },
+    "technical2": { "question": "Je ne reçois pas les notifications", "answer": "Vérifiez que les notifications sont activées, confirmez votre adresse e-mail et consultez les courriers indésirables. Sur mobile, autorisez l’application à envoyer des notifications." },
+    "technical3": { "question": "Je n’arrive pas à me connecter à mon compte", "answer": "Vérifiez votre adresse e-mail et votre mot de passe. Si nécessaire, utilisez le lien Mot de passe oublié. Vous pouvez aussi vider le cache ou essayer un autre navigateur." },
+    "billing1": { "question": "Quels abonnements sont disponibles ?", "answer": "Les abonnements et fonctionnalités disponibles sont indiqués dans votre compte. Contactez le support pour connaître les options qui vous sont proposées." },
+    "billing2": { "question": "Quelle est votre politique de remboursement ?", "answer": "L’éligibilité à un remboursement dépend des conditions de votre abonnement. Contactez le support avec les informations de votre compte et de paiement." },
+    "billing3": { "question": "Comment mettre à jour mon moyen de paiement ?", "answer": "Ouvrez les paramètres du compte, sélectionnez Facturation, puis Moyens de paiement pour ajouter ou modifier un moyen de paiement, si cette option est disponible." },
+    "mobile1": { "question": "Comment créer un compte ?", "answer": "Sélectionnez S’inscrire sur la page d’accueil, saisissez votre adresse e-mail, créez un mot de passe et vérifiez votre adresse pour commencer." },
+    "mobile2": { "question": "Comment configurer mon profil ?", "answer": "Après la création du compte, ouvrez les paramètres du profil pour vérifier vos coordonnées, les informations de votre organisation et vos préférences." },
+    "privacy1": { "question": "Comment protégez-vous mes données personnelles ?", "answer": "Nous appliquons des mesures de sécurité pour protéger vos données. Nous ne vendons pas vos informations personnelles et les traitons conformément à notre politique de confidentialité." },
+    "privacy2": { "question": "Qui peut voir les informations de mon profil ?", "answer": "La visibilité du profil et l’accès aux données dépendent des paramètres de la plateforme et des règles de votre organisation. Consultez la politique de confidentialité pour en savoir plus." }
   },
   "contactSupport": {
     "title": "Besoin de plus d'aide ?",

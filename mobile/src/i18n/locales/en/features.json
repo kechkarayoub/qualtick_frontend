@@ -2,35 +2,35 @@
   "title": "Features",
   "lastUpdated": "Last updated:",
   "hero": {
-    "title": "Powerful Features for Healthcare Platforms",
-    "subtitle": "Everything you need to manage, organize, and deliver healthcare services"
+    "title": "Quality Management for Every Team",
+    "subtitle": "Tools to organize quality work, review performance, and improve processes"
   },
   "coreFeatures": {
     "title": "Core Features",
     "items": {
       "patientManagement": {
-        "title": "Patient Management",
-        "description": "Manage patient records, track medical histories, monitor health statistics, and organize healthcare activities with ease.",
+        "title": "Quality Records",
+        "description": "Keep quality documents, observations, and supporting evidence organized and accessible.",
         "icon": "team-management"
       },
       "appointmentScheduling": {
-        "title": "Appointment Scheduling",
-        "description": "Schedule patient appointments, medical consultations, and follow-up sessions. Send automated reminders and manage healthcare logistics seamlessly.",
+        "title": "Process Reviews",
+        "description": "Coordinate reviews and follow-up activities to keep quality work moving across teams.",
         "icon": "calendar"
       },
       "realtimeCommunication": {
         "title": "Real-time Communication",
-        "description": "Stay connected with secure messaging, patient notifications, and healthcare team communication. Never miss important medical updates.",
+        "description": "Keep teams informed with account notifications and clear communication around quality activities.",
         "icon": "chat"
       },
       "performanceAnalytics": {
         "title": "Performance Analytics",
-        "description": "Track detailed health statistics, analyze patient trends, and generate comprehensive reports for healthcare providers and patients.",
+        "description": "Review quality indicators and trends to understand performance and identify opportunities to improve.",
         "icon": "analytics"
       },
       "treatmentManagement": {
-        "title": "Treatment Management",
-        "description": "Create and manage treatment plans with progress tracking, medication monitoring, and automated scheduling.",
+        "title": "Improvement Actions",
+        "description": "Record follow-up actions, assign ownership, and monitor progress toward resolution.",
         "icon": "documents"
       },
       "mobileApplication": {
@@ -44,13 +44,13 @@
     "title": "Advanced Features",
     "items": {
       "realtimeMonitoring": {
-        "title": "Real-time Health Monitoring",
-        "description": "Real-time vital signs monitoring, live health updates, and instant medical alert notifications.",
+        "title": "Quality Performance Tracking",
+        "description": "Follow quality indicators and action status to keep improvement work visible.",
         "icon": "clock"
       },
       "thirdPartyIntegrations": {
         "title": "Third-party Integrations",
-        "description": "Connect with popular health devices, medical systems, and healthcare platforms for seamless data integration.",
+        "description": "Connect quality work with the tools your organization already uses, where integrations are available.",
         "icon": "integration"
       },
       "advancedSecurity": {
@@ -62,6 +62,6 @@
   },
   "callToAction": {
     "title": "Ready to Get Started?",
-    "description": "Join thousands of healthcare facilities already using Qualitick to manage their patients and medical services."
+    "description": "Bring your quality processes, records, and improvement activities together with Qualitick."
   }
 }

@@ -78,7 +78,7 @@ const DashboardPage: React.FC = () => {
             {t('dashboard:welcome', { name: getUserDisplayName() })}
           </h1>
           <p className="page-description">
-            {t('dashboard:description')}
+            {t('dashboard:description', { defaultValue: 'Here\'s an overview of your quality activity' })}
           </p>
         </div>
 

@@ -40,8 +40,8 @@ export const getHelpCenterContent = (version?: string, t?: TranslationFunction):
         },
         {
           id: 'patients',
-          name: translate('helpCenter:categories.patients.name', { defaultValue: 'Patients Management' }),
-          description: translate('helpCenter:categories.patients.description', { defaultValue: 'Creating and managing patient records' }),
+          name: translate('helpCenter:categories.patients.name', { defaultValue: 'Quality Records' }),
+          description: translate('helpCenter:categories.patients.description', { defaultValue: 'Organizing records, evidence, and documents' }),
           icon: 'patients'
         },
         {
@@ -90,29 +90,29 @@ export const getHelpCenterContent = (version?: string, t?: TranslationFunction):
           })
         },
         
-        // Patients Management FAQs
+        // Quality Records FAQs
         {
           id: 'patients-1',
           category: 'patients',
-          question: translate('helpCenter:faqs.patients1.question', { defaultValue: 'How do I create a new patient record?' }),
+          question: translate('helpCenter:faqs.patients1.question', { defaultValue: 'How do I create a quality record?' }),
           answer: translate('helpCenter:faqs.patients1.answer', { 
-            defaultValue: 'Go to your dashboard and click Add Patient. Fill in the patient details including name, medical history, contact information, and initial assessment. Ensure all required medical information is properly documented.' 
+            defaultValue: 'Open the relevant quality area and follow its available creation steps. Include clear details and supporting evidence where applicable.' 
           })
         },
         {
           id: 'patients-2',
           category: 'patients',
-          question: translate('helpCenter:faqs.patients2.question', { defaultValue: 'How do I access patient records?' }),
+          question: translate('helpCenter:faqs.patients2.question', { defaultValue: 'How do I find quality information?' }),
           answer: translate('helpCenter:faqs.patients2.answer', { 
-            defaultValue: 'You can access patient records through your healthcare dashboard. Use the search function to find specific patients or browse your patient list. All patient data is securely encrypted and HIPAA-compliant.' 
+            defaultValue: 'Use the available navigation and search tools to locate information you are authorized to access. Refer to your organization’s access policies for details.' 
           })
         },
         {
           id: 'patients-3',
           category: 'patients',
-          question: translate('helpCenter:faqs.patients3.question', { defaultValue: 'How do I manage patient medical records?' }),
+          question: translate('helpCenter:faqs.patients3.question', { defaultValue: 'How do I keep quality records up to date?' }),
           answer: translate('helpCenter:faqs.patients3.answer', { 
-            defaultValue: 'In your patient management panel, you can view all medical records, update treatment plans, manage appointments, and track patient progress. All changes are automatically logged for audit purposes.' 
+            defaultValue: 'Update records when information changes and keep related evidence current. Available editing and history options depend on your account permissions.' 
           })
         },
         
@@ -182,7 +182,7 @@ export const getHelpCenterContent = (version?: string, t?: TranslationFunction):
           category: 'mobile',
           question: translate('helpCenter:faqs.mobile2.question', { defaultValue: 'How do I set up my profile?' }),
           answer: translate('helpCenter:faqs.mobile2.answer', { 
-            defaultValue: 'After creating your account, go to your profile settings to add your professional information, medical credentials, specializations, and profile picture. A complete profile helps patients and healthcare providers connect with you.' 
+            defaultValue: 'After creating your account, open profile settings to review your contact details, organization information, and preferences.' 
           })
         },
         
@@ -200,7 +200,7 @@ export const getHelpCenterContent = (version?: string, t?: TranslationFunction):
           category: 'privacy',
           question: translate('helpCenter:faqs.privacy2.question', { defaultValue: 'Who can see my profile information?' }),
           answer: translate('helpCenter:faqs.privacy2.answer', { 
-            defaultValue: 'You can control your profile visibility in Privacy Settings. You can choose to make your profile public, visible to healthcare network members only, or completely private. All medical data remains confidential regardless of profile settings.' 
+            defaultValue: 'Profile visibility and data access depend on the platform settings and your organization’s policies. Review the Privacy Policy for details about how information is handled.' 
           })
         }
       ],

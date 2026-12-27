@@ -3,7 +3,7 @@
   "lastUpdated": "Dernière mise à jour :",
   "introduction": {
     "title": "Introduction",
-    "text": "Bienvenue sur {{companyName}} ! Ces Conditions d'utilisation (« Conditions ») régissent votre utilisation de notre plateforme de santé et de nos services. En accédant ou en utilisant notre plateforme, vous acceptez d'être lié par ces Conditions."
+    "text": "Bienvenue sur {{companyName}} ! Ces conditions régissent votre utilisation de notre plateforme de gestion de la qualité et de ses services. En accédant à la plateforme ou en l'utilisant, vous acceptez ces conditions."
   },
   "acceptance": {
     "title": "Acceptation des conditions",
@@ -31,14 +31,14 @@
   },
   "useOfServices": {
     "title": "Utilisation des services",
-    "text": "Notre plateforme fournit des outils et services pour vous aider à vous connecter avec des professionnels de santé, gérer les dossiers patients et participer aux activités de santé. Vous ne pouvez utiliser nos services qu'à des fins légales.",
+    "text": "Notre plateforme fournit des outils pour organiser les informations qualité et soutenir les activités de gestion de la qualité. Vous ne pouvez utiliser nos services qu'à des fins légales.",
     "permitted": {
       "title": "Utilisations autorisées",
       "items": {
-        "connect": "Se connecter avec des prestataires de soins et des patients",
-        "create": "Créer et gérer des dossiers patients",
-        "participate": "Participer aux activités et consultations de santé",
-        "share": "Partager du contenu lié à la santé et des informations médicales"
+        "connect": "Collaborer avec des collègues sur des activités qualité",
+        "create": "Créer et tenir à jour des enregistrements et documents qualité",
+        "participate": "Examiner les processus et contribuer aux actions d'amélioration",
+        "share": "Partager les informations qualité utiles avec les membres autorisés de l'équipe"
       }
     },
     "prohibited": {

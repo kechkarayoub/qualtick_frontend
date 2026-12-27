@@ -32,30 +32,30 @@ jest.mock('react-i18next', () => ({
     t: (key: string, options?: any) => {
       const translations: { [key: string]: string } = {
         'common:footer.features': 'Features',
-        'common:features.title': 'Powerful Features for Healthcare Platforms',
-        'common:features.subtitle': 'Everything you need to manage, organize, and deliver healthcare services',
+        'common:features.title': 'Quality Management for Every Team',
+        'common:features.subtitle': 'Tools to organize quality work, review performance, and improve processes',
         'common:features.coreFeatures': 'Core Features',
-        'common:features.teamManagement': 'Patient Management',
-        'common:features.teamManagementDesc': 'Manage patient records, track medical histories, monitor health statistics, and organize healthcare activities with ease.',
-        'common:features.eventOrganization': 'Appointment Scheduling',
-        'common:features.eventOrganizationDesc': 'Schedule patient appointments, medical consultations, and follow-up sessions. Send automated reminders and manage healthcare logistics seamlessly.',
+        'common:features.teamManagement': 'Quality Records',
+        'common:features.teamManagementDesc': 'Keep quality documents, observations, and supporting evidence organized and accessible.',
+        'common:features.eventOrganization': 'Process Reviews',
+        'common:features.eventOrganizationDesc': 'Coordinate reviews and follow-up activities to keep quality work moving across teams.',
         'common:features.communication': 'Real-time Communication',
-        'common:features.communicationDesc': 'Stay connected with secure messaging, patient notifications, and healthcare team communication. Never miss important medical updates.',
+        'common:features.communicationDesc': 'Keep teams informed with account notifications and clear communication around quality activities.',
         'common:features.analytics': 'Performance Analytics',
-        'common:features.analyticsDesc': 'Track detailed health statistics, analyze patient trends, and generate comprehensive reports for healthcare providers and patients.',
-        'common:features.tournaments': 'Treatment Management',
-        'common:features.tournamentsDesc': 'Create and manage treatment plans with progress tracking, medication monitoring, and automated scheduling.',
+        'common:features.analyticsDesc': 'Review key quality indicators and trends to understand performance and identify opportunities to improve.',
+        'common:features.tournaments': 'Improvement Actions',
+        'common:features.tournamentsDesc': 'Record follow-up actions, assign ownership, and monitor progress toward resolution.',
         'common:features.mobileApp': 'Mobile Application',
         'common:features.mobileAppDesc': 'Access all features on the go with our native mobile apps for iOS and Android devices.',
         'common:features.advancedFeatures': 'Advanced Features',
-        'common:features.liveTracking': 'Real-time Health Monitoring',
-        'common:features.liveTrackingDesc': 'Real-time vital signs monitoring, live health updates, and instant medical alert notifications.',
+        'common:features.liveTracking': 'Quality Performance Tracking',
+        'common:features.liveTrackingDesc': 'Follow quality indicators and action status to keep improvement work visible.',
         'common:features.integration': 'Third-party Integrations',
-        'common:features.integrationDesc': 'Connect with popular health devices, medical systems, and healthcare platforms for seamless data integration.',
+        'common:features.integrationDesc': 'Connect quality work with the tools your organization already uses, where integrations are available.',
         'common:features.security': 'Advanced Security',
         'common:features.securityDesc': 'Enterprise-grade security with data encryption, secure authentication, and privacy controls.',
         'common:features.getStarted': 'Ready to Get Started?',
-        'common:features.getStartedDesc': 'Join thousands of healthcare facilities already using Qualitick to manage their patients and medical services.'
+        'common:features.getStartedDesc': 'Bring your quality processes, records, and improvement activities together with Qualitick.'
       };
       return options?.defaultValue || translations[key] || key;
     }
@@ -139,8 +139,8 @@ describe('FeaturesModal', () => {
     it('should render hero title and subtitle', () => {
       render(<FeaturesModal {...defaultProps} />);
       
-      expect(screen.getByRole('heading', { level: 3 })).toHaveTextContent('Powerful Features for Healthcare Platforms');
-      expect(screen.getByText('Everything you need to manage, organize, and deliver healthcare services')).toBeInTheDocument();
+      expect(screen.getByRole('heading', { level: 3 })).toHaveTextContent('Quality Management for Every Team');
+      expect(screen.getByText('Tools to organize quality work, review performance, and improve processes')).toBeInTheDocument();
     });
 
     it('should have proper hero section structure', () => {
@@ -162,36 +162,36 @@ describe('FeaturesModal', () => {
     it('should render team management feature', () => {
       render(<FeaturesModal {...defaultProps} />);
       
-      expect(screen.getByText('Patient Management')).toBeInTheDocument();
-      expect(screen.getByText('Manage patient records, track medical histories, monitor health statistics, and organize healthcare activities with ease.')).toBeInTheDocument();
+      expect(screen.getByText('Quality Records')).toBeInTheDocument();
+      expect(screen.getByText('Keep quality documents, observations, and supporting evidence organized and accessible.')).toBeInTheDocument();
     });
 
     it('should render event organization feature', () => {
       render(<FeaturesModal {...defaultProps} />);
       
-      expect(screen.getByText('Appointment Scheduling')).toBeInTheDocument();
-      expect(screen.getByText('Schedule patient appointments, medical consultations, and follow-up sessions. Send automated reminders and manage healthcare logistics seamlessly.')).toBeInTheDocument();
+      expect(screen.getByText('Process Reviews')).toBeInTheDocument();
+      expect(screen.getByText('Coordinate reviews and follow-up activities to keep quality work moving across teams.')).toBeInTheDocument();
     });
 
     it('should render real-time communication feature', () => {
       render(<FeaturesModal {...defaultProps} />);
       
       expect(screen.getByText('Real-time Communication')).toBeInTheDocument();
-      expect(screen.getByText('Stay connected with secure messaging, patient notifications, and healthcare team communication. Never miss important medical updates.')).toBeInTheDocument();
+      expect(screen.getByText('Keep teams informed with account notifications and clear communication around quality activities.')).toBeInTheDocument();
     });
 
     it('should render performance analytics feature', () => {
       render(<FeaturesModal {...defaultProps} />);
       
       expect(screen.getByText('Performance Analytics')).toBeInTheDocument();
-      expect(screen.getByText('Track detailed health statistics, analyze patient trends, and generate comprehensive reports for healthcare providers and patients.')).toBeInTheDocument();
+      expect(screen.getByText('Review key quality indicators and trends to understand performance and identify opportunities to improve.')).toBeInTheDocument();
     });
 
     it('should render treatment management feature', () => {
       render(<FeaturesModal {...defaultProps} />);
       
-      expect(screen.getByText('Treatment Management')).toBeInTheDocument();
-      expect(screen.getByText('Create and manage treatment plans with progress tracking, medication monitoring, and automated scheduling.')).toBeInTheDocument();
+      expect(screen.getByText('Improvement Actions')).toBeInTheDocument();
+      expect(screen.getByText('Record follow-up actions, assign ownership, and monitor progress toward resolution.')).toBeInTheDocument();
     });
 
     it('should render mobile application feature', () => {
@@ -207,8 +207,8 @@ describe('FeaturesModal', () => {
       expect(screen.getByTestId('features-grid')).toBeInTheDocument();
       
       // Check that SVG icons are rendered properly by looking for text content
-      expect(screen.getByText('Patient Management')).toBeInTheDocument();
-      expect(screen.getByText('Appointment Scheduling')).toBeInTheDocument();
+      expect(screen.getByText('Quality Records')).toBeInTheDocument();
+      expect(screen.getByText('Process Reviews')).toBeInTheDocument();
       expect(screen.getByText('Real-time Communication')).toBeInTheDocument();
     });
 
@@ -229,15 +229,15 @@ describe('FeaturesModal', () => {
     it('should render live health monitoring feature', () => {
       render(<FeaturesModal {...defaultProps} />);
       
-      expect(screen.getByText('Real-time Health Monitoring')).toBeInTheDocument();
-      expect(screen.getByText('Real-time vital signs monitoring, live health updates, and instant medical alert notifications.')).toBeInTheDocument();
+      expect(screen.getByText('Quality Performance Tracking')).toBeInTheDocument();
+      expect(screen.getByText('Follow quality indicators and action status to keep improvement work visible.')).toBeInTheDocument();
     });
 
     it('should render third-party integrations feature', () => {
       render(<FeaturesModal {...defaultProps} />);
       
       expect(screen.getByText('Third-party Integrations')).toBeInTheDocument();
-      expect(screen.getByText('Connect with popular health devices, medical systems, and healthcare platforms for seamless data integration.')).toBeInTheDocument();
+      expect(screen.getByText('Connect quality work with the tools your organization already uses, where integrations are available.')).toBeInTheDocument();
     });
 
     it('should render advanced security feature', () => {
@@ -253,7 +253,7 @@ describe('FeaturesModal', () => {
       expect(screen.getByTestId('features-advanced-grid')).toBeInTheDocument();
       
       // Check that advanced features are rendered by looking for text content
-      expect(screen.getByText('Real-time Health Monitoring')).toBeInTheDocument();
+      expect(screen.getByText('Quality Performance Tracking')).toBeInTheDocument();
       expect(screen.getByText('Third-party Integrations')).toBeInTheDocument();
       expect(screen.getByText('Advanced Security')).toBeInTheDocument();
     });
@@ -269,8 +269,7 @@ describe('FeaturesModal', () => {
     it('should render call-to-action section', () => {
       render(<FeaturesModal {...defaultProps} />);
       
-      expect(screen.getByText('Ready to Get Started?')).toBeInTheDocument();
-      expect(screen.getByText('Join thousands of healthcare facilities already using Qualitick to manage their patients and medical services.')).toBeInTheDocument();
+      expect(screen.getByText('Bring your quality processes, records, and improvement activities together with Qualitick.')).toBeInTheDocument();
     });
 
     it('should have proper CTA structure', () => {
@@ -349,7 +348,7 @@ describe('FeaturesModal', () => {
       
       // Check hero title
       const heroTitle = screen.getByRole('heading', { level: 3 });
-      expect(heroTitle).toHaveTextContent('Powerful Features for Healthcare Platforms');
+      expect(heroTitle).toHaveTextContent('Quality Management for Every Team');
       
       // Check section titles
       const sectionTitles = screen.getAllByRole('heading', { level: 4 });
@@ -382,7 +381,7 @@ describe('FeaturesModal', () => {
       
       // Check if translated content is displayed
       expect(screen.getByText('Features')).toBeInTheDocument();
-      expect(screen.getByText('Powerful Features for Healthcare Platforms')).toBeInTheDocument();
+      expect(screen.getByText('Quality Management for Every Team')).toBeInTheDocument();
       expect(screen.getByText('Core Features')).toBeInTheDocument();
       expect(screen.getByText('Advanced Features')).toBeInTheDocument();
     });
@@ -397,7 +396,7 @@ describe('FeaturesModal', () => {
       render(<FeaturesModal {...defaultProps} />);
       
       // Should display default values when translations are missing
-      expect(screen.getByText('Powerful Features for Healthcare Platforms')).toBeInTheDocument();
+      expect(screen.getByText('Quality Management for Every Team')).toBeInTheDocument();
       
       useTranslationSpy.mockRestore();
     });

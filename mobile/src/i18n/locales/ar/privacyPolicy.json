@@ -13,21 +13,10 @@
           "content": "نجمع المعلومات التي تقدمها لنا مباشرة، بما في ذلك:",
           "items": [
             "الاسم والبريد الإلكتروني ومعلومات الاتصال",
-            "المعلومات المهنية الطبية",
+            "معلومات الدور المهني والمؤسسة",
             "بيانات مصادقة الحساب",
             "تفضيلات وإعدادات المستخدم",
             "الاتصالات التي ترسلها إلينا"
-          ]
-        },
-        "medicalInfo": {
-          "title": "المعلومات الطبية",
-          "content": "كمنصة رعاية صحية، نجمع:",
-          "items": [
-            "سجلات وتواريخ المرضى",
-            "معلومات العلاج الطبي",
-            "بيانات التشخيص",
-            "الملاحظات والمذكرات السريرية",
-            "معلومات الفوترة الطبية"
           ]
         },
         "technicalInfo": {
@@ -47,7 +36,7 @@
       "title": "استخدام البيانات",
       "content": "نستخدم معلوماتك من أجل:",
       "items": [
-        "توفير وصيانة خدماتنا الصحية",
+        "توفير خدمات إدارة الجودة وصيانتها",
         "معالجة المعاملات وإدارة الحسابات",
         "تحسين وتخصيص تجربة المستخدم",
         "التواصل معك بشأن خدماتنا",
@@ -60,9 +49,9 @@
       "title": "مشاركة المعلومات",
       "content": "نحن لا نبيع بياناتك الشخصية أبداً. قد نشارك معلوماتك في ظروف محدودة:",
       "subsections": {
-        "healthcare": {
-          "title": "مقدمو الرعاية الصحية",
-          "content": "بموافقتك الصريحة، قد نشارك معلوماتك الطبية مع المهنيين الصحيين المعتمدين لتسهيل رعايتك."
+        "authorizedAccess": {
+          "title": "الوصول المصرح به",
+          "content": "لا نشارك المعلومات إلا مع مزودي الخدمات اللازمين لتشغيل المنصة أو عندما يقتضي القانون ذلك، كما هو موضح في هذه السياسة."
         },
         "service": {
           "title": "مقدمو الخدمات",
@@ -81,7 +70,7 @@
         "تشفير البيانات أثناء النقل والراحة",
         "ضوابط وصول صارمة ومصادقة",
         "مراقبة أمنية منتظمة وتدقيق",
-        "امتثال HIPAA وأنظمة أخرى",
+        "الامتثال لقوانين الخصوصية وحماية البيانات المعمول بها",
         "تدريب منتظم للموظفين على الأمان",
         "خطط الاستجابة للحوادث والاستعادة"
       ]
@@ -104,7 +93,7 @@
       "content": "نحتفظ ببياناتك الشخصية فقط طالما كان ذلك ضرورياً:",
       "items": [
         "بيانات الحساب: طالما بقي حسابك نشطاً",
-        "البيانات الطبية: وفقاً للمتطلبات القانونية والتنظيمية",
+        "البيانات المتعلقة بأنشطة الجودة: وفقاً للمتطلبات القانونية والتنظيمية",
         "بيانات الاتصال: عموماً 3-7 سنوات للسجلات",
         "البيانات التقنية: عموماً 12-24 شهراً",
         "بيانات الفوترة: وفقاً للمتطلبات الضريبية والمحاسبية"
@@ -135,11 +124,80 @@
       "content": "إذا كان لديك أسئلة حول سياسة الخصوصية هذه أو ممارسات البيانات الخاصة بنا، يرجى الاتصال بنا:",
       "contactInfo": {
         "email": "privacy@qualitick.com",
-        "address": "123 شارع الصحة، جناح 456، المدينة، البلد 12345",
+        "address": "يرجى التواصل مع فريق الدعم لمعرفة عنوان العمل الحالي.",
         "phone": "+1 (555) 123-4567"
       }
     }
   },
   "effectiveDate": "تاريخ السريان: 1 يناير 2024",
-  "lastUpdated": "آخر تحديث: 1 يناير 2024"
+  "lastUpdated": "آخر تحديث: 1 يناير 2024",
+  "introduction": {
+    "title": "Introduction",
+    "text": "At {{companyName}}, we are committed to protecting your privacy and personal information. This Privacy Policy explains how we collect, use, share, and safeguard your information when you use our quality management platform."
+  },
+  "informationWeCollect": {
+    "title": "Information We Collect",
+    "personalInfo": {
+      "title": "Personal Information",
+      "text": "We may collect personal information you provide when you register, manage your profile, use quality management features, or contact us. This may include:",
+      "items": [
+        "Name and contact information (email address, phone number)",
+        "Profile information and professional role details",
+        "Profile photos and other images you upload",
+        "Location information (if you choose to share it)"
+      ]
+    },
+    "automaticInfo": {
+      "title": "Automatically Collected Information",
+      "text": "We automatically collect certain information when you access and use our platform:",
+      "items": [
+        "Usage data and analytics",
+        "Device information and browser type",
+        "IP address and location data",
+        "Cookies and similar tracking technologies"
+      ]
+    }
+  },
+  "howWeUse": {
+    "title": "How We Use Your Information",
+    "text": "We use the information we collect for the following purposes:",
+    "items": [
+      "To provide, operate, and maintain our platform",
+      "To improve, personalize, and expand our services",
+      "To communicate with you and provide customer support",
+      "To support collaboration and quality management activities",
+      "To send you notifications about your account and activities",
+      "To monitor and analyze usage patterns for security purposes",
+      "To comply with legal obligations and protect our rights"
+    ]
+  },
+  "yourRights": {
+    "title": "Your Privacy Rights",
+    "text": "You have the following rights regarding your personal information:",
+    "items": [
+      "Access and review your personal information",
+      "Correct inaccurate or incomplete information",
+      "Request deletion of your personal information",
+      "Restrict or object to certain processing of your information",
+      "Request data portability",
+      "Withdraw consent where applicable"
+    ]
+  },
+  "dataSecurity": {
+    "title": "Data Security",
+    "text": "We implement appropriate technical and organizational measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. However, no method of transmission over the internet or electronic storage is 100% secure."
+  },
+  "changes": {
+    "title": "Changes to This Privacy Policy",
+    "text": "We may update this Privacy Policy from time to time. We will notify you of any material changes by posting the new Privacy Policy on this page and updating the \"Last updated\" date."
+  },
+  "contact": {
+    "title": "Contact Us",
+    "text": "If you have any questions about this Privacy Policy or our privacy practices, please contact us:",
+    "email": "Email: {{supportEmail}}",
+    "address": "Address: {{companyAddress}}"
+  },
+  "footer": {
+    "text": "By using {{companyName}}, you acknowledge that you have read and understood this Privacy Policy and agree to the collection and use of your information as described herein."
+  }
 }

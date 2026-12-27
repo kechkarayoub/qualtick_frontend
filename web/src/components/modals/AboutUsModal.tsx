@@ -43,7 +43,7 @@ const AboutUsModal: React.FC<AboutUsModalProps> = ({ isOpen, onClose }) => {
               {t('common:app.welcome', { defaultValue: 'Welcome to Qualitick' })}
             </h3>
             <p className="modal-hero-subtitle">
-              {t('common:app.tagline', { defaultValue: 'Your Digital Healthcare Platform' })}
+              {t('common:app.tagline', { defaultValue: 'Quality Management, Made Clear' })}
             </p>
           </div>
         </div>
@@ -55,7 +55,7 @@ const AboutUsModal: React.FC<AboutUsModalProps> = ({ isOpen, onClose }) => {
           </h4>
           <p className="modal-text">
             {t('common:about.missionText', { 
-              defaultValue: 'At Qualitick, we believe in revolutionizing healthcare through digital innovation. Our platform connects patients, doctors, clinics, laboratories, and pharmacies, providing seamless tools to manage medical records, streamline healthcare processes, and improve patient care through technology.' 
+              defaultValue: 'Qualitick helps organizations make quality management part of everyday work. Bring processes, records, reviews, and improvement actions together to support consistent outcomes and continuous improvement.' 
             })}
           </p>
         </div>
@@ -74,11 +74,11 @@ const AboutUsModal: React.FC<AboutUsModalProps> = ({ isOpen, onClose }) => {
               </div>
               <div>
                 <h5 className="modal-feature-title">
-                  {t('common:about.patientManagement', { defaultValue: 'Patient Management' })}
+                  {t('common:about.qualityRecords', { defaultValue: 'Quality Records' })}
                 </h5>
                 <p className="modal-feature-text">
-                  {t('common:about.patientManagementDesc', { 
-                    defaultValue: 'Comprehensive digital health records, appointment scheduling, and seamless patient identification through QR codes and unique patient codes.' 
+                  {t('common:about.qualityRecordsDesc', { 
+                    defaultValue: 'Keep quality documents, evidence, and records organized so teams can find the information they need.' 
                   })}
                 </p>
               </div>
@@ -92,11 +92,11 @@ const AboutUsModal: React.FC<AboutUsModalProps> = ({ isOpen, onClose }) => {
               </div>
               <div>
                 <h5 className="modal-feature-title">
-                  {t('common:about.healthcareWorkflow', { defaultValue: 'Healthcare Workflow' })}
+                  {t('common:about.processImprovement', { defaultValue: 'Process Improvement' })}
                 </h5>
                 <p className="modal-feature-text">
-                  {t('common:about.healthcareWorkflowDesc', { 
-                    defaultValue: 'Streamline medical appointments, lab orders, radiology requests, and prescription management between doctors, patients, and healthcare providers.' 
+                  {t('common:about.processImprovementDesc', { 
+                    defaultValue: 'Make procedures, reviews, and follow-up actions easier to coordinate across your organization.' 
                   })}
                 </p>
               </div>
@@ -114,7 +114,7 @@ const AboutUsModal: React.FC<AboutUsModalProps> = ({ isOpen, onClose }) => {
                 </h5>
                 <p className="modal-feature-text">
                   {t('common:about.digitalIntegrationDesc', { 
-                    defaultValue: 'Paperless healthcare processes with QR code identification, digital prescriptions, and seamless integration between clinics, laboratories, radiology centers, and pharmacies.' 
+                    defaultValue: 'Centralize controlled documents and make current procedures and supporting records easier to access.' 
                   })}
                 </p>
               </div>
@@ -130,19 +130,19 @@ const AboutUsModal: React.FC<AboutUsModalProps> = ({ isOpen, onClose }) => {
           <div className="modal-values-grid" data-testid="about-us-values-grid">
             <div className="modal-value-item" data-testid="about-us-value-excellence">
               <strong>{t('common:about.excellence', { defaultValue: 'Excellence' })}</strong>
-              <span>{t('common:about.excellenceDesc', { defaultValue: 'Striving for the highest standards in healthcare delivery' })}</span>
+              <span>{t('common:about.excellenceDesc', { defaultValue: 'Promoting consistent practices and measurable quality outcomes' })}</span>
             </div>
             <div className="modal-value-item" data-testid="about-us-value-care">
-              <strong>{t('common:about.care', { defaultValue: 'Care' })}</strong>
-              <span>{t('common:about.careDesc', { defaultValue: 'Putting patient well-being at the center of everything we do' })}</span>
+              <strong>{t('common:about.transparency', { defaultValue: 'Transparency' })}</strong>
+              <span>{t('common:about.transparencyDesc', { defaultValue: 'Making responsibilities, evidence, and progress visible to teams' })}</span>
             </div>
             <div className="modal-value-item" data-testid="about-us-value-innovation">
               <strong>{t('common:about.innovation', { defaultValue: 'Innovation' })}</strong>
-              <span>{t('common:about.innovationDesc', { defaultValue: 'Using technology to enhance healthcare delivery and patient experience' })}</span>
+              <span>{t('common:about.innovationDesc', { defaultValue: 'Using practical tools to support continuous improvement' })}</span>
             </div>
             <div className="modal-value-item" data-testid="about-us-value-accessibility">
               <strong>{t('common:about.accessibility', { defaultValue: 'Accessibility' })}</strong>
-              <span>{t('common:about.accessibilityDesc', { defaultValue: 'Making healthcare services accessible to everyone, everywhere' })}</span>
+              <span>{t('common:about.accessibilityDesc', { defaultValue: 'Making quality information easy for every team to access' })}</span>
             </div>
           </div>
         </div>
@@ -154,7 +154,7 @@ const AboutUsModal: React.FC<AboutUsModalProps> = ({ isOpen, onClose }) => {
           </h4>
           <p className="modal-text">
             {t('common:about.contactText', { 
-              defaultValue: 'Have questions about our healthcare platform or want to learn more? We\'d love to hear from you! Contact our team for support, partnerships, or general inquiries about digital healthcare solutions.' 
+              defaultValue: 'Have questions about Qualitick or quality management? Contact our team for product support, partnerships, or general inquiries.' 
             })}
           </p>
           {supportEmail && supportEmail.trim() !== '' && (

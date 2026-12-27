@@ -11,7 +11,7 @@ jest.mock('react-i18next', () => ({
         'common:privacy.title': 'Privacy Policy',
         'common:privacy.lastUpdated': 'Last updated:',
         'common:privacy.introduction.title': 'Introduction',
-        'common:privacy.introduction.text': 'At Qualitick, we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our healthcare platform.',
+        'common:privacy.introduction.text': 'At Qualitick, we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our quality management platform.',
         'common:privacy.informationWeCollect.title': 'Information We Collect',
         'common:privacy.informationWeCollect.personalInfo.title': 'Personal Information',
         'common:privacy.informationWeCollect.automaticInfo.title': 'Automatically Collected Information',
@@ -78,7 +78,7 @@ describe('PrivacyPolicyModal', () => {
       ...originalEnv,
       REACT_APP_COMPANY_NAME: 'Qualitick',
       REACT_APP_SUPPORT_EMAIL: 'support@qualitick.com',
-      REACT_APP_COMPANY_ADDRESS: '123 Healthcare Blvd, Medical City, MC 12345'
+      REACT_APP_COMPANY_ADDRESS: 'Qualitick, 1 Quality Way, Business District'
     };
   });
 
@@ -238,7 +238,7 @@ describe('PrivacyPolicyModal', () => {
     it('should use company address from environment', () => {
       render(<PrivacyPolicyModal {...defaultProps} />);
       
-      expect(screen.getByText('123 Healthcare Blvd, Medical City, MC 12345')).toBeInTheDocument();
+      expect(screen.getByText('Qualitick, 1 Quality Way, Business District')).toBeInTheDocument();
     });
 
     it('should use default values when environment variables are missing', () => {
