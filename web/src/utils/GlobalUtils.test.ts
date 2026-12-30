@@ -129,91 +129,98 @@ describe('GlobalUtils', () => {
     it('should return home translation for root path', () => {
       const result = getPageTitle('/', mockT);
 
-      expect(mockT).toHaveBeenCalledWith('navigation.home', { defaultValue: 'Home' });
+      expect(mockT).toHaveBeenCalledWith('navigation:home', { defaultValue: 'Home' });
       expect(result).toBe('Home');
     });
 
     it('should return login translation for login path', () => {
       const result = getPageTitle('/auth/login', mockT);
 
-      expect(mockT).toHaveBeenCalledWith('navigation.login', { defaultValue: 'Login' });
+      expect(mockT).toHaveBeenCalledWith('navigation:login', { defaultValue: 'Login' });
       expect(result).toBe('Login');
     });
 
     it('should return forgot password translation for forgot password path', () => {
       const result = getPageTitle('/auth/forgot-password', mockT);
 
-      expect(mockT).toHaveBeenCalledWith('navigation.forgotPassword', { defaultValue: 'Forgot Password' });
+      expect(mockT).toHaveBeenCalledWith('navigation:forgotPassword', { defaultValue: 'Forgot Password' });
       expect(result).toBe('Forgot Password');
     });
 
     it('should return register translation for register path', () => {
       const result = getPageTitle('/auth/register', mockT);
 
-      expect(mockT).toHaveBeenCalledWith('navigation.register', { defaultValue: 'Register' });
+      expect(mockT).toHaveBeenCalledWith('navigation:register', { defaultValue: 'Register' });
       expect(result).toBe('Register');
     });
 
     it('should return reset password translation for reset password path', () => {
       const result = getPageTitle('/auth/reset-password', mockT);
 
-      expect(mockT).toHaveBeenCalledWith('navigation.resetPassword', { defaultValue: 'Reset Password' });
+      expect(mockT).toHaveBeenCalledWith('navigation:resetPassword', { defaultValue: 'Reset Password' });
       expect(result).toBe('Reset Password');
+    });
+
+    it('should return permissions translation for permissions path', () => {
+      const result = getPageTitle('/permissions', mockT);
+
+      expect(mockT).toHaveBeenCalledWith('navigation:permissions', { defaultValue: 'Permissions' });
+      expect(result).toBe('Permissions');
     });
 
     it('should return profile translation for profile path', () => {
       const result = getPageTitle('/profile', mockT);
 
-      expect(mockT).toHaveBeenCalledWith('navigation.profile', { defaultValue: 'Profile' });
+      expect(mockT).toHaveBeenCalledWith('navigation:profile', { defaultValue: 'Profile' });
       expect(result).toBe('Profile');
     });
 
     it('should return settings translation for settings path', () => {
       const result = getPageTitle('/settings', mockT);
 
-      expect(mockT).toHaveBeenCalledWith('navigation.settings', { defaultValue: 'Settings' });
+      expect(mockT).toHaveBeenCalledWith('navigation:settings', { defaultValue: 'Settings' });
       expect(result).toBe('Settings');
     });
 
     it('should return page not found translation for unknown path', () => {
       const result = getPageTitle('/unknown-path', mockT);
 
-      expect(mockT).toHaveBeenCalledWith('navigation.pageNotFound', { defaultValue: 'Page Not Found' });
+      expect(mockT).toHaveBeenCalledWith('navigation:pageNotFound', { defaultValue: 'Page Not Found' });
       expect(result).toBe('Page Not Found');
     });
 
     it('should handle path with query parameters', () => {
       const result = getPageTitle('/unknown-path?param=value', mockT);
 
-      expect(mockT).toHaveBeenCalledWith('navigation.pageNotFound', { defaultValue: 'Page Not Found' });
+      expect(mockT).toHaveBeenCalledWith('navigation:pageNotFound', { defaultValue: 'Page Not Found' });
       expect(result).toBe('Page Not Found');
     });
 
     it('should handle empty path', () => {
       const result = getPageTitle('', mockT);
 
-      expect(mockT).toHaveBeenCalledWith('navigation.pageNotFound', { defaultValue: 'Page Not Found' });
+      expect(mockT).toHaveBeenCalledWith('navigation:pageNotFound', { defaultValue: 'Page Not Found' });
       expect(result).toBe('Page Not Found');
     });
 
     it('should handle undefined pageTitle correctly', () => {
       const result = getPageTitle('/', mockT, undefined);
 
-      expect(mockT).toHaveBeenCalledWith('navigation.home', { defaultValue: 'Home' });
+      expect(mockT).toHaveBeenCalledWith('navigation:home', { defaultValue: 'Home' });
       expect(result).toBe('Home');
     });
 
     it('should handle empty string pageTitle by using path translation', () => {
       const result = getPageTitle('/', mockT, '');
 
-      expect(mockT).toHaveBeenCalledWith('navigation.home', { defaultValue: 'Home' });
+      expect(mockT).toHaveBeenCalledWith('navigation:home', { defaultValue: 'Home' });
       expect(result).toBe('Home');
     });
 
     it('should be case sensitive for paths', () => {
       const result = getPageTitle('/AUTH/LOGIN', mockT);
 
-      expect(mockT).toHaveBeenCalledWith('navigation.pageNotFound', { defaultValue: 'Page Not Found' });
+      expect(mockT).toHaveBeenCalledWith('navigation:pageNotFound', { defaultValue: 'Page Not Found' });
       expect(result).toBe('Page Not Found');
     });
   });

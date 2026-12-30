@@ -165,7 +165,7 @@ const BaseModal: React.FC<BaseModalProps> = ({
             onPress={onClose}
             activeOpacity={0.8}
           >
-            <Text style={[styles.footerButtonText, { color: colors.text || '#FFFFFF' }]}>
+            <Text style={[styles.footerButtonText, { color: colors.onPrimary }]}>
               {t('common:actions.close', { defaultValue: 'Close' })}
             </Text>
           </TouchableOpacity>

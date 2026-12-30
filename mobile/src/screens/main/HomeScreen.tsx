@@ -65,13 +65,13 @@ const HomeScreen: React.FC = () => {
               style={[styles.actionButton, { backgroundColor: colors.primary }]}
               onPress={() => navigation.navigate('Dashboard')}
             >
-              <Text style={styles.actionButtonText}>{t('home:quickActions.action1')}</Text>
+              <Text style={[styles.actionButtonText, { color: colors.onPrimary }]}>{t('home:quickActions.action1')}</Text>
             </TouchableOpacity>
             
             <TouchableOpacity
               style={[styles.actionButton, { backgroundColor: colors.secondary }]}
             >
-              <Text style={styles.actionButtonText}>{t('home:quickActions.action2')}</Text>
+              <Text style={[styles.actionButtonText, { color: colors.onSecondary }]}>{t('home:quickActions.action2')}</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -156,7 +156,6 @@ const styles = StyleSheet.create({
     marginHorizontal: 4,
   },
   actionButtonText: {
-    color: '#FFFFFF',
     fontSize: 14,
     fontWeight: '600',
   },

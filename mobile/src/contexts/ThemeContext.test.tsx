@@ -73,6 +73,23 @@ describe('ThemeContext', () => {
 		expect(tree.root.findByProps({ children: 'default:dark' })).toBeTruthy();
 	});
 
+	it('provides dark-theme foregrounds for filled controls', () => {
+		mockUseAuth.mockReturnValue({ user: { user_theme: 'dark' } });
+
+		const Probe = () => {
+			const { colors } = useTheme();
+			return <Text>{`${colors.primary}:${colors.onPrimary}:${colors.secondary}:${colors.onSecondary}`}</Text>;
+		};
+
+		const tree = renderWithAct(
+			<ThemeProvider>
+				<Probe />
+			</ThemeProvider>
+		);
+
+		expect(tree.root.findByProps({ children: '#60A5FA:#0F172A:#94A3B8:#0F172A' })).toBeTruthy();
+	});
+
 	it('applies user preferred theme from auth profile', () => {
 		mockUseAuth.mockReturnValue({ user: { user_theme: 'dark' } });
 

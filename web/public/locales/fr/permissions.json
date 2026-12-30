@@ -1,0 +1,10 @@
+{
+  "title": "Permissions des utilisateurs",
+  "subtitle": "Gérez les droits d'accès de chaque utilisateur.",
+  "user": "Utilisateur",
+  "actions": "Actions",
+  "superuser": "Superutilisateur",
+  "saved": "Permissions enregistrées",
+  "loadError": "Échec du chargement des permissions",
+  "saveError": "Échec de l'enregistrement des permissions"
+}

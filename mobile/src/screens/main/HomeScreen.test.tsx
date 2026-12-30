@@ -29,7 +29,9 @@ jest.mock('../../contexts/ThemeContext', () => ({
 			text: '#333',
 			textSecondary: '#444',
 			primary: '#555',
+			onPrimary: '#fff',
 			secondary: '#666',
+			onSecondary: '#111',
 		},
 	}),
 }));
@@ -97,6 +99,15 @@ describe('HomeScreen', () => {
 		expect(tree.root.findByProps({ children: 'home:accountInfo.title' })).toBeTruthy();
 		expect(tree.root.findByProps({ children: 'alice@example.com' })).toBeTruthy();
 		expect(tree.root.findByProps({ children: 'alice' })).toBeTruthy();
+	});
+
+	it('uses readable theme foregrounds for both quick action fills', () => {
+		const tree = renderWithAct();
+		const primaryLabel = tree.root.findByProps({ children: 'home:quickActions.action1' });
+		const secondaryLabel = tree.root.findByProps({ children: 'home:quickActions.action2' });
+
+		expect(primaryLabel.props.style[1].color).toBe('#fff');
+		expect(secondaryLabel.props.style[1].color).toBe('#111');
 	});
 
 	it('falls back to default welcome and not-available values when user fields are missing', () => {

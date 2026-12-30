@@ -129,7 +129,7 @@ describe('AuthFooter', () => {
     process.env = { ...originalEnv };
     // Clear environment variables for consistent testing
     delete process.env.REACT_APP_SOCIAL_FACEBOOK_URL;
-    delete process.env.REACT_APP_SOCIAL_TWITTER_URL;
+    delete process.env.REACT_APP_SOCIAL_X_URL;
     delete process.env.REACT_APP_SOCIAL_INSTAGRAM_URL;
     delete process.env.REACT_APP_SOCIAL_TIKTOK_URL;
     delete process.env.REACT_APP_SOCIAL_YOUTUBE_URL;
@@ -202,7 +202,7 @@ describe('AuthFooter', () => {
 
     it('should render social media section when URLs are provided', () => {
       process.env.REACT_APP_SOCIAL_FACEBOOK_URL = 'https://facebook.com/qualitick';
-      process.env.REACT_APP_SOCIAL_TWITTER_URL = 'https://twitter.com/qualitick';
+      process.env.REACT_APP_SOCIAL_X_URL = 'https://x.com/qualitick';
       
       render(<AuthFooter />);
       expect(screen.getByText('Follow Us')).toBeInTheDocument();
@@ -210,35 +210,37 @@ describe('AuthFooter', () => {
 
     it('should render correct social media links', () => {
       process.env.REACT_APP_SOCIAL_FACEBOOK_URL = 'https://facebook.com/qualitick';
-      process.env.REACT_APP_SOCIAL_TWITTER_URL = 'https://twitter.com/qualitick';
+      process.env.REACT_APP_SOCIAL_X_URL = 'https://x.com/qualitick';
       process.env.REACT_APP_SOCIAL_INSTAGRAM_URL = 'https://instagram.com/qualitick';
       
       render(<AuthFooter />);
       
       const facebookLink = screen.getByRole('link', { name: 'Facebook' });
-      const twitterLink = screen.getByRole('link', { name: 'Twitter' });
+      const xLink = screen.getByRole('link', { name: 'X' });
       const instagramLink = screen.getByRole('link', { name: 'Instagram' });
       
       expect(facebookLink).toHaveAttribute('href', 'https://facebook.com/qualitick');
-      expect(twitterLink).toHaveAttribute('href', 'https://twitter.com/qualitick');
+      expect(facebookLink).toHaveClass('auth-footer-social-link--facebook');
+      expect(xLink).toHaveAttribute('href', 'https://x.com/qualitick');
+      expect(xLink).toHaveClass('auth-footer-social-link--x');
       expect(instagramLink).toHaveAttribute('href', 'https://instagram.com/qualitick');
     });
 
     it('should filter out empty social links', () => {
       process.env.REACT_APP_SOCIAL_FACEBOOK_URL = 'https://facebook.com/qualitick';
-      process.env.REACT_APP_SOCIAL_TWITTER_URL = '';
+      process.env.REACT_APP_SOCIAL_X_URL = '';
       process.env.REACT_APP_SOCIAL_INSTAGRAM_URL = '   ';
       
       render(<AuthFooter />);
       
       expect(screen.getByRole('link', { name: 'Facebook' })).toBeInTheDocument();
-      expect(screen.queryByRole('link', { name: 'Twitter' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('link', { name: 'X' })).not.toBeInTheDocument();
       expect(screen.queryByRole('link', { name: 'Instagram' })).not.toBeInTheDocument();
     });
 
     it('should render all supported social media platforms', () => {
       process.env.REACT_APP_SOCIAL_FACEBOOK_URL = 'https://facebook.com/qualitick';
-      process.env.REACT_APP_SOCIAL_TWITTER_URL = 'https://twitter.com/qualitick';
+      process.env.REACT_APP_SOCIAL_X_URL = 'https://x.com/qualitick';
       process.env.REACT_APP_SOCIAL_INSTAGRAM_URL = 'https://instagram.com/qualitick';
       process.env.REACT_APP_SOCIAL_TIKTOK_URL = 'https://tiktok.com/@qualitick';
       process.env.REACT_APP_SOCIAL_YOUTUBE_URL = 'https://youtube.com/qualitick';
@@ -247,7 +249,7 @@ describe('AuthFooter', () => {
       render(<AuthFooter />);
       
       expect(screen.getByRole('link', { name: 'Facebook' })).toBeInTheDocument();
-      expect(screen.getByRole('link', { name: 'Twitter' })).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: 'X' })).toBeInTheDocument();
       expect(screen.getByRole('link', { name: 'Instagram' })).toBeInTheDocument();
       expect(screen.getByRole('link', { name: 'TikTok' })).toBeInTheDocument();
       expect(screen.getByRole('link', { name: 'YouTube' })).toBeInTheDocument();

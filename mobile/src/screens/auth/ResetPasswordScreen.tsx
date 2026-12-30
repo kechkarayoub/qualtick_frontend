@@ -439,7 +439,6 @@ const styles = StyleSheet.create({
   },
   submitButton: {
     marginTop: 16,
-    backgroundColor: '#007AFF', // Ensure visible button
     minHeight: 44,
     textAlign: 'center',
     borderRadius: 8,
@@ -447,7 +446,6 @@ const styles = StyleSheet.create({
   actionButton: {
     marginTop: 16,
     marginBottom: 12,
-    backgroundColor: '#007AFF', // Ensure visible button
     minHeight: 44,
     textAlign: 'center',
     borderRadius: 8,

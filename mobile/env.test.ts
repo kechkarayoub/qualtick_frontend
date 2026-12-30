@@ -74,7 +74,7 @@ describe('Mobile Environment Variables Validation', () => {
 
     // Optional Social Media Links
     'REACT_APP_SOCIAL_FACEBOOK_URL',
-    'REACT_APP_SOCIAL_TWITTER_URL',
+    'REACT_APP_SOCIAL_X_URL',
     'REACT_APP_SOCIAL_INSTAGRAM_URL',
     'REACT_APP_SOCIAL_TIKTOK_URL',
     'REACT_APP_SOCIAL_YOUTUBE_URL',

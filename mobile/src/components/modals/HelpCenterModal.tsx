@@ -91,7 +91,7 @@ const HelpCenterModal: React.FC<HelpCenterModalProps> = ({ isOpen, onClose }) =>
             {helpContent.quickStart.steps?.map((step: any, index: number) => (
               <View key={index} style={styles.stepItem}>
                 <View style={[styles.stepNumber, { backgroundColor: colors.primary }]}>
-                  <Text style={styles.stepNumberText}>{index + 1}</Text>
+                  <Text style={[styles.stepNumberText, { color: colors.onPrimary }]}>{index + 1}</Text>
                 </View>
                 <View style={styles.stepContent}>
                   <Text style={[styles.stepTitle, { color: colors.text }]}>
@@ -316,7 +316,6 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   stepNumberText: {
-    color: '#FFFFFF',
     fontSize: 14,
     fontWeight: '600',
   },

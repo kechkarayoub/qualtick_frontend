@@ -1,5 +1,12 @@
 {
   "home": "Accueil",
   "menu": "Menu",
-  "settings": "Paramètres"
+  "settings": "Paramètres",
+  "permissions": "Permissions",
+  "profile": "Profil",
+  "login": "Connexion",
+  "forgotPassword": "Mot de passe oublié",
+  "register": "Créer un compte",
+  "resetPassword": "Réinitialiser le mot de passe",
+  "pageNotFound": "Page non trouvée"
 }

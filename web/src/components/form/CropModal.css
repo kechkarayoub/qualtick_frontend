@@ -28,6 +28,33 @@
   margin: auto;
 }
 
+[data-theme="dark"] .crop-modal {
+  background: var(--theme-bg-secondary);
+  color: var(--theme-text-primary);
+}
+
+[data-theme="dark"] .crop-modal__header,
+[data-theme="dark"] .crop-modal__actions {
+  border-color: var(--theme-border-primary);
+}
+
+[data-theme="dark"] .crop-modal__title {
+  color: var(--theme-text-primary);
+}
+
+[data-theme="dark"] .crop-modal__close {
+  color: var(--theme-text-secondary);
+}
+
+[data-theme="dark"] .crop-modal__close:hover {
+  background-color: var(--theme-bg-tertiary);
+  color: var(--theme-text-primary);
+}
+
+[data-theme="dark"] .crop-modal__content {
+  color: var(--theme-text-primary);
+}
+
 .crop-modal__header {
   padding: 1rem 1.5rem;
   border-bottom: 1px solid #e5e7eb;

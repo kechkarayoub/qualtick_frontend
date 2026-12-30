@@ -17,21 +17,23 @@ export const getPageTitle = (path: string, t: Function, pageTitle?: string | und
 
   switch (path) {
     case '/':
-      return t('navigation.home', { defaultValue: 'Home' });
+      return t('navigation:home', { defaultValue: 'Home' });
     case '/auth/login':
-      return t('navigation.login', { defaultValue: 'Login' });
+      return t('navigation:login', { defaultValue: 'Login' });
     case '/auth/forgot-password':
-      return t('navigation.forgotPassword', { defaultValue: 'Forgot Password' });
+      return t('navigation:forgotPassword', { defaultValue: 'Forgot Password' });
     case '/auth/register':
-      return t('navigation.register', { defaultValue: 'Register' });
+      return t('navigation:register', { defaultValue: 'Register' });
     case '/auth/reset-password':
-      return t('navigation.resetPassword', { defaultValue: 'Reset Password' });
+      return t('navigation:resetPassword', { defaultValue: 'Reset Password' });
+    case '/permissions':
+      return t('navigation:permissions', { defaultValue: 'Permissions' });
     case '/profile':
-      return t('navigation.profile', { defaultValue: 'Profile' });
+      return t('navigation:profile', { defaultValue: 'Profile' });
     case '/settings':
-      return t('navigation.settings', { defaultValue: 'Settings' });
+      return t('navigation:settings', { defaultValue: 'Settings' });
     default:
-      return t('navigation.pageNotFound', { defaultValue: 'Page Not Found' });
+      return t('navigation:pageNotFound', { defaultValue: 'Page Not Found' });
   }
 };
 

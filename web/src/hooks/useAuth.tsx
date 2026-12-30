@@ -107,7 +107,23 @@ interface AuthResponse {
   already_verified?: boolean; // Added to indicate if email is already verified
 }
 
-// Create service instances
+let authenticatedSnapshot = false;
+let authStateRevision = 0;
+const authStateListeners = new Set<(isAuthenticated: boolean) => void>();
+
+const subscribeToAuthState = (listener: (isAuthenticated: boolean) => void) => {
+  authStateListeners.add(listener);
+  return () => {
+    authStateListeners.delete(listener);
+  };
+};
+
+const publishAuthState = (isAuthenticated: boolean) => {
+  authStateRevision += 1;
+  authenticatedSnapshot = isAuthenticated;
+  authStateListeners.forEach((listener) => listener(isAuthenticated));
+};
+
 const apiService = AuthenticatedApiService.getInstance();
 const secureStorage = SecureStorageService.getInstance();
 const webSocketService = WebSocketService.getInstance();
@@ -120,23 +136,31 @@ const useAuth = () => {
   const [isInitialized, setIsInitialized] = useState(false);
 
   // Check if user is authenticated by looking for tokens
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isAuthenticated, setIsAuthenticated] = useState(authenticatedSnapshot);
 
   // Initialize authentication state
   useEffect(() => {
+    const revisionAtStart = authStateRevision;
+    const handleAuthStateChange = (nextAuthState: boolean) => setIsAuthenticated(nextAuthState);
+    const unsubscribe = subscribeToAuthState(handleAuthStateChange);
     const checkAuthState = async () => {
       try {
-        const hasToken = await apiService.hasValidToken();
-        setIsAuthenticated(hasToken);
+        const hasToken = Boolean(await apiService.hasValidToken());
+        if (authStateRevision === revisionAtStart) {
+          publishAuthState(hasToken);
+        }
       } catch (error) {
         console.error('Error checking auth state:', error);
-        setIsAuthenticated(false);
+        if (authStateRevision === revisionAtStart) {
+          publishAuthState(false);
+        }
       } finally {
         setIsInitialized(true);
       }
     };
 
     checkAuthState();
+    return unsubscribe;
   }, []);
 
   // Get current user data
@@ -201,7 +225,7 @@ const useAuth = () => {
       }
       
       // Update auth state
-      setIsAuthenticated(true);
+      publishAuthState(true);
       
       // Update user data in cache
       queryClient.setQueryData(['user', 'profile'], data.user);
@@ -278,7 +302,7 @@ const useAuth = () => {
         await secureStorage.setItem('user', JSON.stringify(data.user));
         
         // Update auth state
-        setIsAuthenticated(true);
+        publishAuthState(true);
         
         // Update user data in cache
         queryClient.setQueryData(['user', 'profile'], data.user);
@@ -339,7 +363,7 @@ const useAuth = () => {
             console.error('Local logout cleanup failed:', result.reason);
           }
         });
-        setIsAuthenticated(false);
+        publishAuthState(false);
         queryClient.clear();
         toast.success(t('messages.logoutSuccess'));
       }
@@ -467,7 +491,7 @@ const useAuth = () => {
       await secureStorage.setItem('user', JSON.stringify(data.user));
       
       // Update auth state
-      setIsAuthenticated(true);
+      publishAuthState(true);
       
       // Update user data in cache
       queryClient.setQueryData(['user', 'profile'], data.user);

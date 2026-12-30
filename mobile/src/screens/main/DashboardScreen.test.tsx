@@ -23,6 +23,7 @@ jest.mock('../../contexts/ThemeContext', () => ({
 			text: '#333',
 			textSecondary: '#444',
 			primary: '#555',
+			accent: '#A78BFA',
 			success: '#666',
 			error: '#777',
 		},
@@ -90,5 +91,12 @@ describe('DashboardScreen', () => {
 		expect(tree.root.findByProps({ children: 'dashboard:quickActions.title' })).toBeTruthy();
 		expect(tree.root.findByProps({ children: 'dashboard:quickActions.findProfessionals' })).toBeTruthy();
 		expect(tree.root.findByProps({ children: 'dashboard:quickActions.viewStats' })).toBeTruthy();
+	});
+
+	it('uses the theme accent color for the success-rate statistic', () => {
+		const tree = renderWithAct();
+		const successRate = tree.root.findByProps({ children: '75%' });
+
+		expect(successRate.props.style[1].color).toBe('#A78BFA');
 	});
 });

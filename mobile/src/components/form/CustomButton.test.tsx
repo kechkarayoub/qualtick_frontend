@@ -25,8 +25,11 @@ describe('CustomButton', () => {
 		mockUseTheme.mockReturnValue({
 			colors: {
 				primary: '#3B82F6',
+				onPrimary: '#FFFFFF',
 				secondary: '#64748B',
+				onSecondary: '#FFFFFF',
 				error: '#EF4444',
+				onError: '#FFFFFF',
 				text: '#111111',
 				textDisabled: '#9CA3AF',
 			},
@@ -103,5 +106,40 @@ describe('CustomButton', () => {
 
 		const button = tree.root.findByType(TouchableOpacity);
 		expect(button.props.style.borderColor).toBe('#9CA3AF');
+	});
+
+	it('uses the theme foreground for a dark primary button', () => {
+		mockUseTheme.mockReturnValue({
+			colors: {
+				primary: '#60A5FA',
+				onPrimary: '#0F172A',
+				secondary: '#94A3B8',
+				onSecondary: '#0F172A',
+				error: '#F87171',
+				onError: '#0F172A',
+				text: '#F1F5F9',
+				textDisabled: '#64748B',
+			},
+		});
+
+		const tree = renderWithAct(
+			<CustomButton title="Continue" loadingTitle="Loading" />
+		);
+
+		expect(tree.root.findByProps({ children: 'Continue' }).props.style.color).toBe('#0F172A');
+	});
+
+	it('keeps variant colors when a caller supplies layout styles', () => {
+		const tree = renderWithAct(
+			<CustomButton
+				title="Continue"
+				loadingTitle="Loading"
+				style={{ backgroundColor: '#007AFF', marginTop: 12 }}
+			/>
+		);
+		const button = tree.root.findByType(TouchableOpacity);
+
+		expect(button.props.style.backgroundColor).toBe('#3B82F6');
+		expect(button.props.style.marginTop).toBe(12);
 	});
 });

@@ -266,7 +266,6 @@ const styles = StyleSheet.create({
   },
   submitButton: {
     marginTop: 16,
-    backgroundColor: '#007AFF', // Ensure visible button
     minHeight: 44,
     textAlign: 'center',
     borderRadius: 8,

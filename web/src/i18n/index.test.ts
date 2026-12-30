@@ -76,7 +76,8 @@ describe('i18n Configuration', () => {
         'settings', 
         'profile', 
         'errors', 
-        'websockets'
+        'websockets',
+        'permissions'
       ];
       expect(i18n.options.ns).toEqual(expectedNamespaces);
     });
@@ -219,10 +220,11 @@ describe('i18n Configuration', () => {
       expect(namespaces).toContain('navigation');
       expect(namespaces).toContain('countries');
       expect(namespaces).toContain('websockets');
+      expect(namespaces).toContain('permissions');
     });
 
     it('should have reasonable number of namespaces', () => {
-      expect(i18n.options.ns).toHaveLength(10);
+      expect(i18n.options.ns).toHaveLength(11);
     });
   });
 });

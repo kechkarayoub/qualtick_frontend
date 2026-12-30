@@ -506,6 +506,7 @@
     "help": "Help",
     "home": "Home",
     "logout": "Logout",
+    "permissions": "Permissions",
     "profile": "Profile",
     "settings": "Settings"
   },

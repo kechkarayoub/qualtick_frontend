@@ -36,7 +36,7 @@ const AppHeader: React.FC<AppHeaderProps> = ({
   backgroundColor,
   rightComponent,
 }) => {
-  const { colors } = useTheme();
+  const { colors, resolvedTheme } = useTheme();
   const { language, isChangingLanguage } = useLanguage();
   const [showLanguageModal, setShowLanguageModal] = useState(false);
   const insets = useSafeAreaInsets();
@@ -58,11 +58,11 @@ const AppHeader: React.FC<AppHeaderProps> = ({
   return (
     <View style={[styles.headerContainer, { backgroundColor: headerBackgroundColor, paddingTop: insets.top }]}>
       <StatusBar
-        barStyle="dark-content"
+        barStyle={resolvedTheme === 'dark' ? 'light-content' : 'dark-content'}
         backgroundColor={headerBackgroundColor}
       />
       
-      <View style={[styles.header, { backgroundColor: headerBackgroundColor }]}>
+      <View style={[styles.header, { backgroundColor: headerBackgroundColor, borderBottomColor: colors.border }]}>
         {/* Left Section */}
         <View style={styles.leftSection}>
           {showBackButton && (

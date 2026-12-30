@@ -131,7 +131,7 @@ const LanguagePicker: React.FC<LanguagePickerProps> = ({
     >
       <View style={[styles.container, { backgroundColor: colors.background }]}>
         {showTitle && (
-          <View style={styles.header}>
+          <View style={[styles.header, { borderBottomColor: colors.border }]}>
             <Text style={[styles.title, { color: colors.text }]}>
               {t('settings:language.selectLanguage')}
             </Text>
@@ -178,7 +178,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     paddingBottom: 20,
     borderBottomWidth: 1,
-    borderBottomColor: '#E5E7EB',
   },
   title: {
     fontSize: 24,

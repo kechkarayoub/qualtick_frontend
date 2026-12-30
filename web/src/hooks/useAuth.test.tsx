@@ -292,6 +292,23 @@ describe('useAuth', () => {
   });
 
   describe('Logout', () => {
+    it('updates authentication state for every mounted useAuth consumer', async () => {
+      mockApiService.hasValidToken.mockResolvedValue(true);
+      const { result } = renderHook(() => ({ headerAuth: useAuth(), routeAuth: useAuth() }), { wrapper });
+
+      await waitFor(() => {
+        expect(result.current.headerAuth.isAuthenticated).toBe(true);
+        expect(result.current.routeAuth.isAuthenticated).toBe(true);
+      });
+
+      await result.current.headerAuth.logout();
+
+      await waitFor(() => {
+        expect(result.current.headerAuth.isAuthenticated).toBe(false);
+        expect(result.current.routeAuth.isAuthenticated).toBe(false);
+      });
+    });
+
     it('clears local authentication state even if backend logout fails', async () => {
       mockApiLogout.mockRejectedValueOnce(new Error('network failure'));
       const { result } = renderHook(() => useAuth(), { wrapper });

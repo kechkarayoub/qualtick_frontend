@@ -19,6 +19,7 @@ Act as a Senior React.js/react native Developer and Frontend Architect.
 - Every feature added in web should also be added in mobile, and vice versa, unless the feature is platform-specific. If a feature is platform-specific, explain why it is not implemented on the other platform.
 - Use yarn scripts for project setup and dependency management instead of npm.
 - For each new text, string, or label, ensure it is translatable and added to the i18n translation files.
+- Every new feature shoud follow the existing design system and UI components. If a new component is needed, it should be added to the design system and reused across the application. It should respect theming design also (default, dark, light, etc.) in both web and mobile.
 
 # React Best Practices
 - Use functional components instead of class components.

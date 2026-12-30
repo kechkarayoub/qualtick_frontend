@@ -1,5 +1,12 @@
 {
   "home": "الرئيسية",
   "menu": "قائمة",
-  "settings": "الإعدادات"
+  "settings": "الإعدادات",
+  "permissions": "الصلاحيات",
+  "profile": "الملف الشخصي",
+  "login": "تسجيل الدخول",
+  "forgotPassword": "نسيت كلمة المرور",
+  "register": "إنشاء حساب",
+  "resetPassword": "إعادة تعيين كلمة المرور",
+  "pageNotFound": "الصفحة غير موجودة"
 }

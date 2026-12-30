@@ -72,6 +72,15 @@
   color: #f9fafb !important;
 }
 
+[data-theme="dark"] .camera-modal__close {
+  color: #cbd5e1;
+}
+
+[data-theme="dark"] .camera-modal__close:hover {
+  background-color: #334155;
+  color: #f8fafc;
+}
+
 .camera-modal__close {
   background: none;
   border: none;

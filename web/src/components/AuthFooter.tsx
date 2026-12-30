@@ -47,7 +47,7 @@ const AuthFooter: React.FC<AuthFooterProps> = ({
   // Get social media URLs from environment variables
   const socialLinks = {
     facebook: process.env.REACT_APP_SOCIAL_FACEBOOK_URL,
-    twitter: process.env.REACT_APP_SOCIAL_TWITTER_URL,
+    x: process.env.REACT_APP_SOCIAL_X_URL,
     instagram: process.env.REACT_APP_SOCIAL_INSTAGRAM_URL,
     tiktok: process.env.REACT_APP_SOCIAL_TIKTOK_URL,
     youtube: process.env.REACT_APP_SOCIAL_YOUTUBE_URL,
@@ -67,10 +67,10 @@ const AuthFooter: React.FC<AuthFooterProps> = ({
             <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
           </svg>
         );
-      case 'twitter':
+      case 'x':
         return (
           <svg viewBox="0 0 24 24" className="auth-footer-social-icon">
-            <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+            <path d="M18.901 2H22l-6.77 7.74L23.2 22h-6.25l-4.9-7.33L5.64 22H2.53l7.24-8.28L1.8 2h6.41l4.43 6.75L18.9 2zm-1.09 17.86h1.72L7.27 4.03H5.42l12.39 15.83z" />
           </svg>
         );
       case 'instagram':
@@ -107,8 +107,8 @@ const AuthFooter: React.FC<AuthFooterProps> = ({
     switch (platform) {
       case 'facebook':
         return 'Facebook';
-      case 'twitter':
-        return 'Twitter';
+      case 'x':
+        return 'X';
       case 'instagram':
         return 'Instagram';
       case 'tiktok':
@@ -209,8 +209,9 @@ const AuthFooter: React.FC<AuthFooterProps> = ({
                   href={url}
                   target="_blank" 
                   rel="noopener noreferrer" 
-                  className="auth-footer-social-link"
+                  className={`auth-footer-social-link auth-footer-social-link--${platform}`}
                   aria-label={getPlatformName(platform)}
+                  title={getPlatformName(platform)}
                 >
                   {getSocialIcon(platform)}
                 </a>

@@ -493,6 +493,7 @@ const RegisterScreen: React.FC = () => {
                       const active = passwordStrength > idx;
                       const barStyle = [
                         styles.passwordStrengthSegment,
+                        { backgroundColor: colors.border },
                         active && (passwordStrength <= 2
                           ? { backgroundColor: colors.error }
                           : passwordStrength === 3
@@ -708,7 +709,6 @@ const styles = StyleSheet.create({
   },
   submitButton: {
     marginTop: 8,
-    backgroundColor: '#007AFF', // match LoginScreen style
     minHeight: 44,
     textAlign: 'center',
     borderRadius: 8,
@@ -737,7 +737,6 @@ const styles = StyleSheet.create({
   passwordStrengthSegment: {
     flex: 1,
     height: 6,
-    backgroundColor: '#D1D5DB',
     borderRadius: 4,
   },
   passwordStrengthText: {

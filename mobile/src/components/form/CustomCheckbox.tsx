@@ -85,7 +85,7 @@ const CustomCheckbox: React.FC<CustomCheckboxProps> = ({
       >
         <View style={checkboxStyle}>
           {value && (
-            <Text style={styles.checkmark}>
+            <Text style={[styles.checkmark, { color: colors.onPrimary }]}>
               ✓
             </Text>
           )}
@@ -131,7 +131,6 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: 'bold',
     lineHeight: 16,
-    color: '#FFFFFF',
   },
   label: {
     flex: 1,

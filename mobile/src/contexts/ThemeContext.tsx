@@ -35,13 +35,16 @@ interface ThemeColors {
   // Brand colors
   primary: string;
   primaryDark: string;
+  onPrimary: string;
   secondary: string;
+  onSecondary: string;
   accent: string;
   
   // Status colors
   success: string;
   warning: string;
   error: string;
+  onError: string;
   info: string;
   
   // Border colors
@@ -65,15 +68,18 @@ const lightColors: ThemeColors = {
   textDisabled: '#9CA3AF',
   
   // Brand colors
-  primary: '#3B82F6',
+  primary: '#2563EB',
   primaryDark: '#2563EB',
+  onPrimary: '#FFFFFF',
   secondary: '#64748B',
+  onSecondary: '#FFFFFF',
   accent: '#8B5CF6',
   
   // Status colors
   success: '#10B981',
   warning: '#F59E0B',
-  error: '#EF4444',
+  error: '#DC2626',
+  onError: '#FFFFFF',
   info: '#06B6D4',
   
   // Border colors
@@ -99,13 +105,16 @@ const darkColors: ThemeColors = {
   // Brand colors
   primary: '#60A5FA',
   primaryDark: '#3B82F6',
+  onPrimary: '#0F172A',
   secondary: '#94A3B8',
+  onSecondary: '#0F172A',
   accent: '#A78BFA',
   
   // Status colors
   success: '#34D399',
   warning: '#FBBF24',
   error: '#F87171',
+  onError: '#0F172A',
   info: '#22D3EE',
   
   // Border colors

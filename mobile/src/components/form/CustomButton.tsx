@@ -49,6 +49,7 @@ const CustomButton: React.FC<CustomButtonProps> = ({
   fullWidth = false,
   buttonStyle,
   textStyle,
+  style: touchableStyle,
   disabled,
   loadingTitle,
   ...touchableProps
@@ -151,11 +152,15 @@ const CustomButton: React.FC<CustomButtonProps> = ({
       additionalStyles.push(buttonStyle);
     }
 
+    if (touchableStyle) {
+      additionalStyles.push(touchableStyle);
+    }
+
     return StyleSheet.flatten([
       baseStyles,
       sizeStyles,
-      variantStyles,
       ...additionalStyles,
+      variantStyles,
     ]);
   };
 
@@ -175,7 +180,12 @@ const CustomButton: React.FC<CustomButtonProps> = ({
     const isDisabled = disabled || loading;
     
     if (variant === 'primary' || variant === 'secondary' || variant === 'danger') {
-      textStyles.push({ color: '#FFFFFF' }); // White text for solid buttons
+      const foregroundColor = variant === 'primary'
+        ? colors.onPrimary
+        : variant === 'secondary'
+          ? colors.onSecondary
+          : colors.onError;
+      textStyles.push({ color: foregroundColor });
     } else if (variant === 'outline') {
       textStyles.push({
         color: isDisabled ? colors.textDisabled : colors.primary,
@@ -198,7 +208,9 @@ const CustomButton: React.FC<CustomButtonProps> = ({
     if (variant === 'outline' || variant === 'ghost') {
       return colors.primary;
     }
-    return '#FFFFFF';
+    if (variant === 'primary') return colors.onPrimary;
+    if (variant === 'secondary') return colors.onSecondary;
+    return colors.onError;
   };
 
   const renderContent = () => {

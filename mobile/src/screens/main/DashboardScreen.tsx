@@ -27,7 +27,7 @@ const DashboardScreen: React.FC = () => {
     { key: 'totalSessions', value: '24', color: colors.primary },
     { key: 'successes', value: '18', color: colors.success },
     { key: 'failures', value: '6', color: colors.error },
-    { key: 'successRate', value: '75%', color: '#7C3AED' },
+    { key: 'successRate', value: '75%', color: colors.accent },
   ];
 
   const displayName = user?.first_name || user?.username || t('common:user.guest', { defaultValue: 'Guest' });

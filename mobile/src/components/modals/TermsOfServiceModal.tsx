@@ -127,7 +127,7 @@ const TermsOfServiceModal: React.FC<TermsOfServiceModalProps> = ({ isOpen, onClo
     >
       <View style={styles.container}>
         {/* Last Updated */}
-        <View style={styles.lastUpdated}>
+        <View style={[styles.lastUpdated, { borderBottomColor: colors.border }]}>
           <Text style={[styles.lastUpdatedText, { color: colors.textSecondary }]}>
             <Text style={styles.bold}>
               {t('common:terms.lastUpdated', { defaultValue: 'Last updated:' })}
@@ -280,7 +280,6 @@ const styles = StyleSheet.create({
     marginBottom: 24,
     paddingBottom: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#E5E7EB',
   },
   lastUpdatedText: {
     fontSize: 14,

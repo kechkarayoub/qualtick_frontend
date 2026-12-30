@@ -1,4 +1,9 @@
 {
+  "cancel": "Cancel",
+  "save": "Save",
+  "saving": "Saving…",
+  "search": "Search users…",
+  "noResults": "No users found.",
   "about": {
     "accessibility": "Accessibility",
     "accessibilityDesc": "Making quality information easy for every team to access",

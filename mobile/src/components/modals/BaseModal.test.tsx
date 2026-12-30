@@ -64,6 +64,7 @@ describe('BaseModal', () => {
 				text: '#111111',
 				surface: '#F8F9FA',
 				primary: '#3B82F6',
+				onPrimary: '#FFFFFF',
 			},
 		});
 
@@ -91,6 +92,27 @@ describe('BaseModal', () => {
 		expect(tree.root.findByType(Modal).props.visible).toBe(true);
 		expect(tree.root.findByProps({ children: 'My Modal' })).toBeTruthy();
 		expect(tree.root.findByProps({ testID: 'body' })).toBeTruthy();
+	});
+
+	it('uses the on-primary foreground for the footer in dark mode', () => {
+		mockUseTheme.mockReturnValue({
+			colors: {
+				background: '#0F172A',
+				border: '#374151',
+				text: '#F1F5F9',
+				surface: '#1E293B',
+				primary: '#60A5FA',
+				onPrimary: '#0F172A',
+			},
+		});
+
+		const tree = renderWithAct(
+			<BaseModal isOpen onClose={jest.fn()} title="Dark modal">
+				<Text>Body</Text>
+			</BaseModal>
+		);
+
+		expect(tree.root.findByProps({ children: 'Close' }).props.style[1].color).toBe('#0F172A');
 	});
 
 	it('calls onClose when close icon is pressed', () => {

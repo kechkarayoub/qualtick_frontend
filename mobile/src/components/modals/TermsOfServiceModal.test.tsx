@@ -1,6 +1,6 @@
 import React from 'react';
 import ReactTestRenderer from 'react-test-renderer';
-import { Text } from 'react-native';
+import { Text, View } from 'react-native';
 
 import TermsOfServiceModal from './TermsOfServiceModal';
 
@@ -56,6 +56,7 @@ describe('TermsOfServiceModal', () => {
 				textSecondary: '#666',
 				error: '#f00',
 				primary: '#00f',
+				border: '#374151',
 				surface: '#f8f8f8',
 				background: '#fff',
 			},
@@ -119,5 +120,8 @@ describe('TermsOfServiceModal', () => {
 		expect(tree.root.findAllByType(Text).some((n) => String(n.props.children).includes('legal@qualitick.com'))).toBe(true);
 		expect(tree.root.findAllByType(Text).some((n) => String(n.props.children).includes('2 Main St'))).toBe(true);
 		expect(tree.root.findByProps({ children: 'Terms footer' })).toBeTruthy();
+		expect(tree.root.findAllByType(View).some((node) =>
+			Array.isArray(node.props.style) && node.props.style.some((style: any) => style?.borderBottomColor === '#374151')
+		)).toBe(true);
 	});
 });

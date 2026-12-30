@@ -43,7 +43,7 @@ const PermissionsPage: React.FC = () => {
       setUsers(usersRes.data.users);
       setAvailable(availableRes.data.permissions);
     } catch {
-      toast.error(t('errors:general.serverError', 'Failed to load permissions'));
+      toast.error(t('permissions:loadError'));
     } finally {
       setIsLoading(false);
     }
@@ -81,7 +81,7 @@ const PermissionsPage: React.FC = () => {
       });
       toast.success(t('permissions:saved', 'Permissions saved'));
     } catch {
-      toast.error(t('errors:general.serverError', 'Failed to save permissions'));
+      toast.error(t('permissions:saveError'));
     } finally {
       setSaving(null);
     }
@@ -140,7 +140,7 @@ const PermissionsPage: React.FC = () => {
                 </th>
               ))}
               <th className="permissions-page__th permissions-page__th--actions">
-                {t('common:actions', 'Actions')}
+                {t('permissions:actions', 'Actions')}
               </th>
             </tr>
           </thead>

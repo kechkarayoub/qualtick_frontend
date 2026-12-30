@@ -62,7 +62,7 @@ interface EnvConfig {
   
   // Social Media
   REACT_APP_SOCIAL_FACEBOOK_URL: string;
-  REACT_APP_SOCIAL_TWITTER_URL: string;
+  REACT_APP_SOCIAL_X_URL: string;
   REACT_APP_SOCIAL_INSTAGRAM_URL: string;
   REACT_APP_SOCIAL_TIKTOK_URL: string;
   REACT_APP_SOCIAL_YOUTUBE_URL: string;
@@ -248,7 +248,7 @@ class EnvService {
   public getSocialMediaLinks() {
     return {
       facebook: this.get('REACT_APP_SOCIAL_FACEBOOK_URL'),
-      twitter: this.get('REACT_APP_SOCIAL_TWITTER_URL'),
+      x: this.get('REACT_APP_SOCIAL_X_URL'),
       instagram: this.get('REACT_APP_SOCIAL_INSTAGRAM_URL'),
       tiktok: this.get('REACT_APP_SOCIAL_TIKTOK_URL'),
       youtube: this.get('REACT_APP_SOCIAL_YOUTUBE_URL'),

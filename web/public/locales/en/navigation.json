@@ -1,5 +1,12 @@
 {
   "home": "Home",
   "menu": "Menu",
-  "settings": "Settings"
+  "settings": "Settings",
+  "permissions": "Permissions",
+  "profile": "Profile",
+  "login": "Login",
+  "forgotPassword": "Forgot Password",
+  "register": "Register",
+  "resetPassword": "Reset Password",
+  "pageNotFound": "Page Not Found"
 }

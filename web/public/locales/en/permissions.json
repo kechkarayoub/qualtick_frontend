@@ -1,0 +1,10 @@
+{
+  "title": "User Permissions",
+  "subtitle": "Manage access rights for each user.",
+  "user": "User",
+  "actions": "Actions",
+  "superuser": "Superuser",
+  "saved": "Permissions saved",
+  "loadError": "Failed to load permissions",
+  "saveError": "Failed to save permissions"
+}

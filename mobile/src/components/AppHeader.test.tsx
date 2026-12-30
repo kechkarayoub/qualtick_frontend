@@ -1,6 +1,6 @@
 import React from 'react';
 import ReactTestRenderer from 'react-test-renderer';
-import { Text } from 'react-native';
+import { StatusBar, Text } from 'react-native';
 
 import AppHeader from './AppHeader';
 
@@ -66,6 +66,7 @@ describe('AppHeader', () => {
 		jest.clearAllMocks();
 
 		mockUseTheme.mockReturnValue({
+			resolvedTheme: 'light',
 			colors: {
 				background: '#fff',
 				surface: '#f8f8f8',
@@ -88,6 +89,22 @@ describe('AppHeader', () => {
 
 		expect(tree.root.findByProps({ children: 'Dashboard' })).toBeTruthy();
 		expect(tree.root.findByProps({ testID: 'right-node' })).toBeTruthy();
+	});
+
+	it('uses light status-bar icons against the dark header', () => {
+		mockUseTheme.mockReturnValue({
+			resolvedTheme: 'dark',
+			colors: {
+				background: '#0F172A',
+				surface: '#1E293B',
+				text: '#F1F5F9',
+				border: '#374151',
+			},
+		});
+
+		const tree = renderWithAct(<AppHeader title="Dashboard" />);
+
+		expect(tree.root.findByType(StatusBar).props.barStyle).toBe('light-content');
 	});
 
 	it('renders back button and calls onBackPress', () => {
