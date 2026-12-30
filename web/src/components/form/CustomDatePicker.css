@@ -77,3 +77,17 @@
   color: var(--color-text-secondary);
   text-indent: 0;
 }
+
+[data-theme="dark"] .react-datepicker .react-datepicker__month-container{
+  background-color: #171515;
+}
+
+[data-theme="dark"] .react-datepicker .react-datepicker__month-container .react-datepicker__header {
+  background-color: #171515;
+}
+
+[data-theme="dark"] .react-datepicker .react-datepicker__year-dropdown,
+[data-theme="dark"] .react-datepicker .react-datepicker__month-dropdown, 
+[data-theme="dark"] .react-datepicker .react-datepicker__month-year-dropdown {
+  background-color: #171515;
+}
