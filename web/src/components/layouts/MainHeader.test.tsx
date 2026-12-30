@@ -53,7 +53,7 @@ jest.mock('../icons/ChevronDownIcon', () => {
 jest.mock('../../utils/GlobalUtils', () => ({
   getPageTitle: jest.fn((path, t, pageTitle) => {
     if (pageTitle) return pageTitle;
-    return t('navigation.home', { defaultValue: 'Home' });
+    return t('navigation:home', { defaultValue: 'Home' });
   }),
 }));
 
