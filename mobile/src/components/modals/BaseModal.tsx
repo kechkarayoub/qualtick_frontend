@@ -43,7 +43,7 @@ const BaseModal: React.FC<BaseModalProps> = ({
   scrollable = true,
 }) => {
   const { t } = useTranslation();
-  const { colors } = useTheme();
+  const { colors, resolvedTheme } = useTheme();
 
   // Handle hardware back button (Android) and gesture dismissal
   useEffect(() => {
@@ -121,7 +121,7 @@ const BaseModal: React.FC<BaseModalProps> = ({
         {Platform.OS === 'android' && (
           <StatusBar
             backgroundColor={colors.background}
-            barStyle={colors.text === '#FFFFFF' ? 'light-content' : 'dark-content'}
+            barStyle={resolvedTheme === 'dark' ? 'light-content' : 'dark-content'}
           />
         )}
 

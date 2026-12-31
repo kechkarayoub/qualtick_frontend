@@ -15,7 +15,7 @@ interface DatePickerInputProps {
 }
 
 const DatePickerInput: React.FC<DatePickerInputProps> = ({ label, value, onChange, minimumDate, maximumDate, placeholder, error, required }) => {
-  const { colors } = useTheme();
+  const { colors, resolvedTheme } = useTheme();
   const [showPicker, setShowPicker] = useState(false);
 
   const handleChange = (event: DateTimePickerEvent, selectedDate?: Date) => {
@@ -55,6 +55,8 @@ const DatePickerInput: React.FC<DatePickerInputProps> = ({ label, value, onChang
                 onChange={handleChange}
                 minimumDate={minimumDate}
                 maximumDate={maximumDate}
+                themeVariant={resolvedTheme}
+                textColor={colors.text}
               />
               <TouchableOpacity style={styles.doneBtn} onPress={() => setShowPicker(false)}>
                 <Text style={[styles.doneText, { color: colors.primary }]}>Done</Text>

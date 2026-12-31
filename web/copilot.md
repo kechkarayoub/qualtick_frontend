@@ -31,6 +31,10 @@ Main dependencies and patterns include React Router, TanStack Query, React Hook 
 - Firebase configuration and OAuth client IDs are public client configuration. Never put Firebase service-account credentials, OAuth client secrets or private keys in `.env` or source files.
 - `.env` is local configuration and should not be committed. Keep `.env.example` aligned with the variables actually read by the app, tests or build scripts. Restart the dev server after changing CRA environment values.
 
+## Dark mode
+
+- Dark mode must use theme variables for text, background, border and overlay colors. Cover native widgets and third-party popovers/pickers explicitly, and preserve WCAG AA contrast for normal text.
+
 ## Useful commands
 
 Run from `web/`:

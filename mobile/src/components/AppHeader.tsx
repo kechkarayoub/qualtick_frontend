@@ -98,7 +98,7 @@ const AppHeader: React.FC<AppHeaderProps> = ({
                 {language.toUpperCase()}
               </Text>
               {isChangingLanguage && (
-                <View style={styles.loadingIndicator}>
+                <View style={[styles.loadingIndicator, { backgroundColor: colors.overlay }]}>
                   <LoadingSpinner visible size="small" text={t('common:progress...')} />
                 </View>
               )}

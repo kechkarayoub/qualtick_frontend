@@ -64,6 +64,10 @@
   max-height: 180px;
 }
 
+.custom-select__menu .custom-select__menu-list > div {
+  border-bottom: 1px solid #80808094;
+}
+
 .custom-select__option {
   font-size: 1rem !important;
   color: #334155 !important;
@@ -133,4 +137,33 @@
 [data-theme="dark"] .custom-select__option--is-focused {
   background: var(--theme-bg-secondary) !important;
   color: var(--theme-text-primary) !important;
+}
+
+/* Complete react-select dark-mode coverage */
+[data-theme="dark"] .custom-select__placeholder,
+[data-theme="dark"] .custom-select__indicator,
+[data-theme="dark"] .custom-select__indicator-separator,
+[data-theme="dark"] .custom-select__loading-indicator {
+  color: var(--theme-text-secondary) !important;
+  border-color: var(--theme-border-primary) !important;
+}
+
+[data-theme="dark"] .custom-select__option--is-selected {
+  background: #60a5fa !important;
+  color: #0f172a !important;
+}
+
+[data-theme="dark"] .custom-select__option--is-disabled {
+  color: var(--theme-text-tertiary) !important;
+  opacity: 0.65;
+}
+
+[data-theme="dark"] .custom-select__menu-notice,
+[data-theme="dark"] .custom-select__group-heading {
+  color: var(--theme-text-secondary) !important;
+}
+
+[data-theme="dark"] .custom-select__control--is-disabled {
+  background: var(--theme-bg-secondary) !important;
+  opacity: 0.65;
 }

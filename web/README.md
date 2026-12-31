@@ -86,6 +86,10 @@ Les connexions web utilisent Firebase Authentication avec fenêtres popup. Activ
 
 Ces valeurs `REACT_APP_*` sont publiques et intégrées au bundle. Ne placez jamais `FACEBOOK_APP_SECRET` ou une clé privée Apple dans le frontend; conservez-les côté backend.
 
+## Mode sombre
+
+L'application prend en charge les thèmes clair, sombre et système lorsqu'il est disponible. Les contrôles, listes, menus, modales, sélecteurs, calendriers et messages utilisent les variables de thème centralisées afin que le texte reste lisible sur son fond. Les couleurs principales sont vérifiées avec un seuil de contraste AA pour les contenus normaux.
+
 ## Documentation associée
 
 - [README principal](../README.md)

@@ -106,3 +106,7 @@ Pour le lancement Android détaillé, consulter [les instructions locales](../se
 - [README principal](../README.md)
 - [Documentation de l'application web](../web/README.md)
 - [Instructions d'installation](../set%20up/README.md)
+
+## Mode sombre
+
+L'application prend en charge les thèmes clair, sombre et système lorsqu'il est disponible. Les écrans, modales, sélecteurs de langue/fuseau horaire, champs de date, listes et boutons utilisent les palettes centrales `ThemeContext`. Les variantes sombre utilisent des fonds bleutés contrastés et des textes clairs, avec des couleurs de statut adaptées.

@@ -37,7 +37,7 @@ const ProfileScreen: React.FC = () => {
             {t('profile:information.title')}
           </Text>
           
-          <View style={styles.field}>
+          <View style={[styles.field, { borderBottomColor: colors.border }]}>
             <Text style={[styles.label, { color: colors.textSecondary }]}>
               {t('profile:fields.firstName')}
             </Text>
@@ -46,7 +46,7 @@ const ProfileScreen: React.FC = () => {
             </Text>
           </View>
 
-          <View style={styles.field}>
+          <View style={[styles.field, { borderBottomColor: colors.border }]}>
             <Text style={[styles.label, { color: colors.textSecondary }]}>
               {t('profile:fields.lastName')}
             </Text>
@@ -55,7 +55,7 @@ const ProfileScreen: React.FC = () => {
             </Text>
           </View>
 
-          <View style={styles.field}>
+          <View style={[styles.field, { borderBottomColor: colors.border }]}>
             <Text style={[styles.label, { color: colors.textSecondary }]}>
               {t('profile:fields.username')}
             </Text>
@@ -64,7 +64,7 @@ const ProfileScreen: React.FC = () => {
             </Text>
           </View>
 
-          <View style={styles.field}>
+          <View style={[styles.field, { borderBottomColor: colors.border }]}>
             <Text style={[styles.label, { color: colors.textSecondary }]}>
               {t('profile:fields.email')}
             </Text>
@@ -73,7 +73,7 @@ const ProfileScreen: React.FC = () => {
             </Text>
           </View>
 
-          <View style={styles.field}>
+          <View style={[styles.field, { borderBottomColor: colors.border }]}>
             <Text style={[styles.label, { color: colors.textSecondary }]}>
               {t('profile:fields.phoneNumber')}
             </Text>
@@ -88,7 +88,7 @@ const ProfileScreen: React.FC = () => {
             {t('profile:accountStatus.title')}
           </Text>
           
-          <View style={styles.field}>
+          <View style={[styles.field, { borderBottomColor: colors.border }]}>
             <Text style={[styles.label, { color: colors.textSecondary }]}>
               {t('profile:accountStatus.emailVerified')}
             </Text>
@@ -100,7 +100,7 @@ const ProfileScreen: React.FC = () => {
             </Text>
           </View>
 
-          <View style={styles.field}>
+          <View style={[styles.field, { borderBottomColor: colors.border }]}>
             <Text style={[styles.label, { color: colors.textSecondary }]}>
               {t('profile:accountStatus.memberSince')}
             </Text>
@@ -137,7 +137,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(0, 0, 0, 0.1)',
   },
   label: {
     fontSize: 14,

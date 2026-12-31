@@ -32,6 +32,7 @@ This directory contains the native Qualitick applications for Android and iOS. T
 - Client environment values are embedded in the app and are not private. Never add private keys, passwords, signing secrets or production credentials to `.env`, generated TypeScript or source control.
 - Preserve Android package IDs, iOS bundle IDs, permissions, Firebase configuration and signing setup. Never replace release signing with debug signing or casually swap platform Firebase files.
 - `.env` is local configuration. Keep `.env.example` in sync with variables the app actually reads, and run `yarn env` after environment changes. Do not hand-edit `src/env.generated.ts`.
+- Use `ThemeContext.colors` for every screen/modal/picker/list text and surface. Do not add fixed white or dark text/background combinations in components; apply resolved native picker themes and keep AA text contrast.
 
 ## Useful commands
 

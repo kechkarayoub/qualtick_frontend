@@ -197,4 +197,5 @@ export const useTheme = (): ThemeContextType => {
   return context;
 };
 
+export { lightColors, darkColors };
 export default ThemeContext;

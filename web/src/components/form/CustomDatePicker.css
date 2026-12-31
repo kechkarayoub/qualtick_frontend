@@ -78,6 +78,25 @@
   text-indent: 0;
 }
 
+.react-datepicker .react-datepicker__month-container .react-datepicker__header__dropdown{
+  margin-top: 5px;
+  margin-bottom: 5px;
+}
+
+.react-datepicker .react-datepicker__navigation-icon {
+    top: 4px;
+}
+
+.react-datepicker .react-datepicker__month-container .react-datepicker__header h2{
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+
+[data-theme="dark"] .react-datepicker .react-datepicker__month-container .react-datepicker__header h2,
+[data-theme="dark"] .react-datepicker .react-datepicker__month-container .react-datepicker__header .react-datepicker__day-names > div{
+  background-color: unset !important;
+}
+
 [data-theme="dark"] .react-datepicker .react-datepicker__month-container{
   background-color: #171515;
 }
@@ -90,4 +109,77 @@
 [data-theme="dark"] .react-datepicker .react-datepicker__month-dropdown, 
 [data-theme="dark"] .react-datepicker .react-datepicker__month-year-dropdown {
   background-color: #171515;
+}
+
+/* Complete dark-theme coverage for react-datepicker portals and dropdowns */
+[data-theme="dark"] .react-datepicker,
+[data-theme="dark"] .react-datepicker__portal {
+  background: var(--theme-bg-primary) !important;
+  border: 1px solid var(--theme-border-primary) !important;
+  color: var(--theme-text-primary) !important;
+}
+
+[data-theme="dark"] .react-datepicker__month-container,
+[data-theme="dark"] .react-datepicker__header,
+[data-theme="dark"] .react-datepicker__time-container,
+[data-theme="dark"] .react-datepicker__time-box,
+[data-theme="dark"] .react-datepicker__time,
+[data-theme="dark"] .react-datepicker__month,
+[data-theme="dark"] .react-datepicker__day-name,
+[data-theme="dark"] .react-datepicker__current-month,
+[data-theme="dark"] .react-datepicker__day,
+[data-theme="dark"] .react-datepicker__time-list-item {
+  background: var(--theme-bg-primary) !important;
+  color: var(--theme-text-primary) !important;
+  border-color: var(--theme-border-primary) !important;
+}
+
+[data-theme="dark"] .react-datepicker__header {
+  background: var(--theme-bg-secondary) !important;
+}
+
+[data-theme="dark"] .react-datepicker__day:hover,
+[data-theme="dark"] .react-datepicker__month-text:hover,
+[data-theme="dark"] .react-datepicker__year-text:hover,
+[data-theme="dark"] .react-datepicker__time-list-item:hover {
+  background: var(--theme-bg-tertiary) !important;
+  color: var(--theme-text-primary) !important;
+}
+
+[data-theme="dark"] .react-datepicker__day--selected,
+[data-theme="dark"] .react-datepicker__day--keyboard-selected,
+[data-theme="dark"] .react-datepicker__time-list-item--selected {
+  background: #60a5fa !important;
+  color: #0f172a !important;
+}
+
+[data-theme="dark"] .react-datepicker__day--outside-month,
+[data-theme="dark"] .react-datepicker__day--disabled {
+  color: var(--theme-text-tertiary) !important;
+  opacity: 0.65;
+}
+
+[data-theme="dark"] .react-datepicker__navigation-icon::before {
+  border-color: var(--theme-text-primary) !important;
+}
+
+[data-theme="dark"] .react-datepicker__month-dropdown,
+[data-theme="dark"] .react-datepicker__year-dropdown,
+[data-theme="dark"] .react-datepicker__month-year-dropdown {
+  background: var(--theme-bg-secondary) !important;
+  color: var(--theme-text-primary) !important;
+  border-color: var(--theme-border-primary) !important;
+}
+
+[data-theme="dark"] .react-datepicker__month-option,
+[data-theme="dark"] .react-datepicker__year-option,
+[data-theme="dark"] .react-datepicker__month-year-option {
+  background: var(--theme-bg-secondary) !important;
+  color: var(--theme-text-primary) !important;
+}
+
+[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator,
+[data-theme="dark"] .react-datepicker__input-container input::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.85;
 }

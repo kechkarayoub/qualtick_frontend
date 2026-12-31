@@ -61,7 +61,12 @@ const SelectInput = <T extends string | number = string>({
               keyExtractor={(item) => String(item.value)}
               renderItem={({ item }) => (
                 <TouchableOpacity
-                  style={styles.optionRow}
+                  style={[
+                    styles.optionRow,
+                    item.value === value && {
+                      backgroundColor: colors.primary + '20',
+                    },
+                  ]}
                   onPress={() => { onChange(item.value); setOpen(false); }}
                 >
                   <Text style={[styles.optionText, { color: colors.text }]}>{item.label}</Text>
