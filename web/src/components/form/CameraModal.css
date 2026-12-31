@@ -1,37 +1,37 @@
 /* CameraModal Component Styles */
-
-.camera-modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: rgba(0, 0, 0, 0.8);
-  display: flex;
+.camera-capture-btn {
   align-items: center;
+  display: flex;
+  gap: 0.5rem;
+}
+
+.camera-capture-btn .icon {
+  height: 1.25rem;
+  width: 1.25rem;
+}
+
+.camera-container {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   justify-content: center;
-  z-index: 10000;
-  padding: 1rem;
-  overflow-y: auto;
+  min-height: calc(200px - 2rem);
+  overflow: hidden;
+  width: 100%;
 }
 
 .camera-modal {
   background: white;
   border-radius: 12px;
-  width: 100%;
-  max-width: 800px;
-  height: calc(100vh - 2rem);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  height: calc(100vh - 2rem);
   margin: auto;
-}
-
-/* Theme-specific overrides for camera modal */
-[data-theme="light"] .camera-modal {
-  background: #ffffff !important;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+  max-width: 800px;
+  overflow: hidden;
+  width: 100%;
 }
 
 [data-theme="dark"] .camera-modal {
@@ -39,37 +39,48 @@
   box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7) !important;
 }
 
-.camera-modal__header {
-  padding: 1rem 1.5rem;
-  border-bottom: 1px solid #e5e7eb;
-  display: flex;
+[data-theme="light"] .camera-modal {
+  background: #ffffff !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+}
+
+.camera-modal-overlay {
   align-items: center;
-  justify-content: space-between;
+  background-color: rgba(0, 0, 0, 0.8);
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  left: 0;
+  overflow-y: auto;
+  padding: 1rem;
+  position: fixed;
+  right: 0;
+  top: 0;
+  z-index: 10000;
 }
 
-/* Theme-specific overrides for camera modal header */
-[data-theme="light"] .camera-modal__header {
-  border-bottom-color: #e5e7eb !important;
+.camera-modal__actions {
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: flex-end;
+  padding: 1rem 1.5rem;
 }
 
-[data-theme="dark"] .camera-modal__header {
-  border-bottom-color: #374151 !important;
+.camera-modal__close {
+  background: none;
+  border: none;
+  border-radius: 6px;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 0 0.5rem;
+  transition: all 0.2s;
 }
 
-.camera-modal__title {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 600;
-  color: #1f2937;
-}
-
-/* Theme-specific overrides for camera modal title */
-[data-theme="light"] .camera-modal__title {
-  color: #1f2937 !important;
-}
-
-[data-theme="dark"] .camera-modal__title {
-  color: #f9fafb !important;
+.camera-modal__close:hover {
+  background-color: #f3f4f6;
+  color: #374151;
 }
 
 [data-theme="dark"] .camera-modal__close {
@@ -81,140 +92,125 @@
   color: #f8fafc;
 }
 
-.camera-modal__close {
-  background: none;
-  border: none;
-  padding: 0 0.5rem;
-  cursor: pointer;
-  color: #6b7280;
-  border-radius: 6px;
-  transition: all 0.2s;
-}
-
-.camera-modal__close:hover {
-  background-color: #f3f4f6;
-  color: #374151;
-}
-
 .camera-modal__close svg {
-  width: 1.5rem;
   height: 1.5rem;
+  width: 1.5rem;
 }
 
 .camera-modal__content {
-  flex: 1;
-  padding: 1rem 1.5rem;
-  display: flex;
-  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   height: calc(100% - 140px);
+  justify-content: center;
   overflow-y: auto;
+  padding: 1rem 1.5rem;
 }
 
-.camera-container {
-  width: 100%;
-  height: 100%;
-  min-height: calc(200px - 2rem);
-  overflow: hidden;
-  display: flex;
-  justify-content: center;
-  flex-direction: column;
+.camera-modal__header {
   align-items: center;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+}
+
+[data-theme="dark"] .camera-modal__header {
+  border-bottom-color: #374151 !important;
+}
+
+[data-theme="light"] .camera-modal__header {
+  border-bottom-color: #e5e7eb !important;
+}
+
+.camera-modal__title {
+  color: #1f2937;
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+[data-theme="dark"] .camera-modal__title {
+  color: #f9fafb !important;
+}
+
+[data-theme="light"] .camera-modal__title {
+  color: #1f2937 !important;
 }
 
 .camera-preview {
-  max-width: 100%;
-  width: auto;
-  max-height: 100%;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
   display: block;
   height: auto;
   margin: auto;
-  border-radius: 12px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
 }
 
 .captured-container {
-  width: 100%;
-  max-width: 600px;
   border-radius: 12px;
-  overflow: hidden;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  max-width: 600px;
+  overflow: hidden;
+  width: 100%;
 }
 
 .captured-image {
-  width: 100%;
-  height: auto;
   display: block;
-}
-
-.cropping-container {
+  height: auto;
   width: 100%;
-  height: 100%;
-  text-align: center;
 }
 
 .crop-container {
   border-radius: 12px;
-  overflow: hidden;
   box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  max-height: 60vh;
-  margin: auto;
-  position: absolute;
   left: 50%;
+  margin: auto;
+  max-height: 60vh;
+  overflow: hidden;
+  position: absolute;
   top: 50%;
   transform: translate(-50%, -50%);
 }
 
 .crop-image {
-  width: 100%;
-  height: auto;
   display: block;
+  height: auto;
   max-height: 60vh;
   object-fit: contain;
+  width: 100%;
 }
 
-.camera-modal__actions {
-  padding: 1rem 1.5rem;
-  border-top: 1px solid #e5e7eb;
-  display: flex;
-  gap: 1rem;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-}
-
-.camera-capture-btn {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.camera-capture-btn .icon {
-  width: 1.25rem;
-  height: 1.25rem;
+.cropping-container {
+  height: 100%;
+  text-align: center;
+  width: 100%;
 }
 
 /* Responsive design */
 @media (max-width: 640px) {
   .camera-modal {
     margin: 0.5rem;
-    max-width: calc(100vw - 1rem);
     max-height: calc(100vh - 1rem);
+    max-width: calc(100vw - 1rem);
   }
-  
+
   .camera-modal__header,
   .camera-modal__content,
   .camera-modal__actions {
     padding: 1rem;
   }
-  
+
   .camera-modal__actions {
     flex-direction: column;
   }
-  
+
   .camera-modal__actions .btn {
-    width: 100%;
     justify-content: center;
+    width: 100%;
   }
 
   .crop-container {
@@ -231,12 +227,12 @@
     align-items: flex-start;
     padding: 0.5rem;
   }
-  
+
   .camera-modal {
-    margin-top: 0.5rem;
     margin-bottom: 0.5rem;
+    margin-top: 0.5rem;
   }
-  
+
   .crop-container {
     max-height: 40vh;
   }
@@ -252,8 +248,8 @@
 }
 
 .ReactCrop__crop-selection {
-  border: 2px solid #3b82f6;
   background-color: rgba(59, 130, 246, 0.1);
+  border: 2px solid #3b82f6;
 }
 
 .ReactCrop__drag-handle {

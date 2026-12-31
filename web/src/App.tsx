@@ -48,7 +48,6 @@ import useAuth from './hooks/useAuth';
 // Styles
 import 'react-toastify/dist/ReactToastify.css';
 import './App.css';
-import './dark-theme.css';
 
 // Create a client for React Query
 const queryClient = new QueryClient({

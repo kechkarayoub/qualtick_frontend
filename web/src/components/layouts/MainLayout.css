@@ -1,21 +1,36 @@
 /* MainLayout Styles */
 .main-layout {
-  min-height: 100vh;
+  background: var(--bg-gray-50);
   display: flex;
   flex-direction: column;
-  background: var(--bg-gray-50);
+  min-height: 100vh;
 }
 
 .main-layout__content {
   flex: 1;
   padding: var(--spacing-xl) 0;
 }
+/* Theme overrides for explicit themes only */
+[data-theme="dark"] .main-layout {
+  background: var(--theme-bg-secondary) !important;
+}
+[data-theme="light"] .main-layout {
+  background: var(--theme-bg-secondary) !important;
+}
 
 /* Content Container */
 .page-container {
-  max-width: var(--container-xl);
   margin: 0 auto;
+  max-width: var(--container-xl);
   padding: 0 var(--spacing-lg);
+}
+[data-theme="dark"] .page-container {
+  background: var(--theme-bg-primary) !important;
+  color: var(--theme-text-primary) !important;
+}
+[data-theme="light"] .page-container {
+  background: var(--theme-bg-primary) !important;
+  color: var(--theme-text-primary) !important;
 }
 
 .page-header {
@@ -23,49 +38,45 @@
 }
 
 .page-title {
+  color: var(--color-gray-900);
   font-size: var(--text-3xl);
   font-weight: 700;
-  color: var(--color-gray-900);
   margin: 0 0 var(--spacing-sm) 0;
+}
+[data-theme="dark"] .page-title {
+  color: var(--theme-text-primary) !important;
+}
+[data-theme="light"] .page-title {
+  color: var(--theme-text-primary) !important;
 }
 
 .page-description {
-  font-size: var(--text-lg);
   color: var(--color-gray-600);
+  font-size: var(--text-lg);
   margin: 0;
+}
+[data-theme="dark"] .page-description {
+  color: var(--theme-text-secondary) !important;
+}
+[data-theme="light"] .page-description {
+  color: var(--theme-text-secondary) !important;
 }
 
 /* Page Content */
 .page-content {
   background: var(--bg-white);
+  border: 1px solid var(--border-light);
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border-light);
   overflow: hidden;
 }
-
-/* Theme overrides for explicit themes only */
-[data-theme="light"] .main-layout,
-[data-theme="dark"] .main-layout {
-  background: var(--theme-bg-secondary) !important;
-}
-
-[data-theme="light"] .page-container,
-[data-theme="light"] .page-content,
-[data-theme="dark"] .page-container,
 [data-theme="dark"] .page-content {
   background: var(--theme-bg-primary) !important;
   color: var(--theme-text-primary) !important;
 }
-
-[data-theme="light"] .page-title,
-[data-theme="dark"] .page-title {
+[data-theme="light"] .page-content {
+  background: var(--theme-bg-primary) !important;
   color: var(--theme-text-primary) !important;
-}
-
-[data-theme="light"] .page-description,
-[data-theme="dark"] .page-description {
-  color: var(--theme-text-secondary) !important;
 }
 
 /* Responsive Design */
