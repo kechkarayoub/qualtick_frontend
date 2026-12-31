@@ -25,6 +25,7 @@ This directory contains the native Qualitick applications for Android and iOS. T
 
 - Authentication includes sign-in, registration, verification and recovery flows. Preserve navigation and auth/session contracts when working on these screens.
 - Backend requests and WebSocket configuration are centralized in services/config. Maintain the current API contract, token handling, refresh/error behavior and platform-specific network configuration.
+- The authenticated root subscribes to profile WebSocket events; profile/settings snapshots must update the `['user', 'profile']` React Query cache and relevant contexts so mounted screens react without a manual reload. Password-change/reset events log out other connected devices; re-evaluate native RTL layout behavior for remote language changes.
 - The interface supports English, French and Arabic. Use the existing i18next translation resources; retain right-to-left behavior for Arabic.
 - Prefer existing functional component, hook, service and strict TypeScript patterns. Preserve platform-specific behavior and accessibility.
 - Use `react-native-keychain` for sensitive credentials/tokens according to existing service behavior. Do not add an insecure fallback that writes sensitive values in plaintext to AsyncStorage.

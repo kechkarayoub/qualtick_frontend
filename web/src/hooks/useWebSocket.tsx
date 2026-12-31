@@ -7,6 +7,8 @@
 
 import { useEffect, useCallback, useState } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
+import { useTranslation } from 'react-i18next';
 import WebSocketService, { WebSocketMessage, ConnectionState } from '../services/WebSocketService';
 import useAuth from './useAuth';
 import { toast } from 'react-toastify';
@@ -104,12 +106,25 @@ export const useWebSocket = (): UseWebSocketReturn => {
 /**
  * Hook for handling profile-related WebSocket messages
  */
-export const useProfileWebSocket = () => {
-  const { subscribe, ...rest } = useWebSocket();
+export const useProfileWebSocketMessages = (subscribe: UseWebSocketReturn['subscribe']) => {
+  const queryClient = useQueryClient();
+  const { i18n } = useTranslation();
 
   useEffect(() => {
     const unsubscribeProfileUpdate = subscribe('profile_update', (message) => {
       if (message.data.action === 'profile_updated') {
+        const updatedProfile = message.data.data;
+        if (updatedProfile && typeof updatedProfile === 'object') {
+          queryClient.setQueryData(['user', 'profile'], (currentProfile: Record<string, unknown> | undefined) => ({
+            ...currentProfile,
+            ...updatedProfile,
+          }));
+
+          if (typeof updatedProfile.current_language === 'string'
+            && updatedProfile.current_language !== i18n.language) {
+            void i18n.changeLanguage(updatedProfile.current_language);
+          }
+        }
         toast.success(getTranslation('websockets:profile.updatedRemotely', 'Profile updated from another device'));
       }
     });
@@ -131,7 +146,13 @@ export const useProfileWebSocket = () => {
       unsubscribePasswordUpdate();
       unsubscribePasswordReset();
     };
-  }, [subscribe]);
+  }, [i18n, queryClient, subscribe]);
+};
+
+export const useProfileWebSocket = () => {
+  const webSocket = useWebSocket();
+  const { subscribe, ...rest } = webSocket;
+  useProfileWebSocketMessages(subscribe);
 
   return rest;
 };

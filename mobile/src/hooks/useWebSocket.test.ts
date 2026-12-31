@@ -14,6 +14,11 @@ const mockSend = jest.fn();
 const mockConnect = jest.fn();
 const mockDisconnect = jest.fn();
 const mockGetConnectionState = jest.fn();
+const mockSetQueryData = jest.fn();
+const mockGetSessionItem = jest.fn();
+const mockGetStorageItem = jest.fn();
+const mockSetSessionItem = jest.fn();
+const mockSetStorageItem = jest.fn();
 let connectionStateHandler: ((state: any) => void) | undefined;
 
 const messageHandlers: Record<string, (message: any) => void> = {};
@@ -22,6 +27,23 @@ jest.mock('react-native-toast-message', () => ({
 	__esModule: true,
 	default: {
 		show: (...args: any[]) => mockToastShow(...args),
+	},
+}));
+
+jest.mock('@tanstack/react-query', () => ({
+	...jest.requireActual('@tanstack/react-query'),
+	useQueryClient: () => ({ setQueryData: (...args: any[]) => mockSetQueryData(...args) }),
+}));
+
+jest.mock('../services/SecureStorageService', () => ({
+	__esModule: true,
+	default: {
+		getInstance: () => ({
+			getSessionItem: (...args: any[]) => mockGetSessionItem(...args),
+			getItem: (...args: any[]) => mockGetStorageItem(...args),
+			setSessionItem: (...args: any[]) => mockSetSessionItem(...args),
+			setItem: (...args: any[]) => mockSetStorageItem(...args),
+		}),
 	},
 }));
 
@@ -95,6 +117,10 @@ describe('useWebSocket hooks', () => {
 
 		mockSend.mockResolvedValue(undefined);
 		mockConnect.mockResolvedValue(undefined);
+		mockGetSessionItem.mockResolvedValue(null);
+		mockGetStorageItem.mockResolvedValue(null);
+		mockSetSessionItem.mockResolvedValue(undefined);
+		mockSetStorageItem.mockResolvedValue(undefined);
 	});
 
 	it('exposes websocket state and delegates connect/disconnect/send', async () => {
@@ -161,5 +187,39 @@ describe('useWebSocket hooks', () => {
 
 		expect(mockToastShow).toHaveBeenCalledTimes(3);
 		expect(mockLogout).toHaveBeenCalledTimes(2);
+	});
+
+	it('merges and persists remote profile data', async () => {
+		mockGetSessionItem.mockResolvedValue(JSON.stringify({ id: 12, first_name: 'Old' }));
+		const Probe = () => {
+			useProfileWebSocket();
+			return React.createElement(Text, null, 'profile');
+		};
+
+		renderWithAct(React.createElement(Probe));
+		await flush();
+
+		messageHandlers.profile_update?.({
+			action: 'profile_updated',
+			data: { first_name: 'Updated', user_theme: 'dark' },
+		});
+		await flush();
+
+		expect(mockSetQueryData).toHaveBeenCalledWith(
+			['user', 'profile'],
+			expect.any(Function),
+		);
+		const merge = mockSetQueryData.mock.calls[0][1];
+		expect(merge({ id: 12, first_name: 'Old' })).toEqual({
+			id: 12,
+			first_name: 'Updated',
+			user_theme: 'dark',
+		});
+		expect(mockSetSessionItem).toHaveBeenCalledWith('user', JSON.stringify({
+			id: 12,
+			first_name: 'Updated',
+			user_theme: 'dark',
+		}));
+		expect(mockSetStorageItem).not.toHaveBeenCalled();
 	});
 });

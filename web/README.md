@@ -6,6 +6,10 @@ Ce dossier contient l'application web React.js de Qualitick. Elle est exécutée
 
 L'application web React offre l'accès navigateur à Qualitick. Elle comprend les parcours d'inscription, de connexion, de récupération de mot de passe et de vérification d'e-mail, puis les pages protégées pour le tableau de bord, le profil, les paramètres et la gestion des permissions. Elle constitue l'interface web des processus de gestion de la qualité, avec un tableau de bord, une gestion des droits, une expérience multilingue et des notifications.
 
+## Synchronisation entre appareils
+
+Les pages authentifiées maintiennent une connexion WebSocket au canal du profil. Les modifications de profil et de paramètres reçues depuis un autre navigateur ou l'application mobile sont immédiatement fusionnées dans l'état utilisateur partagé; la langue et le thème réagissent également à cet état. La synchronisation nécessite une connexion WebSocket active. Après un changement ou une réinitialisation de mot de passe, le backend révoque les anciens jetons et les autres sessions connectées sont automatiquement déconnectées.
+
 ## Contenu du dossier
 
 - `public/` — fichiers statiques servis tels quels : HTML, manifest PWA, robots, icônes et traductions publiques.

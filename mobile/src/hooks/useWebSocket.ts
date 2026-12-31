@@ -3,6 +3,7 @@
  */
 
 import { useCallback, useEffect, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import Toast from 'react-native-toast-message';
 import { useTranslation } from 'react-i18next';
 
@@ -11,6 +12,7 @@ import WebSocketService, {
   ConnectionState,
   WebSocketMessage,
 } from '../services/WebSocketService';
+import SecureStorageService from '../services/SecureStorageService';
 
 interface UseWebSocketReturn {
   isConnected: boolean;
@@ -93,11 +95,43 @@ const useWebSocket = (): UseWebSocketReturn => {
 export const useProfileWebSocket = () => {
   const { t } = useTranslation();
   const { logout } = useAuth();
+  const queryClient = useQueryClient();
+  const secureStorage = SecureStorageService.getInstance();
   const { subscribe, ...rest } = useWebSocket();
 
   useEffect(() => {
     const unsubscribeProfileUpdate = subscribe('profile_update', (message) => {
       if (message?.action === 'profile_updated') {
+        if (message.data && typeof message.data === 'object') {
+          queryClient.setQueryData(['user', 'profile'], (currentProfile: Record<string, unknown> | undefined) => ({
+            ...currentProfile,
+            ...message.data,
+          }));
+
+          const persistRemoteProfile = async () => {
+            const [sessionUser, localUser] = await Promise.all([
+              secureStorage.getSessionItem('user'),
+              secureStorage.getItem('user'),
+            ]);
+
+            if (sessionUser) {
+              await secureStorage.setSessionItem('user', JSON.stringify({
+                ...JSON.parse(sessionUser),
+                ...message.data,
+              }));
+            }
+            if (localUser) {
+              await secureStorage.setItem('user', JSON.stringify({
+                ...JSON.parse(localUser),
+                ...message.data,
+              }));
+            }
+          };
+
+          persistRemoteProfile().catch((error) => {
+            console.error('Failed to persist profile update from another device:', error);
+          });
+        }
         Toast.show({
           type: 'success',
           text1: t('websockets:profile.updatedRemotely', { defaultValue: 'Profile updated from another device' }),
@@ -134,7 +168,7 @@ export const useProfileWebSocket = () => {
       unsubscribePasswordUpdate();
       unsubscribePasswordReset();
     };
-  }, [logout, subscribe, t]);
+  }, [logout, queryClient, secureStorage, subscribe, t]);
 
   return rest;
 };

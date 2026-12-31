@@ -90,6 +90,8 @@ const createWrapper = () => {
   );
 };
 
+let profileQueryClient: QueryClient;
+
 describe('useWebSocket', () => {
   let wrapper: ReturnType<typeof createWrapper>;
   
@@ -102,6 +104,7 @@ describe('useWebSocket', () => {
   };
 
   beforeEach(() => {
+    profileQueryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
     wrapper = createWrapper();
     jest.clearAllMocks();
     mockLocation.pathname = '/dashboard';
@@ -419,6 +422,34 @@ describe('useProfileWebSocket', () => {
       profileUpdateHandler!(mockMessage);
 
       expect(mockToast.success).toHaveBeenCalledWith('Profile updated from another device');
+    });
+
+    it('updates the shared user query with profile data from another device', () => {
+      const wrapperWithQueryClient = ({ children }: { children: React.ReactNode }) => (
+        <QueryClientProvider client={profileQueryClient}>
+          <BrowserRouter>{children}</BrowserRouter>
+        </QueryClientProvider>
+      );
+      profileQueryClient.setQueryData(['user', 'profile'], { id: 7, first_name: 'Old', user_theme: 'light' });
+
+      let profileUpdateHandler: (message: WebSocketMessage) => void;
+      mockWebSocketService.onMessage.mockImplementation((eventName: string, handler: any) => {
+        if (eventName === 'profile_update') profileUpdateHandler = handler;
+        return () => {};
+      });
+
+      renderHook(() => useProfileWebSocket(), { wrapper: wrapperWithQueryClient });
+      act(() => profileUpdateHandler!({
+        type: 'profile_update',
+        data: { action: 'profile_updated', data: { first_name: 'New', user_image_url: 'avatar.png' } },
+      }));
+
+      expect(profileQueryClient.getQueryData(['user', 'profile'])).toEqual({
+        id: 7,
+        first_name: 'New',
+        user_theme: 'light',
+        user_image_url: 'avatar.png',
+      });
     });
 
     it('should handle password change messages', () => {

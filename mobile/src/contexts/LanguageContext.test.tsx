@@ -9,10 +9,21 @@ const mockSetItem = jest.fn();
 const mockChangeLanguage = jest.fn();
 const mockRestart = jest.fn();
 const mockUpdateSettings = jest.fn();
+const mockUseAuth = jest.fn();
+const mockI18n = {
+	language: 'en',
+	changeLanguage: (...args: any[]) => mockChangeLanguage(...args),
+	t: (k: string) => k,
+};
 
 jest.mock('../hooks/useUpdateSettings', () => ({
 	__esModule: true,
 	default: () => mockUpdateSettings,
+}));
+
+jest.mock('../hooks/useAuth', () => ({
+	__esModule: true,
+	default: () => mockUseAuth(),
 }));
 
 jest.mock('@react-native-async-storage/async-storage', () => ({
@@ -33,11 +44,7 @@ jest.mock('react-native-restart', () => ({
 jest.mock('react-i18next', () => ({
 	__esModule: true,
 	useTranslation: () => ({
-		i18n: {
-			language: 'en',
-			changeLanguage: (...args: any[]) => mockChangeLanguage(...args),
-			t: (k: string) => k,
-		},
+		i18n: mockI18n,
 	}),
 }));
 
@@ -67,6 +74,7 @@ describe('LanguageContext', () => {
 		mockSetItem.mockResolvedValue(undefined);
 		mockChangeLanguage.mockResolvedValue(undefined);
 		mockUpdateSettings.mockResolvedValue({});
+		mockUseAuth.mockReturnValue({ user: null });
 	});
 
 	afterAll(() => {
@@ -99,6 +107,23 @@ describe('LanguageContext', () => {
 		await flush();
 		expect(tree.root.findByProps({ children: 'fr:false' })).toBeTruthy();
 		expect(mockGetItem).toHaveBeenCalledWith('i18nextLng');
+	});
+
+	it('applies language changes received in the authenticated user profile', async () => {
+		mockUseAuth.mockReturnValue({ user: { current_language: 'fr' } });
+
+		const Probe = () => {
+			const { language } = useLanguage();
+			return <Text>{language}</Text>;
+		};
+
+		const tree = renderWithAct(<LanguageProvider><Probe /></LanguageProvider>);
+		await flush();
+		await flush();
+
+		expect(mockChangeLanguage).toHaveBeenCalledWith('fr');
+		expect(mockSetItem).toHaveBeenCalledWith('i18nextLng', 'fr');
+		expect(tree.root.findByProps({ children: 'fr' })).toBeTruthy();
 	});
 
 	it('changes language and saves to storage', async () => {

@@ -46,6 +46,7 @@ const mockUseWebSocket = {
 jest.mock('./useWebSocket', () => ({
   __esModule: true,
   default: () => mockUseWebSocket,
+  useProfileWebSocketMessages: jest.fn(),
 }));
 
 // Mock console methods

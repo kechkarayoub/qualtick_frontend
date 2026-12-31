@@ -6,6 +6,10 @@ Ce dossier contient l'application native React Native de Qualitick pour Android 
 
 L'application mobile React Native permet aux utilisateurs d'accéder à Qualitick depuis Android et iOS. Elle fournit les parcours d'inscription et de connexion, le tableau de bord, le profil, les paramètres, les préférences de langue et de thème, les notifications et les accès autorisés selon les droits utilisateur. Elle sert d'interface mobile aux fonctionnalités de gestion de la qualité exposées par le backend.
 
+## Synchronisation entre appareils
+
+Quand la connexion WebSocket est active, les changements de profil et de paramètres effectués sur un autre appareil sont appliqués à l'état utilisateur partagé, sans rechargement manuel. Les changements de langue sont aussi appliqués au contexte i18n; un changement vers ou depuis l'arabe peut nécessiter un redémarrage natif pour que toute la disposition RTL soit recalculée. Un changement ou une réinitialisation de mot de passe révoque les anciens jetons côté backend et déconnecte les autres sessions connectées.
+
 ## Contenu du dossier
 
 - `App.tsx` — composant racine de l'application.

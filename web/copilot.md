@@ -24,6 +24,7 @@ Main dependencies and patterns include React Router, TanStack Query, React Hook 
 
 - Authentication features include account creation/sign-in, e-mail verification and password recovery. Protected pages and permissions rely on existing routing/auth conventions; inspect the relevant route guards and services before changing access behavior.
 - API and WebSocket configuration is centralized in the existing config/services. Preserve URL, authentication, error handling and token-refresh behavior when modifying requests.
+- Authenticated routes subscribe to profile WebSocket events; profile/settings snapshots must update the `['user', 'profile']` React Query cache (and language state where relevant) so all mounted UI reacts without a page reload. Password-change/reset events log out other connected devices.
 - The UI supports English, French and Arabic. Use the established i18next keys/resources rather than hardcoding user-facing strings; maintain Arabic RTL behavior.
 - Keep TypeScript strict and follow existing functional component and hook patterns.
 - Avoid introducing secrets into browser code. A key included in a frontend build cannot be treated as secret. Client-side encryption does not protect against a compromised browser or XSS; prefer backend-managed secure cookies such as `HttpOnly`, `Secure` and appropriate `SameSite` settings for sensitive sessions.

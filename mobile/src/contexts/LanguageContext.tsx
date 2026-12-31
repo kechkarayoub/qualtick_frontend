@@ -11,6 +11,7 @@ import RNRestart from 'react-native-restart';
 import { useTranslation } from 'react-i18next';
 import Toast from 'react-native-toast-message';
 import useUpdateSettings from '../hooks/useUpdateSettings';
+import useAuth from '../hooks/useAuth';
 
 export type Language = 'en' | 'fr' | 'ar';
 
@@ -32,6 +33,7 @@ const STORAGE_KEY = 'i18nextLng';
 
 export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) => {
   const { i18n } = useTranslation();
+  const { user } = useAuth();
   const updateSettings = useUpdateSettings();
   const [language, setLanguageState] = useState<Language>('en');
   const [isRTL, setIsRTL] = useState(false);
@@ -64,6 +66,30 @@ export const LanguageProvider: React.FC<LanguageProviderProps> = ({ children }) 
 
     initializeLanguage();
   }, [i18n]);
+
+  // Apply language changes received from another authenticated device.
+  useEffect(() => {
+    const remoteLanguage = user?.current_language as Language | undefined;
+    if (!remoteLanguage || remoteLanguage === language) {
+      return;
+    }
+
+    const applyRemoteLanguage = async () => {
+      try {
+        await i18n.changeLanguage(remoteLanguage);
+        await AsyncStorage.setItem(STORAGE_KEY, remoteLanguage);
+        setLanguageState(remoteLanguage);
+        setIsRTL(remoteLanguage === 'ar');
+        I18nManager.forceRTL(remoteLanguage === 'ar');
+      } catch (error) {
+        console.error('Error applying language update from another device:', error);
+      }
+    };
+
+    applyRemoteLanguage().catch((error) => {
+      console.error('Error applying remote language setting:', error);
+    });
+  }, [i18n, language, user?.current_language]);
 
   const restartApp = () => {
     console.log('Restarting app for language change...');

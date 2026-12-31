@@ -15,6 +15,7 @@ import CustomSelect from '../../components/form/CustomSelect';
 import { getAllTimezones, getLanguageOptions, getThemeOptions } from '../../utils/TimezoneUtils';
 import { useTheme } from '../../contexts/ThemeContext';
 import AuthenticatedApiService from '../../services/AuthenticatedApiService';
+import SecureStorageService from '../../services/SecureStorageService';
 import './SettingsPage.css';
 
 interface SettingsFormData {
@@ -63,16 +64,28 @@ const SettingsPage: React.FC = () => {
     };
   }, [user]);
 
-  // Set initial form data when user data loads (only once)
+  // Initialize the form and keep a clean form synchronized with remote settings.
   useEffect(() => {
-    if (initialFormData && !initialDataSet.current) {
+    if (!initialFormData) return;
+
+    if (!initialDataSet.current) {
       setInitialData(initialFormData);
       reset(initialFormData);
       setIsDirty(false);
       initialDataSet.current = true;
+      return;
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [initialFormData]); // Reset is stable from react-hook-form
+
+    const settingsChanged = initialData && (
+      initialData.current_language !== initialFormData.current_language ||
+      initialData.user_timezone !== initialFormData.user_timezone ||
+      initialData.user_theme !== initialFormData.user_theme
+    );
+    if (!isDirty && settingsChanged) {
+      setInitialData(initialFormData);
+      reset(initialFormData);
+    }
+  }, [initialData, initialFormData, isDirty, reset]);
 
   // Track dirty state
   useEffect(() => {
@@ -107,6 +120,13 @@ const SettingsPage: React.FC = () => {
       });
 
       if (response.data.success && response.data.user) {
+        const secureStorage = SecureStorageService.getInstance();
+        const hasSessionTokens = await secureStorage.getSessionItem('access_token');
+        const saveUser = hasSessionTokens
+          ? secureStorage.setSessionItem
+          : secureStorage.setItem;
+        await saveUser.call(secureStorage, 'user', JSON.stringify(response.data.user));
+
         // Update the user context using React Query
         queryClient.setQueryData(['user', 'profile'], response.data.user);
         
