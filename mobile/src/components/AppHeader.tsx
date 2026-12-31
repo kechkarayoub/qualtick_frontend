@@ -58,7 +58,7 @@ const AppHeader: React.FC<AppHeaderProps> = ({
   return (
     <View style={[styles.headerContainer, { backgroundColor: headerBackgroundColor, paddingTop: insets.top }]}>
       <StatusBar
-        barStyle={resolvedTheme === 'dark' ? 'light-content' : 'dark-content'}
+        barStyle={resolvedTheme === 'dark' ? 'light-content' : resolvedTheme === 'light' ? 'dark-content' : 'default'}
         backgroundColor={headerBackgroundColor}
       />
       

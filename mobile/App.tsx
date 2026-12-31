@@ -95,7 +95,7 @@ const AppContent: React.FC = () => {
   return (
     <GestureHandlerRootView style={styles.container}>
       <StatusBar
-        barStyle={resolvedTheme === 'dark' ? 'light-content' : 'dark-content'}
+        barStyle={resolvedTheme === 'dark' ? 'light-content' : resolvedTheme === 'light' ? 'dark-content' : 'default'}
         backgroundColor="transparent"
         translucent
       />

@@ -12,7 +12,7 @@ import useAuth from '../hooks/useAuth';
 import useUpdateSettings from '../hooks/useUpdateSettings';
 
 export type Theme = 'light' | 'dark' | 'default';
-export type ResolvedTheme = 'light' | 'dark';
+export type ResolvedTheme = 'light' | 'dark' | 'default';
 
 interface ThemeContextType {
   theme: Theme;
@@ -138,7 +138,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
   const updateSettings = useUpdateSettings();
   const systemColorScheme = useColorScheme();
   const [theme, setThemeState] = useState<Theme>('default');
-  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>('light');
+  const [resolvedTheme, setResolvedTheme] = useState<ResolvedTheme>('default');
 
   // Update theme when user data changes
   useEffect(() => {
@@ -150,7 +150,7 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
   // Resolve the actual theme (handle 'default' setting)
   useEffect(() => {
     if (theme === 'default') {
-      setResolvedTheme(systemColorScheme === 'dark' ? 'dark' : 'light');
+      setResolvedTheme(systemColorScheme === 'dark' ? 'dark' : systemColorScheme === 'light' ? 'light' : 'default');
     } else {
       setResolvedTheme(theme as ResolvedTheme);
     }

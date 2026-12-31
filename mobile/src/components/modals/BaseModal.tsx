@@ -121,7 +121,7 @@ const BaseModal: React.FC<BaseModalProps> = ({
         {Platform.OS === 'android' && (
           <StatusBar
             backgroundColor={colors.background}
-            barStyle={resolvedTheme === 'dark' ? 'light-content' : 'dark-content'}
+            barStyle={resolvedTheme === 'dark' ? 'light-content' : resolvedTheme === 'light' ? 'dark-content' : 'default'}
           />
         )}
 

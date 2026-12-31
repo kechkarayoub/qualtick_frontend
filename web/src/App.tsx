@@ -177,7 +177,7 @@ const ThemedApp: React.FC = () => {
         pauseOnFocusLoss
         draggable
         pauseOnHover
-        theme={resolvedTheme === 'dark' ? 'dark' : 'light'}
+        theme={resolvedTheme === 'dark' ? 'dark' : resolvedTheme === 'light' ? 'light' : 'default'}
       />
     </div>
   );
